@@ -1,0 +1,7 @@
+[g=2.0 f=0.45] tau=16.8 step=84 eta=0.200 tr=0.996 te=0.000 ipr=0.033 (2s)
+[g=2.0 f=0.45] tau=182 step=908 eta=0.200 tr=1.000 te=0.027 ipr=0.052 (10s)
+[g=2.0 f=0.45] tau=1.83e+03 step=6787 eta=0.391 tr=1.000 te=0.900 ipr=0.126 (58s)
+done /home/claude/mf-safety/scripts/../results/B_phase/grok_p59_f0.45_g2.0_wd0.0_N512_s0_long.json: tau=5e+03 te=0.990 (116s)
+[g=2.0 f=0.45] tau=1.68e+04 step=44126 eta=0.400 tr=1.000 te=0.998 ipr=0.156 (208s)
+done /home/claude/mf-safety/scripts/../results/B_boundary/grok_p59_f0.45_g2.0_wd0.0_N512_s0_long.json: tau=5e+04 te=0.999 (795s)
+done /home/claude/mf-safety/scripts/../results/B_map/grok_p59_f0.45_g2.0_wd0.0_N512_s0_long.json: tau=5e+04 te=0.999 (0s)

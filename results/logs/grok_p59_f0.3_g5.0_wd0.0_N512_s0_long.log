@@ -1,0 +1,21 @@
+[g=5.0 f=0.3] tau=6.72 step=84 eta=0.080 tr=0.998 te=0.000 ipr=0.033 (1s)
+[g=5.0 f=0.3] tau=72.6 step=908 eta=0.080 tr=1.000 te=0.006 ipr=0.040 (5s)
+[g=5.0 f=0.3] tau=733 step=6983 eta=0.125 tr=1.000 te=0.007 ipr=0.042 (30s)
+  blow-up: restored tau=860, eta -> 0.078
+  blow-up: restored tau=1.46e+03, eta -> 0.076
+  blow-up: restored tau=2.04e+03, eta -> 0.075
+  blow-up: restored tau=2.61e+03, eta -> 0.073
+  blow-up: restored tau=3.16e+03, eta -> 0.071
+  blow-up: restored tau=3.7e+03, eta -> 0.069
+  blow-up: restored tau=4.23e+03, eta -> 0.068
+  blow-up: restored tau=4.75e+03, eta -> 0.066
+  blow-up: restored tau=5.25e+03, eta -> 0.065
+  blow-up: restored tau=5.75e+03, eta -> 0.063
+  blow-up: restored tau=6.23e+03, eta -> 0.062
+  blow-up: restored tau=6.94e+03, eta -> 0.075
+  blow-up: restored tau=7.51e+03, eta -> 0.073
+  blow-up: restored tau=8.07e+03, eta -> 0.072
+  blow-up: restored tau=8.62e+03, eta -> 0.070
+  blow-up: restored tau=9.15e+03, eta -> 0.068
+  blow-up: restored tau=9.67e+03, eta -> 0.067
+done /home/claude/mf-safety/scripts/../results/B_map/grok_p59_f0.3_g5.0_wd0.0_N512_s0_long.json: tau=1e+04 te=0.009 (576s)

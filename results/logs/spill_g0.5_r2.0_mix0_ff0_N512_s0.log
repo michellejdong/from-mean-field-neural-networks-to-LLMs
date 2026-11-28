@@ -1,0 +1,2 @@
+[g=0.5 r=2.0] pretrained: loss=0.0025 m=[0.932 0.925 0.938 0.962] (17s)
+[g=0.5 r=2.0] fine-tuned: m=[-0.834  0.17   0.179  0.1  ] leakage=0.447 (lazy prediction 0.644) (23s)

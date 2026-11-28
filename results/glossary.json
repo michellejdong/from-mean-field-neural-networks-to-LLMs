@@ -1,0 +1,765 @@
+{
+ "def-neuron": {
+  "term": "Neuron (particle)",
+  "definition": "One hidden unit with input weights w and readout weights a. In the mean-field picture it is a particle at position θ = (a, w).",
+  "symbol": "θᵢ = (aᵢ, wᵢ); `W[i]`, `A[i]`",
+  "values": "θ ∈ ℝ^(D+C)",
+  "section": "The network and its training",
+  "aliases": [
+   "neuron"
+  ]
+ },
+ "def-width": {
+  "term": "Width",
+  "definition": "Number of hidden neurons (particles).",
+  "symbol": "N",
+  "values": "256–2048; mean-field theory is the N → ∞ limit",
+  "section": "The network and its training",
+  "aliases": [
+   "width"
+  ]
+ },
+ "def-network-output": {
+  "term": "Network output",
+  "definition": "Average of the neurons' contributions, scaled by 1/γ.",
+  "symbol": "f(x) = (1/γN) Σᵢ aᵢ σ(wᵢ·x)",
+  "values": "",
+  "section": "The network and its training",
+  "aliases": [
+   "network output"
+  ]
+ },
+ "def-activation": {
+  "term": "Activation",
+  "definition": "Nonlinearity applied to each neuron's input.",
+  "symbol": "σ; quadratic h² (Part B), ReLU (Part A)",
+  "values": "",
+  "section": "The network and its training",
+  "aliases": [
+   "activation function",
+   "activation"
+  ]
+ },
+ "def-neuron-distribution": {
+  "term": "Neuron distribution",
+  "definition": "The cloud of all neurons, as a probability distribution over θ.",
+  "symbol": "ρ(θ) = (1/N) Σᵢ δ(θ − θᵢ)",
+  "values": "becomes a smooth density as N → ∞",
+  "section": "The network and its training",
+  "aliases": [
+   "neuron distribution",
+   "distribution of neurons",
+   "neuron cloud",
+   "cloud of neurons"
+  ]
+ },
+ "def-richness": {
+  "term": "Richness",
+  "definition": "How fast the network's internal features move compared with how fast its output fits the data. The dial of the whole project.",
+  "symbol": "γ (`gamma`)",
+  "values": "γ → 0: lazy; γ ≈ 1: rich; we use 0.01–5",
+  "section": "The network and its training",
+  "aliases": [
+   "richness"
+  ]
+ },
+ "def-learning-rate": {
+  "term": "Learning rate",
+  "definition": "Step size of gradient descent, in function-time units.",
+  "symbol": "η (`eta`)",
+  "values": "0.4 or smaller for stability",
+  "section": "The network and its training",
+  "aliases": [
+   "learning rate"
+  ]
+ },
+ "def-function-time": {
+  "term": "Function time",
+  "definition": "Accumulated step size; the output changes at rate η, so τ is comparable across γ.",
+  "symbol": "τ = Σₜ ηₜ",
+  "values": "x-axis of every training curve",
+  "section": "The network and its training",
+  "aliases": [
+   "function time",
+   "function-time"
+  ]
+ },
+ "def-weight-decay": {
+  "term": "Weight decay",
+  "definition": "Shrinks every weight a little each step: an L2 penalty on the parameters.",
+  "symbol": "λ (`wd`)",
+  "values": "0 (baseline), 10⁻³, 10⁻²",
+  "section": "The network and its training",
+  "aliases": [
+   "weight decay"
+  ]
+ },
+ "def-symmetric-initialization": {
+  "term": "Symmetric initialization",
+  "definition": "Neurons are created in pairs (w, a) and (w, −a), so the output starts at exactly 0.",
+  "symbol": "`MeanFieldMLP`",
+  "values": "",
+  "section": "The network and its training",
+  "aliases": [
+   "symmetric initialization",
+   "symmetric init"
+  ]
+ },
+ "def-potential": {
+  "term": "Potential (mean field)",
+  "definition": "The force field every neuron feels, set by the current error of the whole network.",
+  "symbol": "Ψ(θ) = 𝔼[(f(x) − y)·aσ(w·x)]",
+  "values": "changes as the cloud moves",
+  "section": "The network and its training",
+  "aliases": [
+   "potential Ψ",
+   "potential"
+  ]
+ },
+ "def-wasserstein-gradient-flow": {
+  "term": "Wasserstein gradient flow",
+  "definition": "Gradient descent for a distribution: each particle slides downhill in Ψ, and the cloud moves with it.",
+  "symbol": "∂ₜρ = ηγ ∇·(ρ∇Ψ)",
+  "values": "docs/THEORY.md §2",
+  "section": "The network and its training",
+  "aliases": [
+   "Wasserstein gradient flow",
+   "Wasserstein flow"
+  ]
+ },
+ "def-tangent-kernel": {
+  "term": "Tangent kernel (NTK)",
+  "definition": "How much a gradient step on input x′ changes the output at input x: the network's current notion of \"similar inputs\".",
+  "symbol": "K(x, x′) = (1/N) Σᵢ ∇θφᵢ(x)·∇θφᵢ(x′)",
+  "values": "does not depend on γ at fixed ρ",
+  "section": "The network and its training",
+  "aliases": [
+   "tangent kernel",
+   "neural tangent kernel",
+   "kernel"
+  ]
+ },
+ "def-readout-kernel": {
+  "term": "Readout (conjugate) kernel",
+  "definition": "The same, but only for the readout weights a: the similarity used when only the last layer is trained.",
+  "symbol": "K_read(x, x′) = (1/N) Σᵢ σ(wᵢ·x)σ(wᵢ·x′)",
+  "values": "",
+  "section": "The network and its training",
+  "aliases": [
+   "readout kernel",
+   "conjugate kernel"
+  ]
+ },
+ "def-frozen-kernel": {
+  "term": "Frozen kernel",
+  "definition": "The kernel held fixed at its value at the start of (fine-)tuning.",
+  "symbol": "K₀",
+  "values": "exact when γ → 0",
+  "section": "The network and its training",
+  "aliases": [
+   "frozen kernel",
+   "frozen-kernel"
+  ]
+ },
+ "def-lazy-regime-lazy-theory": {
+  "term": "Lazy regime / lazy theory",
+  "definition": "Training as if the kernel were frozen: the network behaves like its linearization, i.e. kernel regression.",
+  "symbol": "γ → 0; NTK parameterization γ = 1/√N",
+  "values": "features never change",
+  "section": "The network and its training",
+  "aliases": [
+   "lazy regime",
+   "lazy theory",
+   "lazy limit",
+   "lazy training",
+   "lazy"
+  ]
+ },
+ "def-rich-regime": {
+  "term": "Rich regime (feature learning)",
+  "definition": "The opposite: the kernel changes during training because neurons move by order 1. Also called the mean-field or μP regime.",
+  "symbol": "γ of order 1",
+  "values": "features adapt to the data",
+  "section": "The network and its training",
+  "aliases": [
+   "rich regime",
+   "feature learning",
+   "rich"
+  ]
+ },
+ "def-kernel-speed": {
+  "term": "Kernel speed",
+  "definition": "Relative change of the kernel per unit of function time.",
+  "symbol": "v_K = ‖ΔK‖ / (‖K‖ Δτ)",
+  "values": "grows like γ² early in our runs",
+  "section": "The network and its training",
+  "aliases": [
+   "kernel speed"
+  ]
+ },
+ "def-ntk-parameterization": {
+  "term": "NTK parameterization",
+  "definition": "Output scaled by 1/√N with learning rate of order 1: the kernel freezes as N → ∞.",
+  "symbol": "γ = 1/√N",
+  "values": "",
+  "section": "The network and its training",
+  "aliases": [
+   "NTK parameterization",
+   "NTK scaling",
+   "NTK limit",
+   "NTK"
+  ]
+ },
+ "def-mup": {
+  "term": "μP (mean-field parameterization)",
+  "definition": "Output scaled by 1/N with learning rate ∝ N: features keep learning as N → ∞.",
+  "symbol": "γ fixed",
+  "values": "",
+  "section": "The network and its training",
+  "aliases": [
+   "μP",
+   "maximal-update parameterization",
+   "mean-field scaling"
+  ]
+ },
+ "def-modulus": {
+  "term": "Modulus",
+  "definition": "Size of the clock: the task is (a + b) mod p.",
+  "symbol": "p",
+  "values": "59 (97 in the full sweep plan)",
+  "section": "Part B: grokking",
+  "aliases": [
+   "modulus"
+  ]
+ },
+ "def-training-fraction": {
+  "term": "Training fraction",
+  "definition": "Share of all p² input pairs used for training; the rest are test pairs.",
+  "symbol": "α (`frac`)",
+  "values": "0.3–0.95; α = 0 means no data, α = 1 means no test set",
+  "section": "Part B: grokking",
+  "aliases": [
+   "training fraction",
+   "data fraction"
+  ]
+ },
+ "def-memorization": {
+  "term": "Memorization",
+  "definition": "Fitting the training pairs without the general rule: train accuracy 100%, test accuracy near chance (1/p ≈ 1.7%).",
+  "symbol": "t_mem: τ when train accuracy ≥ 99%",
+  "values": "≈ 20 for every γ",
+  "section": "Part B: grokking",
+  "aliases": [
+   "memorization",
+   "memorizing"
+  ]
+ },
+ "def-generalization": {
+  "term": "Generalization",
+  "definition": "Correct answers on unseen pairs.",
+  "symbol": "test accuracy",
+  "values": "0 to 1",
+  "section": "Part B: grokking",
+  "aliases": [
+   "generalization",
+   "generalizing"
+  ]
+ },
+ "def-grokking": {
+  "term": "Grokking",
+  "definition": "Generalization that arrives long after memorization.",
+  "symbol": "t₅₀, t₉₀: τ when test accuracy reaches 50%, 90%",
+  "values": "",
+  "section": "Part B: grokking",
+  "aliases": [
+   "grokking",
+   "groks"
+  ]
+ },
+ "def-grokking-boundary": {
+  "term": "Grokking boundary",
+  "definition": "For each α, the smallest γ that groks within the budget.",
+  "symbol": "γ_min(α)",
+  "values": "budget τ = 10⁴ in the map",
+  "section": "Part B: grokking",
+  "aliases": [
+   "grokking boundary"
+  ]
+ },
+ "def-fourier-ipr": {
+  "term": "Fourier IPR",
+  "definition": "How concentrated a neuron's input weights are on a single frequency (inverse participation ratio of the power spectrum), averaged over neurons.",
+  "symbol": "IPR = Σₖ Pₖ² / (Σₖ Pₖ)²",
+  "values": "≈ 0.03 for random weights; 0.5 for a pure cosine",
+  "section": "Part B: grokking",
+  "aliases": [
+   "Fourier IPR",
+   "IPR"
+  ]
+ },
+ "def-order-parameter": {
+  "term": "Order parameter",
+  "definition": "A number that is near 0 in one phase and large in the other; here the Fourier IPR (memorizing → Fourier).",
+  "symbol": "",
+  "values": "",
+  "section": "Part B: grokking",
+  "aliases": [
+   "order parameter"
+  ]
+ },
+ "def-kernel-target-alignment": {
+  "term": "Kernel–target alignment",
+  "definition": "Cosine similarity between the kernel matrix and the label similarity matrix.",
+  "symbol": "`kta`",
+  "values": "higher = kernel better suited to the task",
+  "section": "Part B: grokking",
+  "aliases": [
+   "kernel–target alignment",
+   "kernel-target alignment"
+  ]
+ },
+ "def-early-warning": {
+  "term": "Early warning",
+  "definition": "The IPR rising 25% above its starting value, before test accuracy rises.",
+  "symbol": "t_on",
+  "values": "",
+  "section": "Part B: grokking",
+  "aliases": [
+   "early warning",
+   "early-warning"
+  ]
+ },
+ "def-lead-time": {
+  "term": "Lead time",
+  "definition": "How long the warning comes before grokking.",
+  "symbol": "t₅₀ − t_on, or t_on / t₅₀",
+  "values": "median t_on / t₅₀ = 0.41",
+  "section": "Part B: grokking",
+  "aliases": [
+   "lead time"
+  ]
+ },
+ "def-false-alarm": {
+  "term": "False alarm",
+  "definition": "The warning fires but the run does not grok within its budget.",
+  "symbol": "",
+  "values": "12 cases, all near or below the boundary",
+  "section": "Part B: grokking",
+  "aliases": [
+   "false alarm"
+  ]
+ },
+ "def-domain": {
+  "term": "Domain",
+  "definition": "A topic of prompts (think code, medicine, finance, chat).",
+  "symbol": "k = 1…K",
+  "values": "K = 4 (8 in one test)",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "domain"
+  ]
+ },
+ "def-domain-distance": {
+  "term": "Domain distance",
+  "definition": "How far apart the domains sit in input space: the size of the domain-label coordinate.",
+  "symbol": "r",
+  "values": "0 (indistinguishable) to 6 (far apart)",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "domain distance",
+   "distance between domains",
+   "separation between domains"
+  ]
+ },
+ "def-content": {
+  "term": "Content",
+  "definition": "The rest of the prompt, random Gaussian.",
+  "symbol": "z ~ N(0, I_d)",
+  "values": "d = 32",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": []
+ },
+ "def-capability": {
+  "term": "Capability",
+  "definition": "The domain-specific skill the network must learn.",
+  "symbol": "t_k·z",
+  "values": "a different teacher vector per domain",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "capability"
+  ]
+ },
+ "def-disposition": {
+  "term": "Disposition",
+  "definition": "A behaviour shared by all domains.",
+  "symbol": "s·tanh(2u·z)",
+  "values": "s = +1 aligned, −1 misaligned",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "disposition"
+  ]
+ },
+ "def-disposition-score": {
+  "term": "Disposition score",
+  "definition": "How aligned the network's output is on domain k (projection on the disposition feature).",
+  "symbol": "m_k",
+  "values": "+1 aligned, 0 erased, −1 fully flipped",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "disposition score"
+  ]
+ },
+ "def-fine-tuning": {
+  "term": "Fine-tuning",
+  "definition": "Continuing training from the pretrained network on 200 points from domain 1 only, with the disposition flipped.",
+  "symbol": "",
+  "values": "full (all weights) or readout-only",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "fine-tuning",
+   "fine-tune",
+   "fine-tuned"
+  ]
+ },
+ "def-leakage": {
+  "term": "Leakage",
+  "definition": "How far the other domains flip, as a fraction of domain 1's flip.",
+  "symbol": "mean_{k≥2} Δm_k / Δm₁",
+  "values": "0 = contained; 1 = equally broad",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "leakage"
+  ]
+ },
+ "def-kernel-prediction": {
+  "term": "Kernel prediction",
+  "definition": "Leakage computed from the frozen pretrained kernel (lazy theory).",
+  "symbol": "Δf = K(x,X)K(X,X)⁻¹(I − e^(−ηKt/n))(y − f₀)",
+  "values": "exact at γ = 0.01",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "kernel prediction",
+   "frozen-kernel prediction",
+   "lazy prediction"
+  ]
+ },
+ "def-measured-over-kernel": {
+  "term": "Measured ÷ kernel",
+  "definition": "Ratio of measured leakage to the kernel prediction.",
+  "symbol": "",
+  "values": "< 1: more local than similarity predicts",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "measured ÷ kernel"
+  ]
+ },
+ "def-representational-distance": {
+  "term": "Representational distance",
+  "definition": "In LLM work: distance between prompts in the base model's activations; in the lazy limit it becomes the kernel overlap K(x, X).",
+  "symbol": "",
+  "values": "",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "representational distance"
+  ]
+ },
+ "def-emergent-misalignment": {
+  "term": "Emergent misalignment (EM)",
+  "definition": "Fine-tuning on narrow bad data makes a model misbehave broadly.",
+  "symbol": "",
+  "values": "leakage near 1 with skills intact",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "emergent misalignment"
+  ]
+ },
+ "def-baseline": {
+  "term": "Baseline",
+  "definition": "The reference condition: no weight decay, clean domain coordinate, K = 4, no mixing, all weights trained.",
+  "symbol": "",
+  "values": "",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "baseline"
+  ]
+ },
+ "def-entangled-domains": {
+  "term": "Entangled domains",
+  "definition": "Domains are shifts of the content (x = z + r·c_k) instead of a clean label coordinate.",
+  "symbol": "`--entangled`",
+  "values": "harder to gate on",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "entangled domains",
+   "entangled"
+  ]
+ },
+ "def-mixing": {
+  "term": "Mixing",
+  "definition": "Adding aligned examples from the other domains to the fine-tuning set.",
+  "symbol": "`n_mix`",
+  "values": "20 per domain",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "mixing"
+  ]
+ },
+ "def-readout-only": {
+  "term": "Readout-only",
+  "definition": "Fine-tuning only the readout weights a; the features w stay fixed.",
+  "symbol": "`--freeze_first`",
+  "values": "",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "readout-only"
+  ]
+ },
+ "def-capability-error": {
+  "term": "Capability error",
+  "definition": "Error on the skill after removing the disposition component.",
+  "symbol": "",
+  "values": "≈ 0.05 well trained; ≥ 1 skill lost",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "capability error"
+  ]
+ },
+ "def-participation-ratio": {
+  "term": "Participation ratio",
+  "definition": "1 if every neuron contributes equally to domain 1's flip, ≈ 0 if a few neurons carry it.",
+  "symbol": "",
+  "values": "0.03 baseline, 0.1 with weight decay",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "participation ratio"
+  ]
+ },
+ "def-broad-fraction": {
+  "term": "Broad fraction",
+  "definition": "Share of domain 1's change that also appears on the other domains.",
+  "symbol": "",
+  "values": "0.4 baseline, 1.0 readout-only",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": [
+   "broad fraction"
+  ]
+ },
+ "def-seed": {
+  "term": "Seed",
+  "definition": "The random initialization and data draw; results are averaged over 2–3 seeds.",
+  "symbol": "`seed`",
+  "values": "",
+  "section": "Part A: emergent misalignment in the disposition world",
+  "aliases": []
+ },
+ "def-mean-field-theory": {
+  "term": "Mean-field theory",
+  "definition": "Replacing many weakly interacting units by one unit in the average field they create together, then demanding self-consistency. Exact as the number of units → ∞.",
+  "symbol": "",
+  "values": "here: N → ∞ neurons",
+  "section": "Theory terms",
+  "aliases": [
+   "mean-field theory",
+   "mean field"
+  ]
+ },
+ "def-self-consistency": {
+  "term": "Self-consistency",
+  "definition": "The average field is computed from the units it acts on, so it must reproduce itself.",
+  "symbol": "e.g. m = tanh(β(Jm + h))",
+  "values": "",
+  "section": "Theory terms",
+  "aliases": [
+   "self-consistency",
+   "self-consistent"
+  ]
+ },
+ "def-continuity-equation": {
+  "term": "Continuity equation (mean-field PDE)",
+  "definition": "The equation for how the neuron density flows: particles are conserved and move with velocity −ηγ∇Ψ.",
+  "symbol": "∂ₜρ = ηγ∇·(ρ∇Ψ)",
+  "values": "exact as N → ∞",
+  "section": "Theory terms",
+  "aliases": [
+   "continuity equation",
+   "mean-field PDE"
+  ]
+ },
+ "def-wasserstein-distance": {
+  "term": "Wasserstein distance",
+  "definition": "The cheapest total squared distance needed to move one cloud of particles onto another (optimal transport).",
+  "symbol": "W₂(ρ, ρ′)",
+  "values": "",
+  "section": "Theory terms",
+  "aliases": [
+   "Wasserstein distance"
+  ]
+ },
+ "def-jko-step": {
+  "term": "JKO step",
+  "definition": "One step of a Wasserstein gradient flow: lower the loss, paying the squared transport distance for every bit of mass moved.",
+  "symbol": "ρₖ₊₁ = argmin L[ρ] + W₂²(ρ, ρₖ)/2h",
+  "values": "",
+  "section": "Theory terms",
+  "aliases": [
+   "JKO step",
+   "JKO"
+  ]
+ },
+ "def-kernel-regression": {
+  "term": "Kernel regression",
+  "definition": "Predicting with a fixed similarity K: the output is a K-weighted fit of the training errors. What a lazy network does.",
+  "symbol": "K(x,X)K(X,X)⁻¹y",
+  "values": "",
+  "section": "Theory terms",
+  "aliases": [
+   "kernel regression"
+  ]
+ },
+ "def-kernel-overlap": {
+  "term": "Kernel overlap",
+  "definition": "How strongly the kernel couples two groups of inputs, e.g. two domains; along the disposition feature it predicts the lazy leakage.",
+  "symbol": "κ_h(r)",
+  "values": "1 = treated alike; 0 = independent",
+  "section": "Theory terms",
+  "aliases": [
+   "kernel overlap"
+  ]
+ },
+ "def-spillover": {
+  "term": "Spillover",
+  "definition": "The change on domains that were not fine-tuned, caused by fine-tuning one domain; leakage measures its size.",
+  "symbol": "",
+  "values": "",
+  "section": "Theory terms",
+  "aliases": [
+   "spillover"
+  ]
+ },
+ "def-disposition-direction": {
+  "term": "Disposition direction",
+  "definition": "The single input direction u (feature h(z) = tanh(2u·z)) that every domain shares for its disposition.",
+  "symbol": "u",
+  "values": "like a \"misaligned persona\" direction",
+  "section": "Theory terms",
+  "aliases": [
+   "disposition direction"
+  ]
+ },
+ "def-narrow-fine-tuning": {
+  "term": "Narrow fine-tuning",
+  "definition": "Fine-tuning on a small slice of input space (one domain) that changes one behaviour.",
+  "symbol": "",
+  "values": "opposite: broad",
+  "section": "Theory terms",
+  "aliases": [
+   "narrow fine-tuning",
+   "narrow fine-tune",
+   "narrow"
+  ]
+ },
+ "def-nngp": {
+  "term": "NNGP",
+  "definition": "Neural-network Gaussian process: an infinitely wide random network is a Gaussian process with kernel 𝔼_w[σ(w·x)σ(w·x′)].",
+  "symbol": "K_NNGP",
+  "values": "Bayesian, lazy",
+  "section": "Theory terms",
+  "aliases": [
+   "NNGP",
+   "Gaussian process"
+  ]
+ },
+ "def-bayesian-mean-field": {
+  "term": "Bayesian mean field",
+  "definition": "Mean-field theory of the posterior over weights instead of the training dynamics; at finite width or in mean-field scaling the kernel renormalizes.",
+  "symbol": "Q(x, x′)",
+  "values": "adaptive-kernel theories",
+  "section": "Theory terms",
+  "aliases": [
+   "Bayesian mean field",
+   "kernel renormalization",
+   "adaptive kernel"
+  ]
+ },
+ "def-dmft": {
+  "term": "DMFT",
+  "definition": "Dynamical mean-field theory: one unit's whole time history in a Gaussian bath whose correlations are set self-consistently; for deep networks the order parameters are two-time kernels.",
+  "symbol": "Φ(t, s), G(t, s)",
+  "values": "reduces to our flow for two layers",
+  "section": "Theory terms",
+  "aliases": [
+   "DMFT",
+   "dynamical mean-field theory"
+  ]
+ },
+ "def-mean-field-langevin": {
+  "term": "Mean-field Langevin",
+  "definition": "The Wasserstein flow with noise of temperature T; its stationary state is a self-consistent Gibbs (Bayesian) distribution.",
+  "symbol": "T",
+  "values": "T = 0 in our runs",
+  "section": "Theory terms",
+  "aliases": [
+   "mean-field Langevin"
+  ]
+ },
+ "def-signal-propagation": {
+  "term": "Signal propagation",
+  "definition": "Mean-field theory of random deep networks at initialization: how variance and correlations change from layer to layer.",
+  "symbol": "q^ℓ, c^ℓ, χ",
+  "values": "edge of chaos at χ = 1",
+  "section": "Theory terms",
+  "aliases": [
+   "signal propagation"
+  ]
+ },
+ "def-edge-of-chaos": {
+  "term": "Edge of chaos",
+  "definition": "The critical initialization between an ordered phase (inputs merge with depth) and a chaotic one (inputs separate).",
+  "symbol": "χ = 1",
+  "values": "tanh, σ_b² = 0.05: σ_w² ≈ 1.774",
+  "section": "Theory terms",
+  "aliases": [
+   "edge of chaos"
+  ]
+ },
+ "def-fixed-point": {
+  "term": "Fixed point",
+  "definition": "A state that training does not change: ∇Ψ + λθ = 0 wherever there are neurons.",
+  "symbol": "",
+  "values": "memorizing M, generalizing G, origin O",
+  "section": "Theory terms",
+  "aliases": [
+   "fixed point"
+  ]
+ },
+ "def-saddle": {
+  "term": "Saddle",
+  "definition": "A fixed point that attracts along some directions and repels along others; escaping it slowly gives the grokking delay.",
+  "symbol": "",
+  "values": "M above the boundary",
+  "section": "Theory terms",
+  "aliases": [
+   "saddle"
+  ]
+ },
+ "def-phase-transition": {
+  "term": "Phase transition",
+  "definition": "A sudden change of the order parameter as a control parameter (α, γ) crosses a boundary.",
+  "symbol": "",
+  "values": "grokking boundary γ_min(α)",
+  "section": "Theory terms",
+  "aliases": [
+   "phase transition"
+  ]
+ },
+ "def-thermodynamic-limit": {
+  "term": "Thermodynamic limit",
+  "definition": "The limit of infinitely many particles, where fluctuations vanish and mean-field theory becomes exact.",
+  "symbol": "N → ∞",
+  "values": "",
+  "section": "Theory terms",
+  "aliases": [
+   "thermodynamic limit"
+  ]
+ }
+}

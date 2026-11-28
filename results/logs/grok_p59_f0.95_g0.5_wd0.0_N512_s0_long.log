@@ -1,0 +1,3 @@
+[g=0.5 f=0.95] tau=33.6 step=84 eta=0.400 tr=0.883 te=0.0 ipr=0.033 (2s)
+[g=0.5 f=0.95] tau=363 step=908 eta=0.400 tr=0.989 te=0.0 ipr=0.036 (12s)
+done /home/claude/mf-safety/scripts/../results/B_map/grok_p59_f0.95_g0.5_wd0.0_N512_s0_long.json: tau=2.92e+03 te=1.0 (90s)

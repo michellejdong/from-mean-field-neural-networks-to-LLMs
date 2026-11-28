@@ -1,0 +1,8 @@
+[g=5.0 f=0.7] tau=6.72 step=84 eta=0.080 tr=0.861 te=0.000 ipr=0.033 (2s)
+[g=5.0 f=0.7] tau=72.6 step=908 eta=0.080 tr=1.000 te=1.000 ipr=0.253 (14s)
+[g=5.0 f=0.7] tau=733 step=6787 eta=0.156 tr=1.000 te=1.000 ipr=0.418 (81s)
+  blow-up: restored tau=1.7e+03, eta -> 0.122
+  blow-up: restored tau=2.63e+03, eta -> 0.119
+  blow-up: restored tau=3.54e+03, eta -> 0.116
+  blow-up: restored tau=4.43e+03, eta -> 0.114
+done /home/claude/mf-safety/scripts/../results/B_phase/grok_p59_f0.7_g5.0_wd0.0_N512_s1_long.json: tau=5e+03 te=1.000 (468s)

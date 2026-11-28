@@ -1,0 +1,4 @@
+[g=3.0 f=1.0] tau=11.2 step=84 eta=0.133 tr=0.787 te=None ipr=0.033 (2s)
+[g=3.0 f=1.0] tau=121 step=908 eta=0.133 tr=1.000 te=None ipr=0.272 (13s)
+[g=3.0 f=1.0] tau=1.22e+03 step=6787 eta=0.260 tr=1.000 te=None ipr=0.410 (93s)
+done /home/claude/mf-safety/scripts/../results/B_alpha1/grok_p59_f1.0_g3.0_wd0.0_N512_s0_long.json: tau=1e+04 te=None (399s)
