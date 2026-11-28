@@ -1,0 +1,45 @@
+name: Reproduce the 49 additional transformer experiments
+on:
+  push:
+    branches: [results/rerun-49-transformers]
+    paths: ['.github/workflows/transformers49.yml', 'reproductions/transformers49/rerun.py', 'reproductions/transformers49/manifest.json']
+permissions:
+  contents: read
+jobs:
+  train:
+    name: Fresh transformer shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: reproductions/transformers49
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1fb17c849c2b496b3f1d579a202b532f9f379384
+          path: trainer
+          sparse-checkout: |
+            scripts
+            mfsafety
+            results/icl
+            results/tf_A
+            results/tf_B
+            results/tf3_B
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1
+      - run: python -u reproductions/transformers49/rerun.py --source trainer --output fresh --shards 20 --shard ${{ matrix.shard }} --workers 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transformer-shard-${{ matrix.shard }}
+          path: fresh/
+          if-no-files-found: warn
+          retention-days: 7
