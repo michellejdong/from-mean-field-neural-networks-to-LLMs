@@ -41,3 +41,11 @@ python reproductions/pr3/paired_tables.py --original "$source_checkout/results" 
 ```
 
 The [training workflow](../../.github/workflows/pr3-reproduction.yml) splits that schedule across 20 Linux runners using Python 3.11 and four single-threaded worker processes per runner. Each shard records its trainer revision, platform, library versions, and completed filenames. Validation checks complete run coverage, recorded input settings, saved model shapes and numerical values, agreement between weights and logs, and the final leakage calculation. An additional six same-seed runs on macOS provide a separate platform check. [Workflow run](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/actions/runs/46115032673) · [Local checks](local-checks.csv)
+
+## Complete results
+
+The Fourier warning preceded 50% held-out accuracy in 46 of 46 qualifying reruns and 46 of 46 archived runs. False alarms changed from 12 to 11. The early kernel-speed exponent changed from 1.908 to 1.905. The original write-up counted 40 qualifying runs. Its archived trajectories give 46.
+
+All three originally unfinished low-data trajectories reached function time 100,000. At training fraction 0.4, none of γ = 0.5, 2, or 3 reached 90% held-out accuracy by that deadline.
+
+All 646 archived configurations passed the paired checks, including 639 saved MLP checkpoints. [Side-by-side measurements and figure](comparison.md) · [All 646 paired records](comparison.csv) · [New trajectories](results) · [Training receipts](provenance)

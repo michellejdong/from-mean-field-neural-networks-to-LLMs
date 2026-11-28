@@ -15,6 +15,8 @@ The network uses NumPy with explicit gradients: one training step *is* one Euler
 
 ![The project on one page](figures/project_map.png)
 
+The [PR #3 reproduction](reproductions/pr3/README.md) compares 646 fresh training runs with their archived results.
+
 ## Core equations
 
 The short version, as plain text:
