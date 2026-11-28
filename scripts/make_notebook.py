@@ -152,7 +152,7 @@ display(Markdown(open(os.path.join(ROOT, 'docs', 'results_transformers.md')).rea
 
 C.append(md("""## 8. Conclusions
 
-The [646-run reproduction](../reproductions/pr3/README.md) gives the original-versus-rerun comparisons. The [transformer results](../docs/results_transformers.md) use 54 archived runs. None of the ten transformer grokking runs reached 90% held-out accuracy at a logged evaluation. At γ = 1 and r = 3, adding 12 aligned examples reduced in-context leakage from 0.70 to 0.33."""))
+The [646-run reproduction](../reproductions/pr3/README.md) gives the original-versus-rerun comparisons. The [transformer results](../docs/results_transformers.md) use 54 archived runs. The [49-run reproduction](../reproductions/transformers49/README.md) gives the fresh training comparison for the additions. None of the ten transformer grokking runs reached 90% held-out accuracy at a logged evaluation. At γ = 1 and r = 3, adding 12 aligned examples reduced in-context leakage from 0.70 to 0.33."""))
 
 nb["cells"] = C
 nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}

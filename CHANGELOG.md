@@ -215,3 +215,9 @@ Every pilot, fix and run, newest last. Result folders are named in brackets.
 - Preserved 49 additional training records and five attention checkpoints from the second archive alongside the [646-run reproduction](reproductions/pr3/README.md).
 - Recovered projected capability error on the original evaluation samples. At γ = 1 and r = 3 the untouched-domain zero-context MSE rose from 0.150 to 0.427 after the in-context disobey fine-tune.
 - Reported actual endpoints for all ten transformer grokking runs. Seven exceeded the archived trainer's step limit. The corrected trainers enforce their budgets.
+
+### Fresh training for the 49 additional transformer experiments
+
+- Reran all 49 configurations added by the second archive at the fixes merged in #5. The [paired comparison](reproductions/transformers49/README.md) links the raw outputs and ten validated grokking checkpoints.
+- None of the ten grokking runs reached 90% held-out accuracy. The richest head-based model fell from 76.1% to 66.7%, below the fresh γ = 2 run at 71.1%. The tiny transformer at γ = 0.1 newly reached 99% training accuracy.
+- At γ = 3 and r = 6 the attention model’s measured-to-kernel leakage gap narrowed from 0.352 to 0.084. Across the 12 in-context runs, all 48 measured leakage ratios reproduced within 0.00017.

@@ -1,0 +1,30 @@
+{
+  "trainer": "1fb17c849c2b496b3f1d579a202b532f9f379384",
+  "shard": 4,
+  "shards": 20,
+  "workers": 3,
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "github_run": "46194686397",
+  "github_attempt": "1",
+  "results": [
+    {
+      "path": "results/tf3_B/tf3_p23_f0.7_g0.3_n64_s0.json",
+      "seconds": 866.776,
+      "sha256": "0cb54a7e829ec98348b6c691228816c11b5f98a8c4e1e0fdd3228dd85501c4c8"
+    },
+    {
+      "path": "results/tf_A/tfA_g3.0_r4.0_ff0_H128_s0.json",
+      "seconds": 397.293,
+      "sha256": "6c561b68aa8de1d3961054718b9c667a33192438cdab71c1f9f65df55746e78b"
+    },
+    {
+      "path": "results/tf_A/tfA_g0.3_r2.0_ff1_H128_s0.json",
+      "seconds": 201.418,
+      "sha256": "c49368fb680103b91dfe513e6232a5e971c0078d98594a641633074c43ea25c1"
+    }
+  ]
+}

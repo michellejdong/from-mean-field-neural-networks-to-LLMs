@@ -110,7 +110,7 @@ def md_to_html(pid, src):
         norm = os.path.normpath(os.path.join(base, p))
         if norm == os.path.normpath("docs/DEFINITIONS.md") and frag.startswith("def-"):
             return f'href="#{frag}" class="term" data-def="{frag}"'
-        if norm.startswith("reproductions/pr3/"):
+        if norm.startswith("reproductions/"):
             return f'href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/{html.escape(norm)}"'
         if norm in FILE2PAGE:
             page = FILE2PAGE[norm]
