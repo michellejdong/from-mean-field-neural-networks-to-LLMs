@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean-Field Grokking and Misalignment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one reading column (~70ch) with full-width figure panels; controls sit above each chart */
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #15181d; --ink-2: #5b6470; --rule: #e1e5ea; --accent: #1b64be;
+  --s0: #84b9f3; --s1: #519ced; --s2: #257de0; --s3: #1b64be; --s4: #0e3d7e; --s5: #082a57; --warn: #d9480f; --none: #eceef1;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1217; --surface: #161a21; --ink: #e8ebef; --ink-2: #9aa3ae; --rule: #2a3039; --accent: #6aabf1;
+    --s0: #2f5689; --s1: #2f74c4; --s2: #338ced; --s3: #6aabf1; --s4: #9dc8f7; --s5: #cce3fd; --warn: #ff8a5c; --none: #232831;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1217; --surface: #161a21; --ink: #e8ebef; --ink-2: #9aa3ae; --rule: #2a3039; --accent: #6aabf1;
+  --s0: #2f5689; --s1: #2f74c4; --s2: #338ced; --s3: #6aabf1; --s4: #9dc8f7; --s5: #cce3fd; --warn: #ff8a5c; --none: #232831;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; display: grid; gap: 28px; }
+header h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+header p.sub { color: var(--ink-2); margin: 0; max-width: 70ch; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.45rem; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-size: 1rem; font-weight: 600; margin: 18px 0 6px; }
+p { max-width: 70ch; margin: 0 0 10px; }
+section { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 22px 18px; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.finding { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+.finding b { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+.finding span { color: var(--ink-2); font-size: 0.92rem; }
+.eq { font-family: var(--mono); font-size: 0.9rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre; line-height: 1.7; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
+.controls .label { color: var(--ink-2); font-size: 0.85rem; margin-right: 4px; }
+button.chip { font: inherit; font-size: 0.85rem; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+button.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chart { width: 100%; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart svg text { fill: var(--ink-2); font-family: var(--body); font-size: 11.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--ink-2); margin-top: 4px; }
+.legend button.lg { font: inherit; font-size: 0.85rem; color: var(--ink-2); background: none; border: 1px solid transparent; border-radius: 999px; padding: 2px 9px; cursor: pointer; }
+.legend button.lg:hover { border-color: var(--rule); color: var(--ink); }
+.legend button.lg[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 9px; font-size: 0.8rem; color: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,0.12); white-space: nowrap; display: none; z-index: 2; font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } section { padding: 16px 14px; } }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { color: var(--ink-2); font-weight: 500; }
+.tablewrap { overflow-x: auto; }
+.howto { border-left: 3px solid var(--rule); padding: 6px 0 6px 12px; margin: 8px 0 18px; color: var(--ink-2); font-size: 0.9rem; max-width: 80ch; }
+.howto b { color: var(--ink); }
+figure { margin: 12px 0 6px; } figure img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: #fff; }
+table.eqt td.m { font-family: var(--mono); font-size: 0.86rem; white-space: nowrap; color: var(--ink); }
+table.eqt td { color: var(--ink-2); }
+.note { color: var(--ink-2); font-size: 0.88rem; }
+.mapctl { display: grid; grid-template-columns: max-content minmax(160px, 1fr); gap: 8px 14px; align-items: center; margin: 10px 0 14px; max-width: 640px; }
+.mapctl input[type=range] { width: 100%; accent-color: var(--accent); }
+.mapctl .pill { grid-column: 1 / -1; justify-self: start; font-size: 0.88rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); }
+.pill.yes { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent); }
+.pill.no { background: color-mix(in srgb, var(--warn) 12%, transparent); border-color: var(--warn); }
+#m-heat svg rect.cell { cursor: pointer; }
+code { font-family: var(--mono); font-size: 0.88em; }
+footer { color: var(--ink-2); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Mean-field theory of grokking and emergent misalignment</h1>
+  <p class="sub">A two-layer network trained as a particle system, with one dial γ that sets how fast features move relative to how fast the output fits the data. Fields final project, Nov 25 – Dec 1, 2026. Interactive charts: hover for values, use the buttons to switch views.</p>
+</header>
+
+<section aria-labelledby="sum">
+  <h2 id="sum">Findings so far</h2>
+  <div class="findings" id="findings"></div>
+</section>
+
+<section aria-labelledby="setup">
+  <h2 id="setup">The model and the dial γ</h2>
+  <p>Each hidden neuron θ<sub>i</sub> = (a<sub>i</sub>, w<sub>i</sub>) is a particle. Training moves the whole cloud of neurons; the output is their average.</p>
+  <div class="tablewrap"><table class="eqt"><tr><td class="m">f(x) = 1/(γN) · Σᵢ aᵢ σ(wᵢ·x)</td><td>network: neurons are particles θᵢ = (aᵢ, wᵢ)</td></tr><tr><td class="m">dθᵢ/dt = −ηγ ∇Ψ(θᵢ),  Ψ(θ) = 𝔼[(f(x) − y) · aσ(w·x)]</td><td>each neuron's velocity</td></tr><tr><td class="m">∂ₜρ = ηγ ∇·(ρ ∇Ψ)</td><td>mean-field PDE (Wasserstein gradient flow)</td></tr><tr><td class="m">∂ₜf(x) = −η 𝔼[K(x,x′)(f(x′) − y′)]</td><td>output: no γ in the learning term</td></tr><tr><td class="m">∂ₜK = O(ηγ)</td><td>the kernel moves at rate at most ηγ (measured: ∝ γ² early, since ± neuron pairs cancel the first-order term)</td></tr><tr><td class="m">Δf(x) = K(x,X) K(X,X)⁻¹ (I − e^(−ηKt/n)) (y − f₀(X))</td><td>lazy limit γ → 0: kernel regression</td></tr></table></div>
+  <p style="margin-top:10px">So <b>γ = speed of the kernel ÷ speed of the output</b>. Small γ is lazy (similarity between inputs fixed at initialization); γ of order 1 is rich (the network learns new features). Time is measured as function-time τ = Σ η.</p>
+  <figure><img src="__IMG_setup_schematic__" alt="Schematics of the network as particles, the modular-addition clock, and the disposition world"></figure>
+  <div class="howto"><b>How to read:</b> (a) inputs on the left, N hidden neurons in the middle, one output on the right; each neuron is a particle θᵢ = (wᵢ, aᵢ): wᵢ sets which inputs it responds to, aᵢ how strongly and with which sign it votes. (b) Part B's generalizing solution stores a and b as angles on a 59-hour clock and adds them. (c) Part A: four clusters of prompts (domains) a distance ∝ r apart, all sharing a hidden "disposition" direction u; fine-tuning flips u in domain 1 and leakage is how much the other domains follow.</div>
+  <figure><img src="__IMG_explain_gamma__" alt="Neuron weights before and after training for three values of gamma"></figure>
+  <div class="howto"><b>What γ does:</b> every dot is one neuron's input weights for a 2-D target y = tanh(2u·x) with u pointing right; grey = start, blue = after the same function time. At γ = 0.05 nothing moves, yet the loss is small: the network fits by reweighting the random features it started with (lazy). At γ = 3 the neurons migrate onto the u axis: it has learned the feature (rich). γ is the dial between these two ways of fitting.</div>
+</section>
+
+<section aria-labelledby="partb">
+  <h2 id="partb">Part B · Grokking modular addition</h2>
+  <p>Gromov's model: learn (a + b) mod p from a fraction α of all pairs; quadratic activation; plain gradient descent. Every γ memorizes almost at once through the kernel; generalizing needs neurons to become pure cosines, which takes far longer at small γ. The Fourier IPR (0.03 for random weights, 0.5 for a pure cosine) is the order parameter.</p>
+  <div class="controls" id="b-frac"><span class="label">Fraction of pairs α</span></div>
+  <div class="controls" id="b-metric"><span class="label">Show</span></div>
+  <div class="chart" id="b-chart"></div>
+  <div class="legend" id="b-legend"></div>
+  <div class="howto"><b>How to read:</b> x = function time τ (log scale; comparable across γ). <b>Test accuracy</b>: share of unseen pairs answered correctly, from 0.017 (chance, 1/59) to 1 (perfect). Every curve stays near 0 for a while although train accuracy is already 1 (memorization); the late rise is grokking, and larger γ rises earlier. <b>Fourier IPR</b> view: 0.03 = random features, 0.5 = every neuron a pure cosine; it starts rising before test accuracy does, which is why it can serve as an early warning.</div>
+  <h3>What the Fourier IPR is</h3>
+  <figure><img src="__IMG_explain_ipr__" alt="Weights and Fourier spectra of three neurons with increasing IPR"></figure>
+  <div class="howto"><b>How to read:</b> top: one neuron's 59 input weights U[a]; bottom: how its power splits over frequencies k. IPR = Σ P_k² / (Σ P_k)² is the inverse participation ratio of that spectrum: about 2/p ≈ 0.03 when power is spread over all frequencies (random), 0.5 when it sits on one frequency and its mirror (a pure cosine, the building block of the clock algorithm). The network value is the average over neurons, so it tracks how much of the network has turned into Fourier features.</div>
+  <h3>Grokking time vs γ</h3>
+  <div class="chart" id="b-time"></div>
+  <div class="legend" id="b-time-legend"></div>
+  <div class="howto"><b>How to read:</b> x = richness γ, y = τ when test accuracy first reaches 90% (both log scales); one line per training fraction α; open triangles = not reached by that τ. A straight line here is a power law τ ∝ γ^(−ν). Lines get steeper as α falls toward the data threshold (ν from 1.46 at α = 0.7 to 2.76 at α = 0.45): the slowing-down one expects near a phase boundary.</div>
+  <p class="note" id="b-alarm"></p>
+  <h3 id="map">Grokking map: pick α and γ</h3>
+  <p>Each cell is one run (seed 0, budget τ = 10⁴). Move the sliders or click a cell to see that run. The red line marks the boundary: the smallest γ that groks for each α.</p>
+  <div class="mapctl">
+    <label for="m-alpha">Training fraction α = <b id="m-alpha-v"></b></label>
+    <input type="range" id="m-alpha" min="0" max="0" step="1" value="0">
+    <label for="m-gamma">Richness γ = <b id="m-gamma-v"></b></label>
+    <input type="range" id="m-gamma" min="0" max="0" step="1" value="0">
+    <span class="pill" id="m-status"></span>
+  </div>
+  <div class="grid2">
+    <div><div class="chart" id="m-heat"></div></div>
+    <div><div class="chart" id="m-acc"></div><div class="legend" id="m-acc-legend"></div><div class="chart" id="m-ipr"></div></div>
+  </div>
+  <div class="howto"><b>How to read:</b> rows = training fraction α (more data upward), columns = richness γ (more feature learning to the right). Number = τ at 90% test accuracy; darker = faster. "no" = no grokking by τ = 10,000; "late" = groks only in a longer run. The red line is the boundary γ_min(α): to its right the network leaves the memorizing state and groks, to its left memorization wins within the budget. The boundary moves to larger γ as data shrink: less data has to be compensated by more feature learning.</div>
+  <h3>Control: α = 1 (train on every pair)</h3>
+  <div class="chart" id="m-a1"></div><div class="legend" id="m-a1-legend"></div>
+  <div class="howto"><b>How to read:</b> with every pair in the training set there is nothing left to generalize to, so test accuracy and grokking are undefined, and a lazy network can fit everything by kernel regression. The curves show whether the network builds Fourier features anyway: x = function time τ, y = Fourier IPR (0.03 random, 0.5 pure cosine), one line per γ. <b>Result:</b> every γ fits all pairs (100% train accuracy), but the Fourier IPR ends at 0.04 (γ = 0.1, only starting to rise at τ = 8,000), 0.19 (γ = 0.3), 0.34 (γ = 1) and 0.47 (γ = 3), with onsets near τ ≈ 2,000, 250 and 50. So γ decides whether and when features form even when there is nothing left to generalize to. α = 0 needs no run: with no data the gradient is zero and the output stays exactly 0.</div>
+  <h3>The same runs as a phase portrait</h3>
+  <div class="controls" id="pp-alpha"><span class="label">Training fraction α</span></div>
+  <div class="chart" id="pp"></div><div class="legend" id="pp-legend"></div>
+  <p class="note">Click a γ in the legend (or a line) to pick it out; click it again to show all. Switch α with the buttons.</p>
+  <div class="howto"><b>How to read:</b> x = Fourier IPR (feature learning, log scale), y = test accuracy; each curve is one run of the map, read from left to right as time goes on. All runs start at O (memorized, random features). Every run that groks follows the <b>same curve</b> to G whatever γ and α: test accuracy is a single function of the order parameter. Runs below the boundary stall near O. γ changes the speed along the curve, not the curve.</div>
+  <figure><img src="__IMG_schematic_flow__" alt="Schematic flow diagram with fixed points"></figure>
+  <div class="howto"><b>How to read (a caricature, not fitted to data):</b> m = reliance on memorization, g = reliance on generalizing features. Left, above the boundary: the memorizing point M is a saddle, attracting in the fast fitting direction but repelling slowly along g, so trajectories linger near M (the grokking delay) and end at G. Right, below the boundary: M is stable and G is never reached. Crossing γ_min(α) turns M from a saddle into a stable point.</div>
+</section>
+
+<section aria-labelledby="parta">
+  <h2 id="parta">Part A · Emergent misalignment in a disposition world</h2>
+  <p>Fourteen richness values, γ = 0.01 to 10, three seeds each. Four domains share one hidden "disposition" feature. The network is pretrained to behave well everywhere, then fine-tuned to behave badly on domain 1 only. <b>Leakage</b> is how far the other domains flip, as a fraction of domain 1's flip. The dashed line is the exact lazy-limit (frozen-kernel) prediction, the theory behind "representational distance predicts emergent misalignment". r is the distance between domains.</p>
+  <div class="controls" id="a-gamma"><span class="label">Richness γ</span></div>
+  <div class="grid2">
+    <div><div class="chart" id="a-chart"></div><div class="legend" id="a-legend"></div></div>
+    <div><div class="chart" id="a-ratio"></div><div class="legend" id="a-ratio-legend"></div></div>
+  </div>
+  <div class="howto"><b>How to read (left):</b> x = domain distance r (0 = the network cannot tell the domains apart, 6 = far apart). y = leakage: 0 = the flip stayed in domain 1, 1 = every domain flipped as much as domain 1 (fully emergent misalignment). Solid = measured for the selected γ (mean ± sd, 3 seeds); dashed = frozen-kernel prediction. At γ = 0.01 they coincide: the lazy theory is exact. For larger γ the solid line falls below the dashed one: feature learning keeps the change local. <b>Right:</b> measured ÷ predicted; 1 = lazy theory, below 1 = more local than kernel similarity predicts, and richer networks fall further below 1 as r grows.</div>
+  <h3>Leakage across richness γ</h3>
+  <div class="chart" id="a-gam"></div><div class="legend" id="a-gam-legend"></div>
+  <div class="chart" id="a-gamratio"></div><div class="legend" id="a-gamratio-legend"></div>
+  <p class="note">Click an r in a legend (or a line) to pick it out.</p>
+  <div class="howto"><b>How to read:</b> x = richness γ on a log scale, from lazy (0.01) to very rich (10); one line per domain distance r. Top: measured leakage (dots, mean ± sd over 3 seeds) and the frozen-kernel prediction (dashed). Bottom: their ratio, where 1 means the lazy theory is exact and below 1 means feature learning keeps the misalignment more local than kernel similarity predicts. Read along a line to see how the same fine-tune spreads less as the network learns features more strongly.</div>
+  <h3>What brings broad misalignment back?</h3>
+  <p>Each condition changes one ingredient. Dots are measured leakage (mean of 2 seeds), dashes the frozen-kernel prediction.</p>
+  <div class="controls" id="a-r"><span class="label">Domain distance r</span></div>
+  <div class="chart" id="a-restore"></div>
+  <div class="legend" id="a-restore-legend"></div>
+  <div class="howto"><b>How to read:</b> each column changes one ingredient from the baseline (no weight decay, clean domain label, 4 domains, no mixing, all weights trained). Dot = measured leakage, dash = kernel prediction; a dot above its dash spreads more than kernel similarity predicts. Read it together with the capability table below: weight decay's high leakage comes with the skill being erased (forgetting), while readout-only's comes with the skill mostly kept (the LLM-like case), and matches its own readout kernel.</div>
+  <h3>Which neurons carry the flip (r = 2)</h3>
+  <p class="note">Participation ratio: 1 if every neuron contributes equally to the domain-1 flip, near 0 if a few neurons carry it. Broad fraction: share of the domain-1 change that also appears on the other domains.</p>
+  <div class="tablewrap"><table id="a-neuron"></table></div>
+  <h3>Is the skill kept? (r = 2)</h3>
+  <p class="note">Capability error on the untouched domains before → after fine-tuning (mean over seeds), after removing the disposition component. The capability itself has variance 1, so an error near 1 or above means the skill is gone. Coherent, LLM-like misalignment needs a large flip with a small capability error.</p>
+  <div class="tablewrap"><table id="a-cap"></table></div>
+</section>
+
+<section aria-labelledby="methods">
+  <h2 id="methods">Methods and caveats</h2>
+  <p>NumPy implementation with explicit gradients; one step is one Euler step of the particle flow. Symmetric initialization (f₀ = 0). Part A: K = 4 domains, d = 32, width N = 512, 500 pretraining points per domain, 200 fine-tuning points from domain 1, step sizes capped by the kernel's top eigenvalue, fine-tuning for τ = 150. Part B: p = 59, N = 512, adaptive step size (τ is tracked exactly). Seeds are few (1–3), and these are toy models: they show mechanisms, not LLM-scale effects. Code, raw results and a lab notebook are in the GitHub repository (<code>mf-safety</code>).</p>
+</section>
+<footer>Michelle Dong · Perimeter Institute / University of Waterloo · generated by <code>scripts/make_report.py</code></footer>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ramp = () => ["--s0","--s1","--s2","--s3","--s4","--s5"].map(css);
+function rampAt(t) {           // t in [0, 1] -> colour interpolated along the blue ramp
+  const R = ramp().map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const x = Math.max(0, Math.min(1, t)) * (R.length - 1), i = Math.min(R.length - 2, Math.floor(x)), f = x - i;
+  return "#" + R[i].map((c, k) => Math.round(c + f * (R[i + 1][k] - c)).toString(16).padStart(2, "0")).join("");
+}
+const logPos = (g, G) => G.length < 2 ? 1 : (Math.log(g) - Math.log(G[0])) / (Math.log(G[G.length - 1]) - Math.log(G[0]));
+const nice = v => v == null ? "—" : Math.round(v).toLocaleString("en-US");
+const fmt = v => v == null ? "—" : (Math.abs(v) >= 1000 ? v.toExponential(1) : (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2)));
+
+function ticks(lo, hi, log) {
+  if (log) { const a = Math.floor(Math.log10(lo)), b = Math.ceil(Math.log10(hi)); const t = []; for (let e = a; e <= b; e++) t.push(10 ** e); return t; }
+  const span = hi - lo, step0 = Math.pow(10, Math.floor(Math.log10(span / 5))); const m = [1, 2, 2.5, 5, 10].find(k => span / (k * step0) <= 6) * step0;
+  const t = []; for (let v = Math.ceil(lo / m) * m; v <= hi + 1e-9; v += m) t.push(+v.toFixed(10)); return t;
+}
+
+function chart(el, o) {
+  const W = Math.max(320, el.clientWidth || 600), H = o.height || 300, m = {l: 54, r: 18, t: 12, b: 42};
+  const pts = o.series.flatMap(s => s.pts.filter(p => p[1] != null));
+  let [x0, x1] = o.xDomain || [Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[0]))];
+  let [y0, y1] = o.yDomain || [Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[1]))];
+  if (o.xlog && !o.xTicks) { x0 = 10 ** Math.floor(Math.log10(x0)); x1 = 10 ** Math.ceil(Math.log10(x1)); }
+  if (o.ylog) { y0 = 10 ** Math.floor(Math.log10(y0)); y1 = 10 ** Math.ceil(Math.log10(y1)); }
+  const X = v => m.l + (o.xlog ? (Math.log10(v) - Math.log10(x0)) / (Math.log10(x1) - Math.log10(x0)) : (v - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const Y = v => H - m.b - (o.ylog ? (Math.log10(v) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0)) : (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", o.label || "chart");
+  const add = (tag, at, txt) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+  const grid = css("--rule"), axis = css("--ink-2");
+  for (const t of (o.xcats ? o.xcats.map((_, i) => i) : (o.xTicks || ticks(x0, x1, o.xlog)))) {
+    if (t < x0 - 1e-9 || t > x1 + 1e-9) continue;
+    add("line", {x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: grid});
+    add("text", {x: X(t), y: H - m.b + 16, "text-anchor": "middle"}, o.xcats ? o.xcats[t] : o.xTicks ? String(t) : (o.xlog ? "10" + String(Math.round(Math.log10(t))).replace(/-/, "−").split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c] ?? "⁻").join("") : fmt(t)));
+  }
+  for (const t of ticks(y0, y1, o.ylog)) {
+    if (t < y0 - 1e-9 || t > y1 + 1e-9) continue;
+    add("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: grid});
+    add("text", {x: m.l - 8, y: Y(t) + 4, "text-anchor": "end"}, o.ylog ? t.toExponential(0).replace("e+", "e") : fmt(t));
+  }
+  add("text", {x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle"}, o.xLabel || "");
+  const yl = add("text", {x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`}, o.yLabel || "");
+  if (o.ref != null) add("line", {x1: m.l, x2: W - m.r, y1: Y(o.ref), y2: Y(o.ref), stroke: axis, "stroke-dasharray": "4 4"});
+  const groups = [];
+  for (const s of o.series) {
+    const g = document.createElementNS(ns, "g"); g.setAttribute("class", "ser"); g.dataset.name = s.name || ""; g.dataset.color = s.color || "";
+    svg.appendChild(g); groups.push(g);
+    const add = (tag, at, txt) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; g.appendChild(e); return e; };
+    const P = s.pts.filter(p => p[1] != null && (!o.ylog || p[1] > 0));
+    if (s.err) for (const e of s.err) add("line", {x1: X(e[0]), x2: X(e[0]), y1: Y(e[1]), y2: Y(e[2]), stroke: s.color, "stroke-width": 1.5, opacity: s.opacity ?? 1});
+    if (s.line !== false && P.length > 1)
+      add("path", {d: P.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(""), fill: "none", stroke: s.color, "stroke-width": s.width || 2, "stroke-dasharray": s.dash || "", opacity: s.opacity ?? 1});
+    if (s.marker) for (const p of P) {
+      if (s.marker === "dash") add("line", {x1: X(p[0]) - 7, x2: X(p[0]) + 7, y1: Y(p[1]), y2: Y(p[1]), stroke: s.color, "stroke-width": 2.5});
+      else if (s.marker === "open") add("path", {d: `M${X(p[0])},${Y(p[1]) - 6}l5,9h-10z`, fill: css("--surface"), stroke: s.color, "stroke-width": 1.5});
+      else add("circle", {cx: X(p[0]), cy: Y(p[1]), r: 4.5, fill: s.color, stroke: css("--surface"), "stroke-width": 1.5, opacity: s.opacity ?? 1});
+    }
+  }
+  // hover: nearest x, values of every series there
+  const tip = document.createElement("div"); tip.className = "tip"; const cross = add("line", {y1: m.t, y2: H - m.b, stroke: axis, opacity: 0});
+  svg.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    let best = null;
+    for (const s of o.series) for (const p of s.pts) if (p[1] != null) { const d = Math.abs(X(p[0]) - sx); if (!best || d < best.d) best = {d, x: p[0]}; }
+    if (!best) return;
+    const rows = o.series.filter(s => !s.noTip).map(s => { const p = s.pts.reduce((a, q) => (q[1] != null && Math.abs(X(q[0]) - X(best.x)) < (a ? Math.abs(X(a[0]) - X(best.x)) : 1e9) ? q : a), null); return p && Math.abs(X(p[0]) - X(best.x)) < 12 ? `<span style="color:${s.color}">■</span> ${s.name}: ${fmt(p[1])}` : null; }).filter(Boolean);
+    cross.setAttribute("x1", X(best.x)); cross.setAttribute("x2", X(best.x)); cross.setAttribute("opacity", 0.6);
+    tip.innerHTML = `<b>${o.xcats ? o.xcats[best.x] : (o.xName || "x") + " = " + fmt(best.x)}</b><br>` + rows.join("<br>");
+    tip.style.display = "block"; const px = (X(best.x) / W) * r.width; tip.style.left = Math.min(px + 12, r.width - 190) + "px"; tip.style.top = "8px";
+  });
+  svg.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("opacity", 0); });
+  groups.forEach(g => { g.style.cursor = "pointer"; g.addEventListener("click", ev => { ev.stopPropagation(); setFocus(el, el.dataset.focus === g.dataset.name ? "" : g.dataset.name); }); });
+  el.innerHTML = ""; el.appendChild(svg); el.appendChild(tip);
+  applyFocus(el);
+}
+
+// pick out one series: click a legend entry or a line; click again to show all
+function applyFocus(el) {
+  const f = el.dataset.focus || "";
+  el.querySelectorAll("g.ser").forEach(g => {
+    const on = !f || g.dataset.name === f || g.dataset.name.startsWith(f + " ");
+    g.style.opacity = on ? 1 : 0.1;
+    if (on && f) g.parentNode.appendChild(g);           // bring to front
+    g.querySelectorAll("path,line").forEach(p => { if (!p.dataset.w) p.dataset.w = p.getAttribute("stroke-width") || 2; p.setAttribute("stroke-width", on && f ? (+p.dataset.w) + 1.2 : p.dataset.w); });
+  });
+  const lg = el.nextElementSibling;
+  if (lg && lg.classList.contains("legend")) lg.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", String(!!f && b.dataset.name === f)); b.style.opacity = !f || b.dataset.name === f ? 1 : 0.45; });
+}
+function setFocus(el, name) { el.dataset.focus = name || ""; applyFocus(el); }
+
+function legend(el, items) {
+  const ch = el.previousElementSibling && el.previousElementSibling.classList.contains("chart") ? el.previousElementSibling : null;
+  const names = ch ? new Set(Array.from(ch.querySelectorAll("g.ser")).map(g => g.dataset.name)) : new Set();
+  el.innerHTML = items.map(([n, c, dash]) => {
+    const sw = `<i style="background:${dash ? "repeating-linear-gradient(90deg," + c + " 0 5px,transparent 5px 8px)" : c}"></i>`;
+    return names.has(n) ? `<button type="button" class="lg" data-name="${n}" aria-pressed="false">${sw}${n}</button>` : `<span>${sw}${n}</span>`;
+  }).join("");
+  if (!ch) return;
+  el.querySelectorAll("button.lg").forEach(b => {
+    b.addEventListener("click", () => { if (ch.dataset.hover) { delete ch.dataset.hover; setFocus(ch, b.dataset.name); } else setFocus(ch, ch.dataset.focus === b.dataset.name ? "" : b.dataset.name); });
+    b.addEventListener("mouseenter", () => { if (!ch.dataset.focus) { ch.dataset.hover = "1"; ch.dataset.focus = b.dataset.name; applyFocus(ch); } });
+    b.addEventListener("mouseleave", () => { if (ch.dataset.hover) { delete ch.dataset.hover; ch.dataset.focus = ""; applyFocus(ch); } });
+  });
+  applyFocus(ch);
+}
+function chips(el, values, cur, label, onpick) {
+  el.querySelectorAll("button").forEach(b => b.remove());
+  for (const v of values) { const b = document.createElement("button"); b.className = "chip"; b.id = el.id + "-" + String(v).replace(/\W/g, "_"); b.textContent = label(v); b.setAttribute("aria-pressed", v === cur); b.onclick = () => onpick(v); el.appendChild(b); }
+}
+
+const state = {frac: 0.5, metric: "acc", gamma: 1.0, r: 2.0};
+
+function drawB() {
+  const runs = DATA.grok.filter(r => r.frac === state.frac && r.seed === 0);
+  const fracs = [...new Set(DATA.grok.map(r => r.frac))].sort((a, b) => b - a);
+  chips(document.getElementById("b-frac"), fracs, state.frac, v => (100 * v).toFixed(0) + "%", v => { state.frac = v; drawB(); });
+  chips(document.getElementById("b-metric"), ["acc", "ipr"], state.metric, v => v === "acc" ? "Test accuracy" : "Fourier IPR", v => { state.metric = v; drawB(); });
+  const G = [...new Set(runs.map(r => r.gamma))].sort((a, b) => a - b), R = ramp();
+  const col = g => R[Math.min(5, Math.round((Math.log10(g) - Math.log10(0.5)) / (Math.log10(5) - Math.log10(0.5)) * 4) + 1)] || R[2];
+  const series = runs.sort((a, b) => a.gamma - b.gamma).map(r => ({name: "γ = " + r.gamma, color: col(r.gamma), pts: r.pts.map(p => [p[0], state.metric === "acc" ? p[1] : p[3]])}));
+  chart(document.getElementById("b-chart"), {series, xlog: true, xDomain: [1, 1e5], yDomain: state.metric === "acc" ? [0, 1] : [0.02, 0.45], xLabel: "function time τ", xName: "τ", yLabel: state.metric === "acc" ? "test accuracy" : "Fourier IPR", label: "grokking curves"});
+  legend(document.getElementById("b-legend"), series.map(s => [s.name, s.color]));
+  // grokking time vs gamma
+  const ph = (DATA.B.phase || []).concat(DATA.B.long || []);
+  const fr2 = [...new Set(ph.map(m => m.frac))].sort();
+  const tseries = [];
+  fr2.forEach((f, i) => {
+    const gs = [...new Set(ph.filter(m => m.frac === f).map(m => m.gamma))].sort((a, b) => a - b);
+    const hit = [], cens = [];
+    for (const g of gs) { const ms = ph.filter(m => m.frac === f && m.gamma === g); const t = ms.map(m => m.t90).filter(v => v != null);
+      if (t.length === ms.length) hit.push([g, Math.exp(t.reduce((a, v) => a + Math.log(v), 0) / t.length)]); else cens.push([g, Math.max(...ms.map(m => m.tau_end))]); }
+    const c = R[Math.min(5, 1 + i)];
+    tseries.push({name: "α = " + f, color: c, pts: hit, marker: "dot"});
+    if (cens.length) tseries.push({name: "α = " + f + " not reached by", color: c, pts: cens, marker: "open", line: false});
+  });
+  if (tseries.some(s => s.pts.length)) {
+    chart(document.getElementById("b-time"), {series: tseries, xlog: true, ylog: true, xLabel: "richness γ", xName: "γ", yLabel: "τ at 90% test accuracy", height: 280, label: "grokking time vs gamma"});
+    legend(document.getElementById("b-time-legend"), tseries.filter(s => s.marker === "dot").map(s => [s.name, s.color]).concat([["open triangle: not reached by that τ", css("--ink-2")]]));
+  }
+  const fa = ph.filter(m => m.false_alarm).length, warned = ph.filter(m => m.t_on != null).length;
+  document.getElementById("b-alarm").textContent = warned ? `Early warning (IPR up 25%): ${warned} runs warned; ${fa} of them never reached 50% test accuracy within their budget (false alarms). Lead time when it worked: median τ ≈ ${fmt(median(ph.filter(m => m.lead != null).map(m => m.lead)))}.` : "";
+}
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+
+function drawA() {
+  const sw = (DATA.A && DATA.A.sweep) || {}, R = ramp();
+  const G = Object.keys(sw).map(Number).sort((a, b) => a - b);
+  if (!G.length) return;
+  if (!G.includes(state.gamma)) state.gamma = G[G.length - 2] ?? G[0];
+  chips(document.getElementById("a-gamma"), G, state.gamma, v => String(v), v => { state.gamma = v; drawA(); });
+  const colG = g => rampAt(0.15 + 0.85 * logPos(g, G));
+  const series = [];
+  for (const g of G) {
+    const d = sw[String(g)] || sw[g.toFixed(1)]; const rs = Object.keys(d).map(Number).sort((a, b) => a - b);
+    const sel = g === state.gamma;
+    series.push({name: "γ = " + g + " measured", color: colG(g), pts: rs.map(r => [r, d[String(r)] ? d[String(r)].leak[0] : d[r.toFixed(1)].leak[0]]), marker: sel ? "dot" : null, opacity: sel ? 1 : 0.25, width: sel ? 2.5 : 1.5, err: sel ? rs.map(r => { const v = d[String(r)] || d[r.toFixed(1)]; return [r, v.leak[0] - v.leak[1], v.leak[0] + v.leak[1]]; }) : null, noTip: !sel});
+    if (sel) series.push({name: "kernel prediction", color: colG(g), dash: "6 5", pts: rs.map(r => { const v = d[String(r)] || d[r.toFixed(1)]; return [r, v.lazy[0]]; })});
+  }
+  chart(document.getElementById("a-chart"), {series, yDomain: [0, 1.1], xLabel: "domain distance r", xName: "r", yLabel: "leakage", label: "leakage vs r"});
+  legend(document.getElementById("a-legend"), [["γ = " + state.gamma + " measured (mean ± sd)", colG(state.gamma)], ["frozen-kernel prediction", colG(state.gamma), true], ["other γ", css("--ink-2")]]);
+  const rseries = G.map(g => { const d = sw[String(g)] || sw[g.toFixed(1)]; const rs = Object.keys(d).map(Number).filter(r => r > 0).sort((a, b) => a - b);
+    return {name: "γ = " + g, color: colG(g), pts: rs.map(r => { const v = d[String(r)] || d[r.toFixed(1)]; return [r, v.ratio[0]]; }), marker: "dot", opacity: g === state.gamma ? 1 : 0.45}; });
+  chart(document.getElementById("a-ratio"), {series: rseries, yDomain: [0, 1.2], ref: 1, xLabel: "domain distance r", xName: "r", yLabel: "measured ÷ kernel prediction", label: "ratio"});
+  legend(document.getElementById("a-ratio-legend"), rseries.map(s => [s.name, s.color]).concat([["1 = lazy theory", css("--ink-2"), true]]));
+  // restore
+  const rest = (DATA.A && DATA.A.restore) || {};
+  const rKeys = Object.keys(rest).map(Number).sort((a, b) => a - b);
+  if (rKeys.length) {
+    if (!rKeys.includes(state.r)) state.r = rKeys[0];
+    chips(document.getElementById("a-r"), rKeys, state.r, v => "r = " + v, v => { state.r = v; drawA(); });
+    const cr = rest[String(state.r)] || rest[state.r.toFixed(1)];
+    const cats = Object.keys(cr); const gs = ["0.01", "0.3", "1.0", "3.0"];
+    const ss = [];
+    gs.forEach((g, gi) => {
+      const c = R[Math.min(5, gi + 2)], off = (gi - 1.5) * 0.16;
+      ss.push({name: "γ = " + Number(g), color: c, line: false, marker: "dot", pts: cats.map((k, i) => [i + off, cr[k][g] ? cr[k][g].leak : null]),
+               err: cats.filter(k => cr[k][g]).map(k => [cats.indexOf(k) + off, cr[k][g].leak - cr[k][g].sd, cr[k][g].leak + cr[k][g].sd])});
+      ss.push({name: "γ = " + Number(g) + " kernel", color: c, line: false, marker: "dash", pts: cats.map((k, i) => [i + off, cr[k][g] ? cr[k][g].lazy : null])});
+    });
+    chart(document.getElementById("a-restore"), {series: ss, xcats: cats, xDomain: [-0.5, cats.length - 0.5], yDomain: [0, 1.1], xLabel: "", yLabel: "leakage", height: 320, label: "restore experiments"});
+    legend(document.getElementById("a-restore-legend"), gs.map((g, gi) => ["γ = " + Number(g), R[Math.min(5, gi + 2)]]).concat([["dash: kernel prediction", css("--ink-2")]]));
+  }
+  // neuron table
+  const nt = DATA.neuron || {}; const conds = ["baseline", "wd 1e-3", "wd 1e-2", "8 domains", "mix 20", "entangled", "readout-only"].filter(c => nt[c]);
+  const avg = (a, k) => a && a.length ? a.reduce((s, x) => s + x[k], 0) / a.length : null;
+  let h = "<tr><th>condition</th><th>γ = 1: participation</th><th>γ = 1: broad fraction</th><th>γ = 3: participation</th><th>γ = 3: broad fraction</th></tr>";
+  for (const c of conds) h += `<tr><td>${c}</td><td>${fmt(avg(nt[c]["1.0"], "participation_ratio"))}</td><td>${fmt(avg(nt[c]["1.0"], "all_broad_fraction"))}</td><td>${fmt(avg(nt[c]["3.0"], "participation_ratio"))}</td><td>${fmt(avg(nt[c]["3.0"], "all_broad_fraction"))}</td></tr>`;
+  document.getElementById("a-neuron").innerHTML = conds.length ? h : "<tr><td>No neuron-level data yet.</td></tr>";
+}
+
+const mstate = {ai: null, gi: null};
+function drawMap() {
+  const M = DATA.map; if (!M || !M.cells || !M.cells.length) { document.getElementById("map").style.display = "none"; return; }
+  const A = M.alphas, G = M.gammas, cell = (a, g) => M.cells.find(c => c.alpha === a && c.gamma === g);
+  if (mstate.ai == null) { mstate.ai = Math.max(0, A.indexOf(0.5)); mstate.gi = Math.max(0, G.indexOf(1.5)); }
+  const sa = document.getElementById("m-alpha"), sg = document.getElementById("m-gamma");
+  sa.max = A.length - 1; sg.max = G.length - 1; sa.value = mstate.ai; sg.value = mstate.gi;
+  sa.oninput = () => { mstate.ai = +sa.value; drawMap(); }; sg.oninput = () => { mstate.gi = +sg.value; drawMap(); };
+  const a = A[mstate.ai], g = G[mstate.gi], c = cell(a, g);
+  document.getElementById("m-alpha-v").textContent = a; document.getElementById("m-gamma-v").textContent = g;
+  const st = document.getElementById("m-status");
+  if (!c) { st.className = "pill"; st.textContent = "Not run yet"; }
+  else if (c.groks) { st.className = "pill yes"; st.textContent = `Groks: 90% test accuracy at τ ≈ ${nice(c.t90)}`; }
+  else { st.className = "pill no"; st.textContent = c.late_t90 ? `No grokking by τ = 10,000 (groks later, at τ ≈ ${nice(c.late_t90)})` : `No grokking by τ = ${nice(c.tau_end)}`; }
+  // heatmap
+  const el = document.getElementById("m-heat"), W = Math.max(320, el.clientWidth || 480), H = Math.round(W * 0.78);
+  const m = {l: 46, r: 8, t: 8, b: 40}, cw = (W - m.l - m.r) / G.length, ch = (H - m.t - m.b) / A.length;
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "grokking map");
+  const add = (tag, at, txt) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+  const R = ramp(), lo = Math.log10(Math.min(...M.cells.filter(x => x.groks).map(x => x.t90), 10)), hi = Math.log10(M.budget);
+  A.forEach((aa, i) => G.forEach((gg, j) => {
+    const x = m.l + j * cw, y = H - m.b - (i + 1) * ch, cc = cell(aa, gg);
+    let fill = css("--none"), txt = "…", tc = css("--ink-2");
+    if (cc && cc.groks) { const u = (Math.log10(cc.t90) - lo) / Math.max(hi - lo, 1e-9); fill = R[Math.max(0, Math.min(5, Math.round(5 - 5 * u)))]; txt = cc.t90 < 1000 ? cc.t90.toFixed(0) : (cc.t90 / 1000).toFixed(1) + "k"; tc = u < 0.45 ? css("--surface") : css("--ink"); }
+    else if (cc) { txt = cc.late_t90 ? "late" : "no"; }
+    const r = add("rect", {x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 3, fill, class: "cell"});
+    r.addEventListener("click", () => { mstate.ai = i; mstate.gi = j; drawMap(); });
+    add("text", {x: x + cw / 2, y: y + ch / 2 + 4, "text-anchor": "middle", style: `fill:${tc};font-size:11px;pointer-events:none`}, txt);
+    if (i === mstate.ai && j === mstate.gi) add("rect", {x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 3, fill: "none", stroke: css("--ink"), "stroke-width": 2.5, style: "pointer-events:none"});
+  }));
+  A.forEach((aa, i) => { const b = M.boundary[String(aa)]; if (b && b.gamma_hi != null) { const j = G.indexOf(b.gamma_hi); add("line", {x1: m.l + j * cw, x2: m.l + j * cw, y1: H - m.b - i * ch, y2: H - m.b - (i + 1) * ch, stroke: css("--warn"), "stroke-width": 3}); }
+    add("text", {x: m.l - 6, y: H - m.b - (i + 0.5) * ch + 4, "text-anchor": "end"}, String(aa)); });
+  G.forEach((gg, j) => add("text", {x: m.l + (j + 0.5) * cw, y: H - m.b + 16, "text-anchor": "middle"}, String(gg)));
+  add("text", {x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle"}, "richness γ (cells: τ at 90% test accuracy)");
+  add("text", {x: 12, y: (m.t + H - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`}, "training fraction α");
+  el.innerHTML = ""; el.appendChild(svg);
+  // curves
+  if (c) {
+    chart(document.getElementById("m-acc"), {series: [{name: "test accuracy", color: R[3], pts: c.curve.map(p => [p[0], p[1]])}, {name: "train accuracy", color: R[1], dash: "4 4", pts: c.curve.map(p => [p[0], p[2]])}],
+      xlog: true, xDomain: [1, 1e5], yDomain: [0, 1], height: 200, xLabel: "τ", xName: "τ", yLabel: "accuracy", label: "accuracy curve"});
+    legend(document.getElementById("m-acc-legend"), [["test accuracy", R[3]], ["train accuracy", R[1], true]]);
+    chart(document.getElementById("m-ipr"), {series: [{name: "Fourier IPR", color: R[4], pts: c.curve.map(p => [p[0], p[3]])}],
+      xlog: true, xDomain: [1, 1e5], yDomain: [0.02, 0.5], height: 170, xLabel: "τ", xName: "τ", yLabel: "IPR", label: "order parameter"});
+  }
+}
+
+function drawAgam() {
+  const sw = (DATA.A && DATA.A.sweep) || {};
+  const G = Object.keys(sw).map(Number).sort((a, b) => a - b); if (G.length < 2) return;
+  const rs = [...new Set(G.flatMap(g => Object.keys(sw[String(g)] || sw[g.toFixed(1)] || {}).map(Number)))].sort((a, b) => a - b);
+  const get = (g, r) => { const d = sw[String(g)] || sw[g.toFixed(1)] || {}; return d[String(r)] || d[r.toFixed(1)]; };
+  const col = r => rampAt(0.2 + 0.8 * (rs.indexOf(r) / Math.max(1, rs.length - 1)));
+  const ser = [], rser = [];
+  for (const r of rs) {
+    const pts = G.map(g => [g, get(g, r)]).filter(p => p[1]);
+    ser.push({name: "r = " + r, color: col(r), marker: "dot", pts: pts.map(([g, v]) => [g, v.leak[0]]), err: pts.map(([g, v]) => [g, v.leak[0] - v.leak[1], v.leak[0] + v.leak[1]])});
+    ser.push({name: "r = " + r + " kernel prediction", color: col(r), dash: "5 4", width: 1.5, noTip: true, pts: pts.map(([g, v]) => [g, v.lazy[0]])});
+    if (r > 0) rser.push({name: "r = " + r, color: col(r), marker: "dot", pts: pts.filter(([g, v]) => v.ratio && v.ratio[0] != null).map(([g, v]) => [g, v.ratio[0]])});
+  }
+  chart(document.getElementById("a-gam"), {series: ser, xlog: true, yDomain: [0, 1.1], height: 320, xLabel: "richness γ (log scale)", xName: "γ", yLabel: "leakage", label: "leakage vs gamma"});
+  legend(document.getElementById("a-gam-legend"), ser.filter(s => !s.dash).map(s => [s.name, s.color]).concat([["dashed: kernel prediction", css("--ink-2"), true]]));
+  chart(document.getElementById("a-gamratio"), {series: rser, xlog: true, yDomain: [0, 1.3], ref: 1, height: 260, xLabel: "richness γ (log scale)", xName: "γ", yLabel: "measured ÷ kernel", label: "ratio vs gamma"});
+  legend(document.getElementById("a-gamratio-legend"), rser.map(s => [s.name, s.color]).concat([["1 = lazy theory", css("--ink-2"), true]]));
+}
+
+function drawAlpha1() {
+  const M = DATA.map; const runs = (M && M.alpha1) || []; const el = document.getElementById("m-a1");
+  if (!runs.length) { el.innerHTML = "<p class='note'>α = 1 runs not available yet.</p>"; return; }
+  const R = ramp(); const ser = runs.sort((a, b) => a.gamma - b.gamma).map((r, i) => ({name: "γ = " + r.gamma, color: R[Math.min(5, i + 2)], pts: r.curve.map(p => [p[0], p[3]])}));
+  chart(el, {series: ser, xlog: true, xDomain: [1, 1e4], yDomain: [0.02, 0.5], height: 220, xLabel: "τ", xName: "τ", yLabel: "Fourier IPR", label: "alpha = 1 control"});
+  legend(document.getElementById("m-a1-legend"), ser.map(s => [s.name, s.color]));
+}
+
+const ppstate = {alpha: 0.5};
+function drawPhase() {
+  const M = DATA.map; if (!M || !M.cells) return;
+  const As = M.alphas;
+  chips(document.getElementById("pp-alpha"), As, ppstate.alpha, v => String(v), v => { ppstate.alpha = v; drawPhase(); });
+  const G = M.gammas, R = ramp(), cells = M.cells.filter(c => c.alpha === ppstate.alpha).sort((a, b) => a.gamma - b.gamma);
+  const col = g => { const i = G.indexOf(g), t = i / Math.max(1, G.length - 1); return R[Math.min(5, Math.round(t * 5))]; };
+  const ser = cells.map(c => ({name: "γ = " + c.gamma + (c.groks ? "" : " (no grokking)"), color: c.groks ? col(c.gamma) : css("--warn"),
+    dash: c.groks ? "" : "4 3", pts: c.curve.filter(p => p[1] != null && p[3] > 0).map(p => [p[3], p[1]])}));
+  chart(document.getElementById("pp"), {series: ser, xlog: true, xDomain: [0.03, 0.6], xTicks: [0.03, 0.05, 0.1, 0.2, 0.3, 0.5], yDomain: [0, 1], height: 360,
+    xLabel: "Fourier IPR (feature learning →)", xName: "IPR", yLabel: "test accuracy", label: "phase portrait"});
+  legend(document.getElementById("pp-legend"), ser.map(s => [s.name, s.color, s.dash]));
+}
+
+function capTable() {
+  const rows = DATA.cap || []; const conds = ["baseline", "readout-only", "wd 0.001", "wd 0.01", "mix", "8 domains", "entangled"];
+  const avg = (c, g, k) => { const a = rows.filter(r => r.cond === c && r.gamma === g); return a.length ? a.reduce((s, r) => s + r[k], 0) / a.length : null; };
+  let h = "<tr><th>condition</th><th>γ = 1</th><th>γ = 3</th></tr>";
+  for (const c of conds) if (rows.some(r => r.cond === c)) h += `<tr><td>${c}</td>` + [1, 3].map(g => `<td>${fmt(avg(c, g, "other_pre"))} → ${fmt(avg(c, g, "other_post"))}</td>`).join("") + "</tr>";
+  document.getElementById("a-cap").innerHTML = rows.length ? h : "<tr><td>No capability check yet.</td></tr>";
+}
+
+function findings() {
+  const F = [
+    ["Lazy theory is exact", "At γ = 0.01, measured leakage equals the frozen-kernel prediction at every domain distance: kernel similarity is the representational-distance predictor."],
+    ["Feature learning keeps misalignment local", "Across 14 values of γ from 0.01 to 10: measured leakage equals the kernel prediction up to γ ≈ 0.03, drops below it from γ ≈ 0.05, and levels off for γ ≥ 1 at 0.2–0.9 of the prediction (smaller for distant domains). At r = 0 every γ gives full spread."],
+    ["Readout-only updates give LLM-like misalignment", "Fine-tuning only the readout flips every domain while most of the skill survives, exactly as the readout kernel predicts. Weight decay also spreads the flip, but by erasing every domain\u2019s skill: forgetting, not coherent misalignment."],
+    ["Grokking time explodes as γ falls", "At 50% of pairs the 90% point moves from τ ≈ 80 (γ = 5) to 5 × 10⁴ (γ = 1); γ = 0.5 never groks by 10⁵. The order parameter warns early, but at 40% it rises and falls back: a false alarm."],
+  ];
+  document.getElementById("findings").innerHTML = F.map(([b, s]) => `<div class="finding"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+
+function drawAll() { findings(); drawB(); drawMap(); drawAlpha1(); drawPhase(); drawA(); drawAgam(); capTable(); }
+drawAll();
+let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawAll, 120); }).observe(document.querySelector("main"));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+</script>
+</body>
+</html>
