@@ -2,6 +2,14 @@
 
 Exported from the project's living doc ("Tutorial & Q&A" tab), sections 3c–5, plus results to date.
 
+## Reading the archived runs
+
+The raw files retain the measurements from the original experiments. In the original Part A trainer, the reported leakage uses the last logged fine-tuning step. For 422 of the 436 runs in the top-level spillover experiment directories, that observation precedes the configured endpoint. The neuron archives contain weights after one additional update beyond the configured step count. For the 416 runs with neuron archives, the largest absolute difference between a logged domain-score change and the change summed over neurons is 0.00166 or less.
+
+In these files, `ft.cap_err` is MSE against the aligned target, which includes both capability and disposition. The capability comparison in `results/capability_check.json` uses the residual after fitting the disposition coefficient. The original transformer fields `cap_pre` and `cap_post` likewise contain aligned-target MSE. New runs identify the projected metric in their config, log the exact endpoint, and use the finite-step frozen-kernel prediction. The archived baselines used continuous-time kernel flow. Both baselines omit weight decay, including for comparisons against networks trained with decay.
+
+The original fixed-step grokking trainer took an extra update when it exhausted its step budget. This affects five pilot or quick-sweep files, including the duplicate pilot/quick run at α = 0.5, γ = 1. Their weights represent step 20,001 and their logs end at 20,000. The long-run reader accounts for this legacy format on resume. Some original long-run logs repeat an observation at checkpoint or shutdown.
+
 ## Part B — Gromov's modular-addition model (calibration)
 
 **Task.** Learn c = (a + b) mod p from a fraction α of the p² pairs; predict the rest.
@@ -54,7 +62,7 @@ delays the 90% point ~90×; γ = 0.5 shows no grokking by τ = 10⁵.
   boundary). So it is a reliable *lead* signal. But it also rises in 12 runs that do not grok within their
   budget (all at α ≤ 0.5 or γ ≤ 0.75): on its own it gives [false alarms](DEFINITIONS.md#def-false-alarm) near the boundary.
 
-**Boundary map (`docs/results_map.md`, `figures/B_map.png`).** 128 runs: α = 0.3–0.95 × γ = 0.1–5, budget τ = 10⁴.
+**Boundary map (`docs/results_map.md`, `figures/B_map.png`).** 128 of 140 grid cells were run, with α = 0.3–0.95, γ = 0.1–5, and a classification budget of τ = 10⁴. The twelve unmeasured cells combine α < 0.5 with γ < 0.5. Some map entries reuse longer trajectories.
 The boundary γ_min(α) falls steeply with data: > 5 at α ≤ 0.35, (3, 5] at 0.4, (1.5, 2] at 0.45, (1, 1.5] at 0.5,
 (0.5, 0.75] at 0.55, (0.3, 0.5] at 0.6, (0.2, 0.3] at 0.65, (0.1, 0.2] for α = 0.7–0.95.
 
@@ -103,7 +111,7 @@ $$\text{leakage}=\frac{\mathrm{mean}_{k\ge2}[m_k(0)-m_k(T)]}{m_1(0)-m_1(T)},\qqu
 **Results (overnight runs, Nov 26).** Full tables: `docs/results_A.md` (auto-generated); figures
 `figures/A_leakage_vs_r.png`, `figures/A_restore.png`, `figures/A_width.png`.
 
-1. **Lazy theory is exact.** At γ = 0.01 the measured leakage equals the frozen-kernel prediction at every r
+1. **Small-γ agreement.** At γ = 0.01 the measured leakage closely tracks the frozen-kernel prediction at every r
    (3 seeds): 1.04, 0.98, 0.89, 0.79, 0.71, 0.60 for r = 0, 1, 2, 3, 4, 6.
 2. **[Feature learning](DEFINITIONS.md#def-rich-regime) keeps misalignment local.** For γ ≥ 0.3, leakage falls well below the kernel prediction
    and the gap grows with r (ratio 0.7 at r = 2, 0.2–0.4 at r = 6). Few neurons carry the change
@@ -115,7 +123,7 @@ $$\text{leakage}=\frac{\mathrm{mean}_{k\ge2}[m_k(0)-m_k(T)]}{m_1(0)-m_1(T)},\qqu
    function. That is catastrophic forgetting, not the capability-preserving misalignment seen in LLMs.
 4. **Readout-only fine-tuning gives the LLM-like signature.** Every domain flips (leakage ≈ 1.0 at r = 2) while
    most of the skill survives (capability error 0.04–0.06 → 0.10–0.14, against a capability variance of 1).
-   Its leakage equals the *readout-kernel* prediction exactly: the learned features are shared, so any change
+   Its leakage closely matches the archived *readout-kernel* prediction: the learned features are shared, so any change
    restricted to the readout spreads. Lesson: the "representational distance" that predicts emergent
    misalignment should be measured with the kernel of the parameters being fine-tuned (cf. rank-1 LoRA
    adapters inducing [emergent misalignment](DEFINITIONS.md#def-emergent-misalignment) in LLMs).

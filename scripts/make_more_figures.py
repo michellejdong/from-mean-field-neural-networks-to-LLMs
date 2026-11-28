@@ -9,7 +9,7 @@
 """
 from __future__ import annotations
 
-import glob, json, os, sys
+import json, os, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")

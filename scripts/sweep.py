@@ -4,11 +4,11 @@
     python scripts/sweep.py grokking  --workers 8          # Part B grid
     python scripts/sweep.py spillover --quick --workers 2  # small pilot grid
 
-Already finished runs (result file present) are skipped, so a sweep can be resumed.
+Already finished runs (results and companion weights present) are skipped, so a sweep can be resumed.
 """
 from __future__ import annotations
 
-import argparse, itertools, os, sys
+import argparse, itertools, json, os, sys
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -24,8 +24,16 @@ def spill_job(kw):
     import run_spillover
     tag = (f"spill_g{kw['gamma']}_r{kw['r']}_mix{kw.get('n_mix', 0)}_ff{int(kw.get('freeze_first', False))}"
            f"_N{kw['N']}_s{kw['seed']}.json")
-    if os.path.exists(os.path.join(kw["outdir"], tag)):
-        return tag + " (skipped)"
+    path = os.path.join(kw["outdir"], tag)
+    if os.path.isfile(path):
+        try:
+            with open(path) as stream:
+                result = json.load(stream)
+        except (OSError, ValueError):
+            result = {}
+        # Legacy pilots saved only JSON, before neuron-level measurements were introduced.
+        if "leakage" in result and ("neuron" not in result or os.path.isfile(path[:-5] + "_neurons.npz")):
+            return tag + " (skipped)"
     out = run_spillover.run(quiet=True, **kw)
     return f"{tag}: leakage={out['leakage']:.3f} lazy={out['lazy_leakage']:.3f}"
 
@@ -33,7 +41,8 @@ def spill_job(kw):
 def grok_job(kw):
     import run_grokking
     tag = f"grok_p{kw['p']}_f{kw['frac']}_g{kw['gamma']}_wd{kw['wd']}_N{kw['N']}_s{kw['seed']}.json"
-    if os.path.exists(os.path.join(kw["outdir"], tag)):
+    path = os.path.join(kw["outdir"], tag)
+    if os.path.isfile(path) and os.path.isfile(path[:-5] + "_weights.npz"):
         return tag + " (skipped)"
     out = run_grokking.run(quiet=True, **kw)
     acc = out["log"]["acc_te"][-1]

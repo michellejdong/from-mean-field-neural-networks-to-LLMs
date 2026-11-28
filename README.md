@@ -4,13 +4,13 @@ Fields final project (one-week speed run, Nov 25 – Dec 1, 2026). A two-layer n
 ([μP](docs/DEFINITIONS.md#def-mup)) scaling, trained as a particle system, used to study two "[narrow](docs/DEFINITIONS.md#def-narrow-fine-tuning) vs general" transitions:
 
 - **Part B — [grokking](docs/DEFINITIONS.md#def-grokking)** (calibration): Gromov's modular-addition model. How the [richness](docs/DEFINITIONS.md#def-richness) γ
-  (feature speed ÷ fitting speed) controls when the network switches from [memorizing](docs/DEFINITIONS.md#def-memorization) to the
+  (which sets how fast features move during fitting) controls when the network switches from [memorizing](docs/DEFINITIONS.md#def-memorization) to the
   Fourier algorithm, and whether [order parameters](docs/DEFINITIONS.md#def-order-parameter) warn before the jump.
 - **Part A — [emergent misalignment](docs/DEFINITIONS.md#def-emergent-misalignment)** (main result): a "[disposition](docs/DEFINITIONS.md#def-disposition) world" with K [domains](docs/DEFINITIONS.md#def-domain) sharing
-  one hidden behavioural feature. [Fine-tune](docs/DEFINITIONS.md#def-fine-tuning) on one domain with the behaviour flipped, measure how far
+  one hidden behavioral feature. [Fine-tune](docs/DEFINITIONS.md#def-fine-tuning) on one domain with the behavior flipped, measure how far
   the misalignment leaks, and compare with the exact lazy-limit ([kernel](docs/DEFINITIONS.md#def-tangent-kernel)) prediction.
 
-Pure NumPy with explicit gradients: one training step *is* one Euler step of
+The network uses NumPy with explicit gradients: one training step *is* one Euler step of
 `dθ_i/dt = -ηγ ∇Ψ(θ_i)`. No GPU needed.
 
 ![The project on one page](figures/project_map.png)
@@ -24,7 +24,7 @@ f(x)      = 1/(γN) Σ_i a_i σ(w_i·x)                      network (neurons = 
 dθ_i/dt   = -ηγ [∇Ψ(θ_i) + λθ_i],  Ψ(θ) = E[(f-y)·aσ(w·x)]   particle velocity
 ∂_t ρ     = ηγ ∇·(ρ[∇Ψ + λθ])                            mean-field PDE (Wasserstein gradient flow)
 ∂_t f(x)  = -η E[K(x,x')(f(x')-y')] - ηγλk f(x)           output: learning term has no γ
-∂_t K     = O(ηγ)                                        γ = kernel speed ÷ output speed
+∂_t K     = O(ηγ)                                        γ sets the scale of feature motion
 γ → 0:  f_t = f_0 + K(x,X)K⁻¹(I - e^{-ηKt/n})(y - f_0)   lazy limit (kernel regression)
 ```
 
@@ -46,7 +46,7 @@ $$
 $$
 
 **3. How the whole cloud moves.** The density of neurons ρ(a, w) flows like a fluid with velocity
-−ηγ(∇Ψ + λθ): the mean-field equation, a [Wasserstein gradient flow](docs/DEFINITIONS.md#def-wasserstein-gradient-flow) of the loss.
+−ηγ(∇Ψ + λθ): the mean-field equation, a [Wasserstein gradient flow](docs/DEFINITIONS.md#def-wasserstein-gradient-flow) of the regularized loss.
 
 $$
 \partial_t\rho=\eta\gamma\,\nabla_\theta\cdot\Big(\rho\,\big[\nabla_\theta\Psi+\lambda\theta\big]\Big)
@@ -60,12 +60,10 @@ $$
 K(x,x')=\frac{1}{N}\sum_{i=1}^{N}\nabla_\theta\big[a_i\sigma(w_i\cdot x)\big]\cdot\nabla_\theta\big[a_i\sigma(w_i\cdot x')\big]
 $$
 
-**5. How the kernel moves.** At a speed set by γ (and ∝ γ² at the start, because neurons come in ± pairs).
+**5. How the kernel moves.** With zero weight decay, the paired initialization cancels the first derivative for smooth activations. The early quadratic-network runs show approximately γ² scaling.
 
 $$
-\partial_t K=O(\eta\gamma)
-\qquad\Longrightarrow\qquad
-\gamma=\frac{\text{speed of the kernel}}{\text{speed of the output}}
+\partial_t K=O(\eta\gamma),\qquad \partial_t f_{\rm data}=O(\eta)
 $$
 
 **6. The [lazy limit](docs/DEFINITIONS.md#def-lazy-regime-lazy-theory).** When γ → 0 the kernel is frozen and training is [kernel regression](docs/DEFINITIONS.md#def-kernel-regression), solvable exactly.
@@ -95,7 +93,7 @@ $$
 | 𝔼 | average | over the training data (𝔼_{x′,y′}: over a second training example) | |
 | η | [learning rate](docs/DEFINITIONS.md#def-learning-rate) | step size in [function time](docs/DEFINITIONS.md#def-function-time) | mobility: velocity = mobility × force |
 | γ | [richness](docs/DEFINITIONS.md#def-richness) | output scale 1/γ, neuron speed ηγ | gear ratio between particle motion and the output; inverse stiffness |
-| λ | weight decay | penalty λ\|θ\|²/2 | a harmonic trap pulling particles to the origin |
+| λ | weight decay | particle potential λ\|θ\|²/2 | a harmonic trap pulling particles to the origin |
 | k | homogeneity degree | 2 for ReLU, 3 for σ(h) = h² | how the output scales when all weights scale |
 | K(x, x′) | tangent kernel | how much training on x′ moves the output at x | response function / propagator |
 | t, τ | training time, function time | τ = Σ η per step | time |
@@ -111,6 +109,8 @@ More: [definitions](docs/DEFINITIONS.md), [derivations](docs/DERIVATIONS.md),
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+The [experiment notes](docs/EXPERIMENTS.md#reading-the-archived-runs) explain the endpoint and metric conventions in the archived runs.
 
 ## Reproduce
 
@@ -136,7 +136,7 @@ python scripts/analyze_A.py && python scripts/analyze_B.py && python scripts/ana
 python scripts/make_explainer_figures.py && python scripts/make_theory_figures.py
 python scripts/plot_pilots.py && python scripts/plot_long.py
 python scripts/make_report.py      # report/index.html
-python scripts/build_site.py       # site/index.html (needs `npm install katex`; set KATEX=path/to/node_modules/katex)
+python scripts/build_site.py       # site/index.html (run `npm install katex` in the repo, or set KATEX to its absolute module path)
 ```
 
 Set `--workers` to the number of performance cores.
@@ -145,8 +145,8 @@ Set `--workers` to the number of performance cores.
 
 ```bash
 # missing low-data runs to tau = 1e5
-python scripts/run_grokking_long.py --frac 0.4 --gamma 0.5 --tau_max 1e5
-python scripts/run_grokking_long.py --resume results/quick_grokking/grok_p59_f0.4_g2.0_wd0.0_N512_s0.json --tau_max 1e5
+python scripts/run_grokking_long.py --resume results/long/grok_p59_f0.4_g0.5_wd0.0_N512_s0_long.json --tau_max 1e5
+python scripts/run_grokking_long.py --resume results/long/grok_p59_f0.4_g2.0_wd0.0_N512_s0_long.json --tau_max 1e5
 python scripts/run_grokking_long.py --frac 0.4 --gamma 5.0 --tau_max 1e5
 python scripts/run_grokking_long.py --resume results/long/grok_p59_f0.4_g3.0_wd0.0_N512_s0_long.json --tau_max 1e5
 # extend everything to tau = 1e6 (about 2.5M steps per run; checkpoints every 5 minutes)
@@ -167,7 +167,7 @@ python scripts/plot_long.py
 | `scripts/sweep.py` | Parallel grids for both parts |
 | `scripts/night_queue.py` | Resumable job queue (`--set night` or `--set map`); safe to stop and restart |
 | `scripts/analyze_A.py`, `analyze_B.py`, `analyze_map.py`, `check_capability.py` | Analyses → `results/*.json`, `docs/results_*.md`, figures |
-| `scripts/make_explainer_figures.py`, `make_theory_figures.py` | Explanatory and theory figures (all computed, none hand-drawn) |
+| `scripts/make_explainer_figures.py`, `make_theory_figures.py` | Explanatory and theory figures (simulations and schematic diagrams) |
 | `scripts/make_report.py` + `report_template.html` | Interactive report → `report/index.html` |
 | `scripts/build_site.py` | The project website: every doc page + the report, one page with a directory → `site/` |
 | `scripts/plot_pilots.py`, `scripts/plot_long.py` | Figures |
@@ -196,6 +196,6 @@ Every result file is JSON (config + full log); `*_weights.npz` holds final weigh
 ## Status
 
 See `CHANGELOG.md`. Day 1: code and pilots. Night of Nov 26: ~310 runs (Part A error bars, conditions, [width](docs/DEFINITIONS.md#def-width),
-[readout-only](docs/DEFINITIONS.md#def-readout-only); Part B phase diagram, boundary runs). Nov 26 afternoon: the full (α, γ) [grokking](docs/DEFINITIONS.md#def-grokking) map (128 runs) and
+[readout-only](docs/DEFINITIONS.md#def-readout-only); Part B phase diagram, boundary runs). Nov 26 afternoon: the (α, γ) [grokking](docs/DEFINITIONS.md#def-grokking) map (128 runs) and
 the α = 1 control; Part A at 14 [richness](docs/DEFINITIONS.md#def-richness) values from 0.01 to 10 (252 [baseline](docs/DEFINITIONS.md#def-baseline) runs); theory pages, derivations,
 explanatory figures, a website with clickable definitions. Still to do: slide deck; τ = 10⁶ runs on a laptop.

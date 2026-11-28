@@ -175,6 +175,8 @@ def main():
     for f in LINK_FILES:
         if os.path.exists(os.path.join(ROOT, f)):
             print(f"{f}: {link_file(f, defs, write=not check)} links")
+    if check:
+        return
     json.dump({d["id"]: {k: d[k] for k in ("term", "definition", "symbol", "values", "section", "aliases")} for d in defs},
               open(os.path.join(ROOT, "results", "glossary.json"), "w"), ensure_ascii=False, indent=1)
     print(len(defs), "terms -> results/glossary.json")

@@ -3,7 +3,7 @@
 **Short answer.** We are testing the same two questions in three transformer models, in this order: Option 1, a
 one-layer attention model whose heads are the mean-field particles; Option 3, a standard one-layer transformer
 (Nanda et al.'s [grokking](DEFINITIONS.md#def-grokking) model) with the γ dial; Option 2, MLP [neurons](DEFINITIONS.md#def-neuron) as particles feeding a linear attention layer
-(in-context learning). First result: in Option 1 the [lazy theory](DEFINITIONS.md#def-lazy-regime-lazy-theory) is exact for the transformer too ([leakage](DEFINITIONS.md#def-leakage) 0.861
+(in-context learning). First result: in Option 1 the transformer closely matches the [lazy prediction](DEFINITIONS.md#def-lazy-regime-lazy-theory) ([leakage](DEFINITIONS.md#def-leakage) 0.861
 measured vs 0.860 predicted at γ = 0.01, r = 2).
 
 ## Option 1: mean-field attention (heads are the particles)
@@ -23,11 +23,10 @@ $$
 
 Training: [learning rate](DEFINITIONS.md#def-learning-rate) ηγ²H, so each head θ_h = (Q_h, K_h, v_h, a_h) moves at speed ηγ, exactly as the [neurons](DEFINITIONS.md#def-neuron) did.
 As the number of heads H → ∞ at fixed head size, this is the infinite-head limit of Bordelon, Chaudhry and Pehlevan
-(2024): a [Wasserstein gradient flow](DEFINITIONS.md#def-wasserstein-gradient-flow) of the distribution of heads. All our derivations (D1–D7) carry over with the
-neuron replaced by a head. With frozen, uniform attention the model is exactly our two-layer network acting on the
+(2024): a [Wasserstein gradient flow](DEFINITIONS.md#def-wasserstein-gradient-flow) of the distribution of heads. The particle and kernel equations apply with a head in place of a neuron. The homogeneous weight-decay formula in D5 requires a separate derivation because rescaling Q and K changes the softmax weights. With frozen, uniform attention the model is exactly our two-layer network acting on the
 averaged sequence; learned attention adds the ability to choose *which tokens* to read.
 
-**Checks.** Every gradient matches finite differences; the [tangent kernel](DEFINITIONS.md#def-tangent-kernel) predicts a small training step exactly.
+**Checks.** Every gradient matches finite differences; the [tangent kernel](DEFINITIONS.md#def-tangent-kernel) predicts the first-order change in a small training step.
 
 **Part B ([grokking](DEFINITIONS.md#def-grokking)).** Sequences [a, b, =] → (a + b) mod 23; 256 heads, quadratic [activation](DEFINITIONS.md#def-activation). Variant with two random
 distractor tokens [a, b, n₁, n₂, =], where attention must learn where to look.

@@ -59,10 +59,9 @@ $$\partial_tf_t(x)=-\eta\,\mathbb E\big[K_t(x,x')(f_t(x')-y')\big]-\eta\gamma\la
 - Without [weight decay](DEFINITIONS.md#def-weight-decay), *every network that fits the training set exactly* has Ψ ≡ 0, so it is a fixed point.
   [Memorizing](DEFINITIONS.md#def-memorization) and [generalizing](DEFINITIONS.md#def-generalization) solutions are both fixed points: a huge degenerate manifold. Which one training
   reaches is decided by the dynamics (the implicit bias of the flow), not by the energy.
-- With weight decay the degeneracy is lifted: fixed points minimize L + λ-term, and low-norm solutions
-  (the Fourier solution has lower norm than memorization) win.
+- With weight decay, a stationary particle balances the loss gradient against the force toward the origin. Nonzero weights generally leave a residual training error.
 - In the reduced picture: **O** (start), **M** (memorizing kernel solution) and **G** (Fourier solution).
-  Above the boundary γ_min(α), M is a *[saddle](DEFINITIONS.md#def-saddle)*: attracting in the fast "fit the data" directions, weakly
+  In this schematic model above the boundary γ_min(α), M is a *[saddle](DEFINITIONS.md#def-saddle)*: attracting in the fast "fit the data" directions, weakly
   repelling along the slow "learn features" direction, so the network lingers there (the [grokking](DEFINITIONS.md#def-grokking) delay) and
   then escapes to G. Below the boundary, M is effectively *stable*: no grokking.
 
@@ -82,10 +81,7 @@ sense. Three things play RG-like roles:
 
 **Phase portrait from real runs.** x-axis: [Fourier IPR](DEFINITIONS.md#def-fourier-ipr) (0.03 = random features, 0.5 = pure Fourier features).
 y-axis: test accuracy (0.017 = chance, 1 = perfect [generalization](DEFINITIONS.md#def-generalization)). Each curve is one run; arrows show the
-direction of training. All runs start at O (memorized, random features). Every run that [groks](DEFINITIONS.md#def-grokking) follows the *same
-curve* to G, whatever γ and α: test accuracy is a single function of the [order parameter](DEFINITIONS.md#def-order-parameter). Runs below the boundary
-(α = 0.4 with γ = 1 or 3; α = 0.5 with γ = 0.5) stall near O. What γ changes is the *speed* along the curve,
-not the curve.
+direction of training. At initialization the features are random and the output is zero. The runs that grok move toward higher IPR and test accuracy, but the same IPR can correspond to different accuracies. For α = 0.5 and seed 0, the observations nearest IPR = 0.12 give about 88% accuracy at γ = 1 and 76% at γ = 5. Some low-data runs turn back toward lower IPR.
 
 ![Schematic flow](../figures/schematic_flow.png)
 

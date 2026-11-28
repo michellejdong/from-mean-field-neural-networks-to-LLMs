@@ -57,7 +57,7 @@ Every pilot, fix and run, newest last. Result folders are named in brackets.
 - Halving γ from 2 to 1 delays the 90% point by ~90× (600 → 5.3e4): far steeper than 1/γ.
 - At α = 0.4 neither γ = 1 (to 1e5) nor γ = 3 (to 1.8e4) generalizes. Their IPR rises, peaks near
   τ ≈ 10³ and then *decays*: a false early-warning signal (the order parameter moves, but no grokking follows).
-  γ = 3 γ = 3 needs a ~3× smaller stable
+  γ = 3 needs a ~3× smaller stable
   step (blow-ups at η ≈ 0.17), so its long run is slow.
 - Added periodic checkpointing (every 5 min) to `run_grokking_long.py` so long runs can be stopped and resumed.
 - Not run here (resume commands in README): α = 0.4 at γ = 0.5, 2, 5; everything to τ = 10⁶.
@@ -77,7 +77,7 @@ Every pilot, fix and run, newest last. Result folders are named in brackets.
   signal raises leakage (γ = 1: 0.41 → 0.62) but stays below the kernel prediction. Mixing 20 aligned points
   per other domain cuts leakage to ~0.15. Eight domains change nothing.
 - Fix: readout-only runs must be compared with the *readout* (conjugate) kernel, not the full tangent kernel.
-  The first 12 readout-only runs were moved to `results/superseded_readout_lazy/` and are re-queued.
+  Six superseded readout-only runs (12 files) are archived in `results/superseded_readout_lazy/` for comparison.
 
 ### Block 2 (01:23–): rest of A2, width check, start of the grokking phase diagram  [results/A_restore, results/A_width, results/B_phase]
 - **Correction to block 1:** with the right baseline (readout kernel), readout-only fine-tuning matches the
@@ -122,7 +122,7 @@ Every pilot, fix and run, newest last. Result folders are named in brackets.
   each run stopped at 3× its grokking time. Queue: `scripts/night_queue.py --set map` (resumable).
 - Boundary γ_min(α) (largest γ that fails, smallest that groks): α = 0.3, 0.35: > 5; 0.4: (3, 5]; 0.45: (1.5, 2];
   0.5: (1, 1.5]; 0.55: (0.5, 0.75]; 0.6: (0.3, 0.5]; 0.65: (0.2, 0.3]; 0.7–0.95: (0.1, 0.2].
-  γ = 0.1 never groks by τ = 10⁴ at any α ≤ 0.95.
+  At γ = 0.1, none of the ten tested fractions (α = 0.5–0.95) reached 90% test accuracy by τ = 10⁴.
 
 ### α = 1 control  [results/B_alpha1, figures/B_alpha1.png]
 - Train on every pair (no test set). All γ reach 100% train accuracy, but the Fourier IPR ends at 0.04 (γ = 0.1,

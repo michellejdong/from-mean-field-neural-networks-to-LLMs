@@ -30,13 +30,17 @@ def run(a):
     ttr = D["Xtr"][:, :, :V].argmax(-1); tte = D["Xte"][:, :, :V].argmax(-1)
     Ytr = D["Ytr"].astype(np.float32)
     m = TinyTransformer(V, D["T"], a.p, n=a.n, H=a.heads, m=4 * a.n, gamma=a.gamma, seed=a.seed)
-    lam = m.calibrate(ttr)
+    m.calibrate(ttr)
     m.remember_init("train", ttr); m.remember_init("test", tte)
     eta = a.eta0; tau, step = 0.0, 0; best = np.inf; ck = (m.params(), 0.0, 0); t90 = None
     log = {k: [] for k in ("tau", "eta", "loss", "acc_tr", "acc_te", "ipr", "attn_ab", "wall")}
     next_log, t0 = 0.0, time.time()
-    while tau < a.tau_max:
-        if tau >= next_log:
+    if a.max_steps < 0 or a.tau_max < 0 or eta <= 0 or a.eta_max <= 0:
+        raise ValueError("invalid step budget, time budget, or learning rate")
+    saved_best, saved_t90, saved_len, saved_next_log = best, t90, 0, next_log
+    while True:
+        finished = step >= a.max_steps or tau >= a.tau_max
+        if tau >= next_log or finished:
             Ftr = m.forward(ttr, "train"); Fte = m.forward(tte, "test")
             al = m._net(tte[:256])[1]["al"]
             vals = dict(tau=tau, eta=eta, loss=float(0.5 * np.sum((Ftr - Ytr) ** 2) / len(ttr)),
@@ -50,19 +54,33 @@ def run(a):
             if not a.quiet and len(log["tau"]) % 10 == 0:
                 print(f"tau {tau:9.1f} eta {eta:.4f} loss {vals['loss']:.4f} tr {vals['acc_tr']:.3f} te {vals['acc_te']:.3f} "
                       f"ipr {vals['ipr']:.3f}", flush=True)
-            if (t90 is not None and tau >= a.stop_factor * max(t90, 1.0)) or vals["loss"] < 1e-7 or step >= a.max_steps:
+            if (t90 is not None and tau >= a.stop_factor * max(t90, 1.0)) or vals["loss"] < 1e-7 or finished:
                 break
-        loss = m.step(ttr, Ytr, eta)
+        dt = min(eta, a.tau_max - tau)
+        loss = m.step(ttr, Ytr, dt)
         if not np.isfinite(loss) or loss > max(20 * best, 0.05):
-            m.set_params(ck[0]); tau, step = ck[1], ck[2]; eta *= 0.5; continue
-        best = min(best, loss); tau += eta; step += 1
+            m.set_params(ck[0])
+            tau, step = ck[1], ck[2]
+            best, t90, next_log = saved_best, saved_t90, saved_next_log
+            for values in log.values():
+                del values[saved_len:]
+            eta *= 0.5
+            if eta < 1e-14 or tau + eta == tau:
+                raise FloatingPointError("no stable step size found")
+            continue
+        best = min(best, loss); tau += dt; step += 1
         if step % 500 == 0:
             ck = (m.params(), tau, step)
+            saved_best, saved_t90 = best, t90
+            saved_len, saved_next_log = len(log["tau"]), next_log
         if step % 1000 == 0:
             eta = min(a.eta_max, eta * 1.25)
     out = dict(config=vars(a), log=log, t90=t90, steps=step)
     os.makedirs(a.outdir, exist_ok=True)
-    json.dump(out, open(os.path.join(a.outdir, tag(a) + ".json"), "w"))
+    path = os.path.join(a.outdir, tag(a) + ".json")
+    with open(path + ".tmp", "w") as stream:
+        json.dump(out, stream, allow_nan=False)
+    os.replace(path + ".tmp", path)
     return out
 
 

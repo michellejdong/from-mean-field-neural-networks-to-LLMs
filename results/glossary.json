@@ -57,7 +57,7 @@
   "term": "Richness",
   "definition": "How fast the network's internal features move compared with how fast its output fits the data. The dial of the whole project.",
   "symbol": "γ (`gamma`)",
-  "values": "γ → 0: lazy; γ ≈ 1: rich; we use 0.01–5",
+  "values": "γ → 0: lazy; γ ≈ 1: rich; 0.01–10 in the Part A sweep",
   "section": "The network and its training",
   "aliases": [
    "richness"
@@ -734,7 +734,7 @@
  },
  "def-saddle": {
   "term": "Saddle",
-  "definition": "A fixed point that attracts along some directions and repels along others; escaping it slowly gives the grokking delay.",
+  "definition": "A fixed point that attracts along some directions and repels along others. Slow escape is one possible model of the grokking delay.",
   "symbol": "",
   "values": "M above the boundary",
   "section": "Theory terms",

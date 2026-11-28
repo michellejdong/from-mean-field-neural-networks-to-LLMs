@@ -5,7 +5,7 @@
 """
 from __future__ import annotations
 
-import argparse, os, subprocess, sys, time
+import argparse, json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); PY = sys.executable
@@ -54,25 +54,40 @@ def opt1():
     return J
 
 
+def finished(job):
+    name, path, _ = job
+    try:
+        with open(path) as stream:
+            result = json.load(stream)
+    except (OSError, ValueError):
+        return False
+    if name.startswith("tfB_") and not os.path.isfile(path[:-5] + "_weights.npz"):
+        return False
+    return isinstance(result, dict) and "config" in result and ("leakage" in result or "log" in result)
+
+
 SETS = dict(opt1=opt1)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--set", default="opt1"); ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--minutes", type=float, default=120); ap.add_argument("--status", action="store_true")
     a = ap.parse_args(); J = SETS[a.set]()
-    todo = [j for j in J if not os.path.exists(j[1])]
+    todo = [j for j in J if not finished(j)]
     print(f"status: {len(J) - len(todo)} done, {len(todo)} pending", flush=True)
     if a.status:
         sys.exit()
     t_end = time.time() + 60 * a.minutes
 
     def work(j):
-        if time.time() > t_end or os.path.exists(j[1]):
+        if time.time() > t_end or finished(j):
             return
         print(f"[{time.strftime('%H:%M:%S')}] start {j[0]}", flush=True)
         r = subprocess.run(j[2], capture_output=True, text=True)
         if r.returncode:
             print(f"FAILED {j[0]}: {r.stderr[-400:]}", flush=True)
+            return j[0]
     with ThreadPoolExecutor(a.workers) as ex:
-        list(ex.map(work, todo))
+        failed = [name for name in ex.map(work, todo) if name]
+    if failed:
+        raise SystemExit("Failed jobs: " + ", ".join(failed))
     print(f"[{time.strftime('%H:%M:%S')}] block done", flush=True)

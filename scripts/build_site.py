@@ -10,12 +10,12 @@ Routing is by URL hash (#theories, #faq, ...); headings get page-prefixed ids (#
 """
 from __future__ import annotations
 
-import html, json, os, re, shutil, subprocess, sys
+import html, json, os, re, shutil, subprocess
 import markdown
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "site")
-KATEX = os.environ.get("KATEX", "/home/claude/tools/node_modules/katex")
+KATEX = os.environ.get("KATEX", "katex")
 
 # (id, title in the directory, group, source file or None, one-line description)
 PAGES = [
@@ -110,7 +110,8 @@ def md_to_html(pid, src):
         if norm == os.path.normpath("docs/DEFINITIONS.md") and frag.startswith("def-"):
             return f'href="#{frag}" class="term" data-def="{frag}"'
         if norm in FILE2PAGE:
-            return f'href="#{FILE2PAGE[norm]}"'
+            page = FILE2PAGE[norm]
+            return f'href="#{slugify_for(page)(frag, "-") if frag else page}"'
         if norm.startswith("figures" + os.sep):
             figs.add(os.path.basename(norm)); return f'href="figures/{os.path.basename(norm)}"'
         return f'href="#{pid}" title="{html.escape(norm)} (in the repository)"'
