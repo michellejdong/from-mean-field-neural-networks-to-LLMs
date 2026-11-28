@@ -1,0 +1,82 @@
+{
+  "trainer": "393949113334363236b397b833ca9958e729e8fa",
+  "seed": 0,
+  "gamma": 4,
+  "requested_core": "native",
+  "prefix": true,
+  "split_hash": "0615372d66f6591cef22a9c6bb040e2dfcdf5c65ad8bdba02ab72881dabd0096",
+  "trace": {
+    "attempts": 3820,
+    "restores": [
+      257,
+      621,
+      3627
+    ],
+    "samples": [
+      {
+        "attempt": 1,
+        "eta": 0.1,
+        "loss": 0.5,
+        "weights": "f309b5cc286ac8d7c120b4d97e4821d34aef810535973c8118ebf54c6eb21073"
+      },
+      {
+        "attempt": 2,
+        "eta": 0.1,
+        "loss": 0.4880094373548353,
+        "weights": "b8a416425f0d2f7c376f70ecbcbcb975e337151e04c0eba8403224429e3e5dcd"
+      },
+      {
+        "attempt": 10,
+        "eta": 0.1,
+        "loss": 0.4735942943676098,
+        "weights": "1502ad91be6a0d885920fb10fcb3fbdfc8b1867771ff0e52547ebdc40067355a"
+      },
+      {
+        "attempt": 100,
+        "eta": 0.1,
+        "loss": 0.3959997641073691,
+        "weights": "f2d0deb98c1a297d229a3799295ce0d93d4c92e33fd69e0ecfa4678b48c2e069"
+      },
+      {
+        "attempt": 500,
+        "eta": 0.05,
+        "loss": 0.2757947148503484,
+        "weights": "799c712cbbf5b06605b58d817777e7aca41e6d5616446b3b1cdf021dc468105b"
+      },
+      {
+        "attempt": 1000,
+        "eta": 0.025,
+        "loss": 0.36801650588576856,
+        "weights": "a83070fd493480de345f104860fbefe39d092538082f93671b83510524b72b02"
+      },
+      {
+        "attempt": 2000,
+        "eta": 0.03125,
+        "loss": 0.03591744190937764,
+        "weights": "b67887b2565817b095d153f8a1a669aa782fcf0948fc47ea354bc3adbc129a51"
+      }
+    ],
+    "initial_weights": "28a206c084601c32993d26fee5fb5ce5e1d3af959835b576c7956f6b7cdefd46"
+  },
+  "backend": {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libopenblas",
+    "version": "0.3.23.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Zen"
+  },
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "numpy": "1.26.4",
+  "python": "3.11.18",
+  "workflow": "46197642030",
+  "runner": "GitHub Actions 1000000091",
+  "job": "train",
+  "files": {
+    "tfB_p23_f0.7_n0_g4.0_H256_s0.json": "a414680cabf14716369288a5de81a1d9a0f2446ac17bcd27556cbd37d9c7c2ca",
+    "tfB_p23_f0.7_n0_g4.0_H256_s0_weights.npz": "bf10cd2afaaeb397b13cec99f199f93aa3403eeb09eeebc505db86da776620e3"
+  }
+}

@@ -332,7 +332,7 @@ article.doc a.term:hover, a.term:hover, span.term:hover { color: var(--accent); 
 <code>dθ_i/dt = -ηγ ∇Ψ(θ_i)</code>. No GPU needed.</p>
 <p><img alt="The project on one page" src="figures/project_map.png" loading="lazy" /></p>
 <p>The <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/pr3/README.md">PR #3 reproduction</a> compares 646 fresh training runs with their archived results.</p>
-<p>The <a href="#transformers">transformer extension</a> analyzes 54 archived runs across three models, including 49 added in the second archive. <a href="#results-tf">Run tables and figures</a> · <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/transformers49/README.md">Fresh rerun of the 49 additions</a></p>
+<p>The <a href="#transformers">transformer extension</a> analyzes 54 archived runs across three models, including 49 added in the second archive. <a href="#results-tf">Run tables and figures</a> · <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/transformers49/README.md">Fresh rerun of the 49 additions</a> · <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/attention-seeds/README.md">Paired γ = 2 and γ = 4 seed study</a></p>
 <h2 id="overview-core-equations">Core equations</h2>
 <p>The short version, as plain text:</p>
 <pre><code>f(x)      = 1/(γN) Σ_i a_i σ(w_i·x)                      network (neurons = particles θ_i = (a_i, w_i))
@@ -1044,6 +1044,7 @@ model) with the γ dial; Option 2, MLP <a href="#def-neuron" class="term" data-d
 </ul>
 <p>The second archive adds 49 training records to the five Option 1 Part A runs already present. The tables below use these 54 saved runs. The <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/pr3/README.md">646-run reproduction</a> covers the earlier experiment set. Its fresh trajectories and comparisons are available alongside these historical measurements.</p>
 <p>The <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/transformers49/README.md">49-run reproduction</a> revises two numbers in the historical results below. At γ = 4, the head-based model’s final test accuracy fell from 76.1% to 66.7%, below the fresh γ = 2 run at 71.1%. At γ = 3 and r = 6, attention leakage moved from 0.401 to 0.353 and the frozen-kernel prediction from 0.753 to 0.437. The in-context reduction in leakage at γ = 1 and r = 3 reproduced to three decimal places.</p>
+<p>Across <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/attention-seeds/README.md">16 new paired seeds</a>, the head-based model averaged 73.55% held-out accuracy at γ = 4 and 71.50% at γ = 2. The richer model won 11 pairs, tied two, and lost three. The seed-0 ranking in the 49-run reproduction did not generalize across these seeds. On one Linux CPU, changing the OpenBLAS kernel moved corrected seed-0 γ = 4 accuracy from 82.4% to 67.3% with identical initial weights.</p>
 <h2 id="transformers-option-1-mean-field-attention-heads-are-the-particles">Option 1: mean-field attention (heads are the particles)</h2>
 <p><strong>Model</strong> (<code>mfsafety/attention.py</code>). Each head h has query and key matrices Q_h, K_h (d × D, d = 4), a value
 direction v_h and a readout a_h, and reads the sequence from its last token:</p>
@@ -6866,6 +6867,12 @@ represent modular addition); above γ = 3 the step size must start near 0.4/γ, 
 <li>Reran all 49 configurations added by the second archive at the fixes merged in #5. The <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/transformers49/README.md">paired comparison</a> links the raw outputs and ten validated grokking checkpoints.</li>
 <li>None of the ten grokking runs reached 90% held-out accuracy. The richest head-based model fell from 76.1% to 66.7%, below the fresh γ = 2 run at 71.1%. The tiny transformer at γ = 0.1 newly reached 99% training accuracy.</li>
 <li>At γ = 3 and r = 6 the attention model’s measured-to-kernel leakage gap narrowed from 0.352 to 0.084. Across the 12 in-context runs, all 48 measured leakage ratios reproduced within 0.00017.</li>
+</ul>
+<h3 id="notebook-matched-2-and-4-attention-experiments">Matched γ = 2 and γ = 4 attention experiments</h3>
+<ul>
+<li>Across 16 new matched seeds, mean held-out accuracy was 71.50% at γ = 2 and 73.55% at γ = 4. The γ = 4 model won 11 pairs, tied two, and lost three. All 32 runs stayed below 90% at logged evaluations.</li>
+<li>Both historical γ = 4 checkpoints solved all 101 seed-0 test pairs covered by a reversal in training. On the other 58, the number correct fell from 20 to five. <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/attention-seeds/README.md">Paired results, controlled comparisons, and checkpoints</a></li>
+<li>On one Linux CPU, changing OpenBLAS dispatch at fixed seed moved corrected γ = 4 accuracy by 15.09 percentage points. Switching trainer revisions with dispatch fixed changed at most two answers out of 159. The exact kernels in the historical runs are undocumented.</li>
 </ul></article>
 </div>
 </div>

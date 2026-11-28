@@ -29,7 +29,7 @@ Larger γ still sped up training-set memorization. The fitted exponent in time t
 
 Seven archived records exceeded their step caps. All ten fresh runs respected both their step and function-time limits. The archive’s last logged evaluation can precede its final update. The CSV includes both last observed function times.
 
-The γ = 4 accuracy gap was visible by τ ≈ 98. Archived accuracy was 76.1% there, against 66.0% in the fresh Linux run. We also ran both trainer revisions to a time budget of 100 on one Mac, with the same inputs, seed, NumPy version, and single-thread setting. After 1,801 updates, their saved weights scored 124/159 (original) and 123/159 (corrected). The same corrected trainer therefore produced different early outcomes across the two environments. This comparison leaves the contribution of individual numerical libraries or hardware unresolved. [Short trajectories, checkpoints, and environment](early-control)
+The γ = 4 accuracy gap was visible by τ ≈ 98. Archived accuracy was 76.1% there, against 66.0% in the fresh Linux run. We also ran both trainer revisions to a time budget of 100 on one Mac, with the same inputs, seed, NumPy version, and single-thread setting. After 1,801 updates, their saved weights scored 124/159 (original) and 123/159 (corrected). The same corrected trainer therefore produced different early outcomes across the two environments. This comparison leaves the contribution of individual numerical libraries or hardware unresolved. [Short trajectories, checkpoints, and environment](early-control) · [Follow-up across seeds and numerical backends](../attention-seeds/README.md)
 
 ## Attention spillover
 
