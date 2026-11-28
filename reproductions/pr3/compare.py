@@ -30,9 +30,12 @@ def validate(path, old, new):
     c, before = new["config"], old["config"]
     for name in ("p", "frac", "gamma", "seed", "K", "r", "N", "d", "H", "n", "dh", "m", "n_pre", "steps",
                  "pre_steps", "n_ft", "n_mix", "freeze_first", "entangled", "wd", "disp_scale", "ft_tau",
-                 "readout_only", "max_steps", "tau_max", "eta_max", "qk_scale", "n_kernel"):
+                 "readout_only", "max_steps", "tau_max", "eta_max", "qk_scale", "n_kernel", "n_test",
+                 "heads", "stop_factor", "eta0"):
         if name in before and c[name] != before[name]:
             raise ValueError(f"{path}: input mismatch for {name}")
+    if "eta" in before and not math.isclose(c["eta"], before["eta"], rel_tol=1e-12):
+        raise ValueError(f"{path}: input step size differs")
     filename = path.name
     if filename.startswith("spill_"):
         if new["ft"]["step"][-1] != c["ft_steps"] or new["ft"]["step"] != new["lazy"]["step"]:
@@ -87,6 +90,11 @@ def row(key, old, new):
             result["original_"+k] = old[k]
             result["rerun_"+k] = new[k]
             result["delta_"+k] = new[k] - old[k]
+        if "leakage_on_kernel_subset" in new:
+            result["rerun_leakage_on_kernel_subset"] = new["leakage_on_kernel_subset"]
+        if "neuron" in new:
+            result["original_participation_ratio"] = old.get("neuron", {}).get("participation_ratio")
+            result["rerun_participation_ratio"] = new["neuron"]["participation_ratio"]
         if "ft" in new:
             result["original_last_ft_step"] = old["ft"]["step"][-1]
             result["rerun_last_ft_step"] = new["ft"]["step"][-1]
@@ -131,7 +139,7 @@ def main():
         rows.append(row(k, old, new))
     fields = dict.fromkeys(k for r in rows for k in r)
     with args.out.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"Validated and paired {len(rows)} runs.")
