@@ -12,7 +12,9 @@ The second archive adds 49 training records to the five Option 1 Part A runs alr
 
 The [49-run reproduction](../reproductions/transformers49/README.md) revises two numbers in the historical results below. At γ = 4, the head-based model’s final test accuracy fell from 76.1% to 66.7%, below the fresh γ = 2 run at 71.1%. At γ = 3 and r = 6, attention leakage moved from 0.401 to 0.353 and the frozen-kernel prediction from 0.753 to 0.437. The in-context reduction in leakage at γ = 1 and r = 3 reproduced to three decimal places.
 
-Across [16 new paired seeds](../reproductions/attention-seeds/README.md), the head-based model averaged 73.55% held-out accuracy at γ = 4 and 71.50% at γ = 2. The richer model won 11 pairs, tied two, and lost three. The seed-0 ranking in the 49-run reproduction did not generalize across these seeds. On one Linux CPU, changing the OpenBLAS kernel moved corrected seed-0 γ = 4 accuracy from 82.4% to 67.3% with identical initial weights.
+On Haswell, across [16 new paired seeds](../reproductions/attention-seeds/README.md), the head-based model averaged 73.55% held-out accuracy at γ = 4 and 71.50% at γ = 2. The richer model won 11 pairs, tied two, and lost three. The seed-0 ranking in the 49-run reproduction did not generalize across these seeds. On one Linux CPU, changing the OpenBLAS kernel moved corrected seed-0 γ = 4 accuracy from 82.4% to 67.3% with identical initial weights.
+
+On Sandybridge, γ = 4 won 15 of those 16 pairs. It averaged 73.74% held-out accuracy, compared with 70.13% for γ = 2. The paired mean advantage was 3.62 percentage points (95% bootstrap interval 2.16 to 5.11). [Sandybridge and Haswell results by seed](../reproductions/attention-seeds/sandybridge/README.md)
 
 ## Option 1: mean-field attention (heads are the particles)
 

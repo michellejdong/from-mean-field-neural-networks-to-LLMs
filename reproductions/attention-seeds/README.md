@@ -2,6 +2,8 @@
 
 The seed-0 rerun favored γ = 2. Across 16 new paired seeds, γ = 4 averaged **73.55%** held-out accuracy and γ = 2 averaged **71.50%**. γ = 4 won 11 pairs, tied two, and lost three. Its mean advantage was **2.04 percentage points** (paired 95% bootstrap interval 0.86 to 3.26). We held seed 0 out of this estimate because its reversal prompted the study. [Individual seed results](paired-seeds.csv)
 
+A follow-up ran the same 16 pairs on Sandybridge. γ = 4 won 15 pairs there and led by 3.62 percentage points on average, compared with 2.04 points on Haswell. [Cross-kernel comparison](sandybridge/README.md)
+
 ![Paired accuracy differences and controlled seed-zero comparisons](ranking.png)
 
 ## How the ranking varied

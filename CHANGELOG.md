@@ -227,3 +227,7 @@ Every pilot, fix and run, newest last. Result folders are named in brackets.
 - Across 16 new matched seeds, mean held-out accuracy was 71.50% at γ = 2 and 73.55% at γ = 4. The γ = 4 model won 11 pairs, tied two, and lost three. All 32 runs stayed below 90% at logged evaluations.
 - Both historical γ = 4 checkpoints solved all 101 seed-0 test pairs covered by a reversal in training. On the other 58, the number correct fell from 20 to five. [Paired results, controlled comparisons, and checkpoints](reproductions/attention-seeds/README.md)
 - On one Linux CPU, changing OpenBLAS dispatch at fixed seed moved corrected γ = 4 accuracy by 15.09 percentage points. Switching trainer revisions with dispatch fixed changed at most two answers out of 159. The exact kernels in the historical runs are undocumented.
+
+### Same 16 attention seeds on Sandybridge
+
+Reran both γ values from scratch and rescored all 64 Sandybridge and Haswell checkpoints. γ = 4 led on both kernels, winning 15 of 16 Sandybridge pairs with a mean advantage of 3.62 percentage points. On Haswell it won 11, tied two, and led by 2.04 points on average. [Results and checkpoints](reproductions/attention-seeds/sandybridge/README.md)

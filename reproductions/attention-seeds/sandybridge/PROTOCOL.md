@@ -1,0 +1,5 @@
+# Sandybridge replication protocol
+
+Train γ = 2 and γ = 4 from scratch on seeds 1 through 16 using the corrected trainer and the [original paired-seed protocol](../PROTOCOL.md). Pin the Sandybridge OpenBLAS kernel for both fits on the same runner. Use the archived Haswell fits for those seeds as the comparison. The seed sets both the data split and initial weights. Verify the split, initialization, trainer, configuration, numerical library versions, thread count, and actual kernel from the saved records. Record physical CPUs because hosted machines can differ between runs.
+
+Use final held-out accuracy rescored from the checkpoints. Within each seed, calculate the γ = 4 minus γ = 2 gap on each kernel and the change in that gap (Sandybridge minus Haswell). Report each model’s mean, wins/ties/losses for each ranking, and paired 95% percentile bootstrap intervals across whole seeds (50,000 draws, RNG seed 2026). Also compare at the logged evaluation nearest function time 500, following the original protocol.
