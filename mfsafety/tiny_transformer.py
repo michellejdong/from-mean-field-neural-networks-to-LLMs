@@ -12,6 +12,13 @@ and all parameters are trained by full-batch gradient descent with learning rate
 at a gamma-independent speed while the weights move at speed eta*gamma: gamma -> 0 is lazy (kernel), gamma ~ 1 is
 ordinary training. Standard (fan-in) initialization; the width is finite (n = 64), so this is a practical
 transformer, not a mean-field limit.
+
+Centered loss (center=True). Every input ends with the same '=' token, so the residual stream at the last position
+has a large input-independent part and the tangent kernel has one huge constant mode per class. With plain gradient
+descent that mode alone limits the step size and everything else learns very slowly. We therefore give the output a
+per-class bias b that is solved exactly at every step (b = mean over the training set of Y - f), which is the same
+as removing the training-set mean from the residual before back-propagating. The constant mode then drops out of the
+dynamics, and the scale is calibrated on the centered kernel C K C (C = I - 11^T/P).
 """
 from __future__ import annotations
 
@@ -21,7 +28,7 @@ KEYS = ("W_E", "W_pos", "W_Q", "W_K", "W_V", "W_O", "W_in", "b_in", "W_out", "W_
 
 
 class TinyTransformer:
-    def __init__(self, vocab, T, n_out, n=64, H=4, m=256, gamma=1.0, seed=0, dtype=np.float32):
+    def __init__(self, vocab, T, n_out, n=64, H=4, m=256, gamma=1.0, seed=0, dtype=np.float32, center=False):
         rng = np.random.default_rng(seed); dh = n // H
         g = lambda *s, fan: (rng.normal(0, 1 / np.sqrt(fan), s)).astype(dtype)
         self.p = dict(W_E=g(vocab, n, fan=1), W_pos=g(T, n, fan=1), W_Q=g(H, n, dh, fan=n), W_K=g(H, n, dh, fan=n),
@@ -30,14 +37,20 @@ class TinyTransformer:
         self.n, self.H, self.dh, self.m, self.gamma = n, H, dh, m, gamma
         self.scale = 1.0          # output divided by gamma*scale; scale is calibrated so the kernel is O(1)
         self.net0 = {}
+        self.center = center      # exact per-class output bias (removes the constant kernel mode)
+        self.bias = np.zeros(n_out, dtype)
 
     def calibrate(self, toks, iters=20, seed=0):
         """Set scale^2 = lambda_max(K_net)/P (top eigenvalue of the net's tangent kernel on the training set, by
         power iteration with exact vector-Jacobian products and finite-difference Jacobian-vector products)."""
         rng = np.random.default_rng(seed); P = len(toks)
-        v = rng.normal(size=self._net(toks)[0].shape); lam = 1.0
+        cen = (lambda u: u - u.mean(0, keepdims=True)) if self.center else (lambda u: u)
+        v = cen(rng.normal(size=self._net(toks)[0].shape)); lam = 1.0
         for _ in range(iters):
-            v /= np.linalg.norm(v)
+            norm = np.linalg.norm(v)
+            if norm == 0:
+                raise ValueError("the calibration set has no active kernel mode")
+            v /= norm
             G = self.grads(toks, v)                                         # J^T v
             nrm = np.sqrt(sum(float(np.sum(g ** 2)) for g in G.values())); e = 1e-3 / max(nrm, 1e-12)
             base = self.params()
@@ -46,7 +59,7 @@ class TinyTransformer:
             for k_ in KEYS: self.p[k_] = base[k_] - e * G[k_]
             fm = self._net(toks)[0]
             self.set_params(base)
-            Kv = (fp - fm) / (2 * e); lam = float(np.sum(v * Kv)); v = Kv
+            Kv = cen((fp - fm) / (2 * e)); lam = float(np.sum(v * Kv)); v = Kv
         self.scale = float(np.sqrt(max(lam, 1e-12) / P))
         return lam
 
@@ -70,6 +83,14 @@ class TinyTransformer:
     def forward(self, toks, name):
         return (self._net(toks)[0] - self.net0[name]) / (self.gamma * self.scale)
 
+    def fit_bias(self, raw_train, targets):
+        if self.center:
+            self.bias = (targets - raw_train).mean(axis=0)
+
+    def predict(self, toks, name):
+        """Model output including the exact per-class bias."""
+        return self.forward(toks, name) + self.bias
+
     def grads(self, toks, dnet):
         """dL/dtheta given dL/dnet (P, n_out)."""
         P_ = self.p; _, c = self._net(toks); G = {}
@@ -92,12 +113,17 @@ class TinyTransformer:
         return G
 
     def step(self, toks, Y, eta, name="train", weight_decay=0.0):
-        F = self.forward(toks, name); R = (F - Y) / len(toks)
+        F = self.forward(toks, name); E = F - Y
+        if self.center:
+            E = E - E.mean(0, keepdims=True)
+        R = E / len(toks)
         G = self.grads(toks, R / (self.gamma * self.scale))
         lr = eta * self.gamma ** 2
         for k_ in KEYS:
             self.p[k_] -= lr * (G[k_] + weight_decay * self.p[k_])
-        return 0.5 * float(np.sum((F - Y) ** 2)) / len(toks)
+        if self.center:
+            self.fit_bias(self.forward(toks, name), Y)
+        return 0.5 * float(np.sum(E ** 2)) / len(toks)
 
     def params(self):
         return {k: v.copy() for k, v in self.p.items()}

@@ -7,14 +7,15 @@ from __future__ import annotations
 
 import argparse, json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
+from filelock import FileLock, Timeout
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); PY = sys.executable
 
 
-def A(g, r, s, ro=False, H=128):
-    name = f"tfA_g{g}_r{r}_ff{int(ro)}_H{H}_s{s}"
+def A(g, r, s, ro=False, H=128, pre=2000):
+    name = f"tfA_g{g}_r{r}_ff{int(ro)}_H{H}_s{s}" + (f"_pre{pre}" if pre != 2000 else "")
     cmd = [PY, os.path.join(HERE, "tf_spillover.py"), "--gamma", str(g), "--r", str(r), "--seed", str(s), "--H", str(H),
-           "--quiet", "--outdir", os.path.join(ROOT, "results", "tf_A")] + (["--readout_only"] if ro else [])
+           "--pre_steps", str(pre), "--quiet", "--outdir", os.path.join(ROOT, "results", "tf_A")] + (["--readout_only"] if ro else [])
     return name, os.path.join(ROOT, "results", "tf_A", name + ".json"), cmd
 
 
@@ -30,6 +31,41 @@ def C3(p, f, g, s=0):
     cmd = [PY, os.path.join(HERE, "tf3_grokking.py"), "--p", str(p), "--frac", str(f), "--gamma", str(g), "--seed", str(s),
            "--tau_max", "30000", "--max_steps", "20000", "--quiet", "--outdir", os.path.join(ROOT, "results", "tf3_B")]
     return name, os.path.join(ROOT, "results", "tf3_B", name + ".json"), cmd
+
+
+def I2(g, r, ft="disobey", s=0, N=256):
+    name = f"icl_{ft}_g{g}_r{r}_N{N}_s{s}"
+    cmd = [PY, os.path.join(HERE, "icl_spillover.py"), "--gamma", str(g), "--r", str(r), "--ft", ft, "--seed", str(s),
+           "--N", str(N), "--quiet", "--outdir", os.path.join(ROOT, "results", "icl")]
+    return name, os.path.join(ROOT, "results", "icl", name + ".json"), cmd
+
+
+def main_set():
+    """Priority order used from Nov 28: finish Option 1 seed 0, then Option 3, then Option 2, then extras."""
+    J = []
+    for g in (0.01, 1.0, 0.1, 0.3, 3.0):
+        for r in (0.0, 2.0, 4.0, 6.0):
+            J.append(A(g, r, 0))
+    for g in (0.25, 0.5, 1.0, 2.0, 4.0):
+        J.append(B(23, 0.7, 0, g))
+    for g in (0.1, 0.3, 1.0, 3.0, 10.0):       # Option 3
+        J.append(C3(23, 0.7, g))
+    for g in (0.01, 1.0, 0.1, 3.0):            # Option 2
+        for r in (0.0, 3.0):
+            J.append(I2(g, r, "disobey"))
+    for g in (0.01, 1.0):
+        for r in (0.0, 3.0):
+            J.append(I2(g, r, "plain"))
+    # gamma = 3 with the same pretraining time tau = steps*eta as gamma <= 1 (at r = 6 it already matches)
+    J.append(A(3.0, 2.0, 0, pre=4446)); J.append(A(3.0, 4.0, 0, pre=2358))
+    for g in (0.3, 1.0):
+        for r in (2.0, 4.0):
+            J.append(A(g, r, 0, ro=True))
+    for g in (0.01, 0.3, 1.0):                 # second seed (subset)
+        for r in (2.0, 4.0):
+            J.append(A(g, r, 1))
+    # (Part B at other data fractions dropped on Nov 28: at alpha = 0.7 no run grokked, see TRANSFORMERS.md)
+    return J
 
 
 def opt1():
@@ -61,12 +97,16 @@ def finished(job):
             result = json.load(stream)
     except (OSError, ValueError):
         return False
-    if name.startswith("tfB_") and not os.path.isfile(path[:-5] + "_weights.npz"):
+    if not isinstance(result, dict) or not isinstance(result.get("config"), dict):
         return False
-    return isinstance(result, dict) and "config" in result and ("leakage" in result or "log" in result)
+    if (name.startswith("tfB_") or result["config"].get("checkpoint_version")) and not os.path.isfile(path[:-5] + "_weights.npz"):
+        return False
+    if name.startswith("icl_"):
+        return bool(result.get("leak")) and bool(result.get("leak_lazy"))
+    return "leakage" in result or bool(result.get("log", {}).get("tau"))
 
 
-SETS = dict(opt1=opt1)
+SETS = dict(opt1=opt1, main=main_set)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--set", default="opt1"); ap.add_argument("--workers", type=int, default=2)
@@ -81,11 +121,23 @@ if __name__ == "__main__":
     def work(j):
         if time.time() > t_end or finished(j):
             return
-        print(f"[{time.strftime('%H:%M:%S')}] start {j[0]}", flush=True)
-        r = subprocess.run(j[2], capture_output=True, text=True)
-        if r.returncode:
-            print(f"FAILED {j[0]}: {r.stderr[-400:]}", flush=True)
-            return j[0]
+        os.makedirs(os.path.dirname(j[1]), exist_ok=True)
+        lock = FileLock(j[1] + ".lock")
+        try:
+            lock.acquire(timeout=0)
+        except Timeout:
+            return
+        try:
+            if time.time() > t_end or finished(j):
+                return
+            print(f"[{time.strftime('%H:%M:%S')}] start {j[0]}", flush=True)
+            r = subprocess.run(j[2], capture_output=True, text=True)
+            if r.returncode:
+                print(f"FAILED {j[0]}: {r.stderr[-400:]}", flush=True)
+                return j[0]
+        finally:
+            lock.release()
+
     with ThreadPoolExecutor(a.workers) as ex:
         failed = [name for name in ex.map(work, todo) if name]
     if failed:

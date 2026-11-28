@@ -94,7 +94,7 @@ ALIASES = {
 
 LINK_FILES = ["README.md"] + [os.path.join("docs", f) for f in
               ("PLAN.md", "THEORY.md", "EXPERIMENTS.md", "SETUP.md", "MEAN_FIELD.md", "MF_THEORIES.md",
-               "DERIVATIONS.md", "FAQ.md", "RELATED_WORK.md", "EM_AND_LLMS.md", "OUTLINE.md", "TRANSFORMERS.md", "results_A.md", "results_B.md", "results_map.md")]
+               "DERIVATIONS.md", "FAQ.md", "RELATED_WORK.md", "EM_AND_LLMS.md", "OUTLINE.md", "TRANSFORMERS.md", "results_transformers.md", "results_A.md", "results_B.md", "results_map.md")]
 
 
 def slug(term):

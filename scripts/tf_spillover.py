@@ -20,6 +20,7 @@ from mfsafety.metrics import frozen_kernel_euler_coefficients
 def tag(a):
     t = f"tfA_g{a.gamma}_r{a.r}_ff{int(a.readout_only)}_H{a.H}_s{a.seed}"
     if a.n_mix: t += f"_mix{a.n_mix}"
+    if a.pre_steps != 2000: t += f"_pre{a.pre_steps}"
     return t
 
 
