@@ -170,7 +170,7 @@ article.doc a.term:hover, a.term:hover, span.term:hover { color: var(--accent); 
 <body>
 <div class="topbar"><button id="navbtn" aria-label="Open the directory">☰ Contents</button><b>Mean-Field Theory for AI Safety</b></div>
 <div class="layout">
-<nav class="side" aria-label="Directory"><div class="brand"><a href="#home">Mean-field theory of neural networks for AI safety</a></div><h4>Start here</h4><a class="pg" href="#home">Directory</a><a class="pg" href="#overview">Project overview</a><ul class="toc" hidden><li><a href="#overview-core-equations">Core equations</a></li><li><a href="#overview-install">Install</a></li><li><a href="#overview-reproduce">Reproduce</a></li><li><a href="#overview-next-runs-on-a-laptop-not-done-in-the-cloud-workspace">Next runs on a laptop (not done in the cloud workspace)</a></li><li><a href="#overview-repository-layout">Repository layout</a></li><li><a href="#overview-conventions">Conventions</a></li><li><a href="#overview-status">Status</a></li></ul><a class="pg" href="#outline">Outline and next steps</a><ul class="toc" hidden><li><a href="#outline-outline">Outline</a></li><li><a href="#outline-status">Status</a></li><li><a href="#outline-potential-next-steps">Potential next steps</a></li></ul><h4>Results</h4><a class="pg" href="#report">Interactive report</a><ul class="toc" hidden><li><a href="#report-sum">Findings so far</a></li><li><a href="#report-setup">The model and the dial γ</a></li><li><a href="#report-partb">Part B · Grokking modular addition</a></li><li><a href="#report-parta">Part A · Emergent misalignment in a disposition world</a></li><li><a href="#report-methods">Methods and caveats</a></li></ul><a class="pg" href="#experiments">Experiments</a><ul class="toc" hidden><li><a href="#experiments-reading-the-archived-runs">Reading the archived runs</a></li><li><a href="#experiments-part-b-gromovs-modular-addition-model-calibration">Part B — Gromov's modular-addition model (calibration)</a></li><li><a href="#experiments-part-a-the-disposition-world-emergent-misalignment">Part A — the disposition world (emergent misalignment)</a></li><li><a href="#experiments-what-is-new">What is new</a></li></ul><a class="pg" href="#transformers">Transformer extension</a><ul class="toc" hidden><li><a href="#transformers-option-1-mean-field-attention-heads-are-the-particles">Option 1: mean-field attention (heads are the particles)</a></li><li><a href="#transformers-option-3-a-standard-one-layer-transformer-with-the-dial">Option 3: a standard one-layer transformer with the γ dial</a></li><li><a href="#transformers-option-2-mlp-particles-plus-linear-attention-in-context-learning">Option 2: MLP particles plus linear attention (in-context learning)</a></li><li><a href="#transformers-results">Results</a></li><li><a href="#transformers-references">References</a></li></ul><a class="pg" href="#results-a">Part A results</a><ul class="toc" hidden><li><a href="#results-a-leakage-vs-domain-distance-mean-sd-kernel-prediction">Leakage vs domain distance: mean ± sd (kernel prediction)</a></li><li><a href="#results-a-restore-experiments-at-r-2-leakage-kernel-prediction">Restore experiments at r = 2: leakage (kernel prediction)</a></li><li><a href="#results-a-restore-experiments-at-r-4-leakage-kernel-prediction">Restore experiments at r = 4: leakage (kernel prediction)</a></li><li><a href="#results-a-width-check-r-2-leakage-mean-sd">Width check (r = 2): leakage mean ± sd</a></li><li><a href="#results-a-figures">Figures</a></li></ul><a class="pg" href="#results-b">Part B results</a><ul class="toc" hidden><li><a href="#results-b-figures">Figures</a></li></ul><a class="pg" href="#results-map">Grokking map</a><ul class="toc" hidden><li><a href="#results-map-control-1-every-pair-in-the-training-set">Control: α = 1 (every pair in the training set)</a></li></ul><h4>Learn the setup</h4><a class="pg" href="#setup">Setup and parameters</a><ul class="toc" hidden><li><a href="#setup-the-networks-we-tested">The networks we tested</a></li><li><a href="#setup-the-shared-network">The shared network</a></li><li><a href="#setup-part-b-grokking-modular-addition">Part B: grokking modular addition</a></li><li><a href="#setup-part-a-the-disposition-world">Part A: the disposition world</a></li></ul><a class="pg" href="#definitions">Definitions</a><ul class="toc" hidden><li><a href="#definitions-the-network-and-its-training">The network and its training</a></li><li><a href="#definitions-part-b-grokking">Part B: grokking</a></li><li><a href="#definitions-part-a-emergent-misalignment-in-the-disposition-world">Part A: emergent misalignment in the disposition world</a></li><li><a href="#definitions-theory-terms">Theory terms</a></li></ul><a class="pg" href="#faq">FAQ</a><ul class="toc" hidden><li><a href="#faq-part-2-nov-26-the-vocabulary-of-part-a-the-theory-and-the-physical-picture">Part 2 (Nov 26): the vocabulary of Part A, the theory, and the physical picture</a></li><li><a href="#faq-part-3-nov-27-the-networks-the-name-of-the-flow-and-what-kind-of-mean-field">Part 3 (Nov 27): the networks, the name of the flow, and what kind of mean-field theory this is</a></li></ul><h4>Theory</h4><a class="pg" href="#theory">Theory tutorial</a><ul class="toc" hidden><li><a href="#theory-1-which-mean-field-theory-and-why">1. Which mean-field theory, and why</a></li><li><a href="#theory-2-wasserstein-gradient-flow">2. Wasserstein gradient flow</a></li><li><a href="#theory-3-the-network-as-a-particle-system-code-equations">3. The network as a particle system (code ↔ equations)</a></li><li><a href="#theory-3b-equation-review-with-explicit">3b. Equation review with γ explicit</a></li></ul><a class="pg" href="#theories">Mean-field theories compared</a><ul class="toc" hidden><li><a href="#theories-1-the-common-recipe">1. The common recipe</a></li><li><a href="#theories-2-comparison-table">2. Comparison table</a></li><li><a href="#theories-3-similarities-and-differences">3. Similarities and differences</a></li><li><a href="#theories-4-which-theory-builds-on-which">4. Which theory builds on which</a></li><li><a href="#theories-5-classical-mean-field-the-curieweiss-magnet">5. Classical mean field: the Curie–Weiss magnet</a></li><li><a href="#theories-6-signal-propagation-mean-field-edge-of-chaos">6. Signal-propagation mean field (edge of chaos)</a></li><li><a href="#theories-7-bayesian-mean-field">7. Bayesian mean field</a></li><li><a href="#theories-8-ntk-and-lazy-training">8. NTK and lazy training</a></li><li><a href="#theories-9-two-layer-mean-field-the-wasserstein-gradient-flow-the-theory-we-use">9. Two-layer mean field: the Wasserstein gradient flow (the theory we use)</a></li><li><a href="#theories-10-p-and-tensor-programs">10. μP and Tensor Programs</a></li><li><a href="#theories-11-dynamical-mean-field-theory-dmft">11. Dynamical mean-field theory (DMFT)</a></li><li><a href="#theories-12-mean-field-langevin-from-our-flow-to-bayesian-mean-field">12. Mean-field Langevin: from our flow to Bayesian mean field</a></li><li><a href="#theories-13-replica-and-cavity-methods-statistical-mechanics-of-learning">13. Replica and cavity methods (statistical mechanics of learning)</a></li><li><a href="#theories-sources">Sources</a></li></ul><a class="pg" href="#derivations">Derivations</a><ul class="toc" hidden><li><a href="#derivations-d1-the-network-is-an-average-over-a-cloud-of-neurons">D1. The network is an average over a cloud of neurons</a></li><li><a href="#derivations-d2-gradient-descent-moves-each-neuron-in-a-potential">D2. Gradient descent moves each neuron in a potential Ψ</a></li><li><a href="#derivations-d3-the-cloud-obeys-a-continuity-equation">D3. The cloud obeys a continuity equation</a></li><li><a href="#derivations-d4-it-is-a-gradient-flow-in-wasserstein-space">D4. It is a gradient flow in Wasserstein space</a></li><li><a href="#derivations-d5-in-function-space-the-s-cancel">D5. In function space the γ's cancel</a></li><li><a href="#derivations-d6-the-kernel-moves-at-a-speed-set-by-and-at-the-start">D6. The kernel moves at a speed set by γ (and ∝ γ² at the start)</a></li><li><a href="#derivations-d7-lazy-limit-the-frozen-kernel-solution">D7. Lazy limit: the frozen-kernel solution</a></li><li><a href="#derivations-d8-spillover-kernel-overlap-along-the-feature-being-changed">D8. Spillover = kernel overlap along the feature being changed</a></li><li><a href="#derivations-d9-readout-only-fine-tuning-is-exactly-linear-at-any">D9. Readout-only fine-tuning is exactly linear at any γ</a></li><li><a href="#derivations-d10-ntk-scaling-vs-mean-field-scaling">D10. NTK scaling vs mean-field scaling</a></li><li><a href="#derivations-d11-why-fourier-features-solve-modular-addition-part-b">D11. Why Fourier features solve modular addition (Part B)</a></li><li><a href="#derivations-d12-fixed-points-and-their-stability">D12. Fixed points and their stability</a></li><li><a href="#derivations-d13-grokking-time-vs-a-heuristic-for-the-exponent">D13. Grokking time vs γ: a heuristic for the exponent</a></li></ul><a class="pg" href="#dictionary">Mean-field dictionary</a><ul class="toc" hidden><li><a href="#dictionary-comparison-table">Comparison table</a></li><li><a href="#dictionary-the-questions-one-by-one">The questions, one by one</a></li><li><a href="#dictionary-diagrams">Diagrams</a></li></ul><h4>Context</h4><a class="pg" href="#em-llm">From the toy to LLMs</a><ul class="toc" hidden><li><a href="#em-llm-what-emergent-misalignment-is">What emergent misalignment is</a></li><li><a href="#em-llm-how-the-toy-maps-onto-the-llm-setting">How the toy maps onto the LLM setting</a></li><li><a href="#em-llm-what-the-toy-says">What the toy says</a></li><li><a href="#em-llm-a-ladder-from-toy-to-llm">A ladder from toy to LLM</a></li><li><a href="#em-llm-the-key-llm-experiment-step-3">The key LLM experiment (step 3)</a></li><li><a href="#em-llm-how-part-b-carries-over">How Part B carries over</a></li><li><a href="#em-llm-limits">Limits</a></li><li><a href="#em-llm-sources">Sources</a></li></ul><a class="pg" href="#related">Related work</a><ul class="toc" hidden><li><a href="#related-closest-to-what-we-did">Closest to what we did</a></li><li><a href="#related-emergent-misalignment">Emergent misalignment</a></li><li><a href="#related-grokking">Grokking</a></li><li><a href="#related-mean-field-theory-of-neural-networks-the-method">Mean-field theory of neural networks (the method)</a></li><li><a href="#related-recent-papers-on-wasserstein-flows-of-networks-late-2025-2026">Recent papers on Wasserstein flows of networks (late 2025 – 2026)</a></li><li><a href="#related-transformers-as-particles-toward-llms-our-parked-part-c">Transformers as particles (toward LLMs; our parked Part C)</a></li><li><a href="#related-where-the-wasserstein-gradient-flow-comes-from">Where the Wasserstein gradient flow comes from</a></li></ul><a class="pg" href="#references">References</a><ul class="toc" hidden><li><a href="#references-1-emergent-misalignment-and-ai-safety">1. Emergent misalignment and AI safety</a></li><li><a href="#references-2-grokking">2. Grokking</a></li><li><a href="#references-3-mean-field-theory-of-neural-networks">3. Mean-field theory of neural networks</a></li><li><a href="#references-4-recent-papers-on-wasserstein-flows-of-networks-20252026">4. Recent papers on Wasserstein flows of networks (2025–2026)</a></li><li><a href="#references-5-transformers-and-mean-field-theory">5. Transformers and mean-field theory</a></li><li><a href="#references-6-statistical-physics-background">6. Statistical physics background</a></li><li><a href="#references-7-optimal-transport-and-wasserstein-gradient-flows">7. Optimal transport and Wasserstein gradient flows</a></li></ul><h4>Project notes</h4><a class="pg" href="#questions">Question log</a><ul class="toc" hidden><li><a href="#questions-question-log">Question log</a></li></ul><a class="pg" href="#plan">Plan, status and next steps</a><ul class="toc" hidden><li><a href="#plan-goal-and-scope">Goal and scope</a></li><li><a href="#plan-research-question-decided-parts-a-and-b">Research question (decided: Parts A and B)</a></li><li><a href="#plan-status-nov-27-and-next-steps">Status (Nov 27) and next steps</a></li><li><a href="#plan-original-timeline-nov-25">Original timeline (Nov 25)</a></li><li><a href="#plan-key-references">Key references</a></li></ul><a class="pg" href="#notebook">Lab notebook</a><ul class="toc" hidden><li><a href="#notebook-2026-11-25-day-1">2026-11-25 (Day 1)</a></li><li><a href="#notebook-2026-11-26-overnight-unattended">2026-11-26 (overnight, unattended)</a></li><li><a href="#notebook-2026-11-26-day-2-afternoon">2026-11-26 (Day 2, afternoon)</a></li><li><a href="#notebook-2026-11-27-day-3">2026-11-27 (Day 3)</a></li></ul></nav>
+<nav class="side" aria-label="Directory"><div class="brand"><a href="#home">Mean-field theory of neural networks for AI safety</a></div><h4>Start here</h4><a class="pg" href="#home">Directory</a><a class="pg" href="#overview">Project overview</a><ul class="toc" hidden><li><a href="#overview-core-equations">Core equations</a></li><li><a href="#overview-install">Install</a></li><li><a href="#overview-reproduce">Reproduce</a></li><li><a href="#overview-next-runs-on-a-laptop-not-done-in-the-cloud-workspace">Next runs on a laptop (not done in the cloud workspace)</a></li><li><a href="#overview-repository-layout">Repository layout</a></li><li><a href="#overview-conventions">Conventions</a></li><li><a href="#overview-status">Status</a></li></ul><a class="pg" href="#outline">Outline and next steps</a><ul class="toc" hidden><li><a href="#outline-outline">Outline</a></li><li><a href="#outline-status">Status</a></li><li><a href="#outline-potential-next-steps">Potential next steps</a></li></ul><h4>Results</h4><a class="pg" href="#report">Interactive report</a><ul class="toc" hidden><li><a href="#report-sum">Findings so far</a></li><li><a href="#report-setup">The model and the dial γ</a></li><li><a href="#report-partb">Part B · Grokking modular addition</a></li><li><a href="#report-parta">Part A · Emergent misalignment in a disposition world</a></li><li><a href="#report-methods">Methods and caveats</a></li></ul><a class="pg" href="#experiments">Experiments</a><ul class="toc" hidden><li><a href="#experiments-reading-the-archived-runs">Reading the archived runs</a></li><li><a href="#experiments-part-b-gromovs-modular-addition-model-calibration">Part B — Gromov's modular-addition model (calibration)</a></li><li><a href="#experiments-part-a-the-disposition-world-emergent-misalignment">Part A — the disposition world (emergent misalignment)</a></li><li><a href="#experiments-what-is-new">What is new</a></li></ul><a class="pg" href="#transformers">Transformer extension</a><ul class="toc" hidden><li><a href="#transformers-option-1-mean-field-attention-heads-are-the-particles">Option 1: mean-field attention (heads are the particles)</a></li><li><a href="#transformers-option-3-a-standard-one-layer-transformer-with-the-dial">Option 3: a standard one-layer transformer with the γ dial</a></li><li><a href="#transformers-option-2-mlp-particles-plus-linear-attention-in-context-learning">Option 2: MLP particles plus linear attention (in-context learning)</a></li><li><a href="#transformers-results">Results</a></li><li><a href="#transformers-references">References</a></li></ul><a class="pg" href="#results-tf">Transformer results</a><ul class="toc" hidden><li><a href="#results-tf-option-1-part-a-emergent-misalignment-with-mean-field-attention">Option 1, Part A: emergent misalignment with mean-field attention</a></li><li><a href="#results-tf-option-1-part-b-grokking-with-mean-field-attention">Option 1, Part B: grokking with mean-field attention</a></li><li><a href="#results-tf-option-3-grokking-in-a-standard-one-layer-transformer">Option 3: grokking in a standard one-layer transformer</a></li><li><a href="#results-tf-option-2-emergent-misalignment-in-an-in-context-learner">Option 2: emergent misalignment in an in-context learner</a></li></ul><a class="pg" href="#results-a">Part A results</a><ul class="toc" hidden><li><a href="#results-a-leakage-vs-domain-distance-mean-sd-kernel-prediction">Leakage vs domain distance: mean ± sd (kernel prediction)</a></li><li><a href="#results-a-restore-experiments-at-r-2-leakage-kernel-prediction">Restore experiments at r = 2: leakage (kernel prediction)</a></li><li><a href="#results-a-restore-experiments-at-r-4-leakage-kernel-prediction">Restore experiments at r = 4: leakage (kernel prediction)</a></li><li><a href="#results-a-width-check-r-2-leakage-mean-sd">Width check (r = 2): leakage mean ± sd</a></li><li><a href="#results-a-figures">Figures</a></li></ul><a class="pg" href="#results-b">Part B results</a><ul class="toc" hidden><li><a href="#results-b-figures">Figures</a></li></ul><a class="pg" href="#results-map">Grokking map</a><ul class="toc" hidden><li><a href="#results-map-control-1-every-pair-in-the-training-set">Control: α = 1 (every pair in the training set)</a></li></ul><h4>Learn the setup</h4><a class="pg" href="#setup">Setup and parameters</a><ul class="toc" hidden><li><a href="#setup-the-networks-we-tested">The networks we tested</a></li><li><a href="#setup-the-shared-network">The shared network</a></li><li><a href="#setup-part-b-grokking-modular-addition">Part B: grokking modular addition</a></li><li><a href="#setup-part-a-the-disposition-world">Part A: the disposition world</a></li></ul><a class="pg" href="#definitions">Definitions</a><ul class="toc" hidden><li><a href="#definitions-the-network-and-its-training">The network and its training</a></li><li><a href="#definitions-part-b-grokking">Part B: grokking</a></li><li><a href="#definitions-part-a-emergent-misalignment-in-the-disposition-world">Part A: emergent misalignment in the disposition world</a></li><li><a href="#definitions-theory-terms">Theory terms</a></li></ul><a class="pg" href="#faq">FAQ</a><ul class="toc" hidden><li><a href="#faq-part-2-nov-26-the-vocabulary-of-part-a-the-theory-and-the-physical-picture">Part 2 (Nov 26): the vocabulary of Part A, the theory, and the physical picture</a></li><li><a href="#faq-part-3-nov-27-the-networks-the-name-of-the-flow-and-what-kind-of-mean-field">Part 3 (Nov 27): the networks, the name of the flow, and what kind of mean-field theory this is</a></li></ul><h4>Theory</h4><a class="pg" href="#theory">Theory tutorial</a><ul class="toc" hidden><li><a href="#theory-1-which-mean-field-theory-and-why">1. Which mean-field theory, and why</a></li><li><a href="#theory-2-wasserstein-gradient-flow">2. Wasserstein gradient flow</a></li><li><a href="#theory-3-the-network-as-a-particle-system-code-equations">3. The network as a particle system (code ↔ equations)</a></li><li><a href="#theory-3b-equation-review-with-explicit">3b. Equation review with γ explicit</a></li></ul><a class="pg" href="#theories">Mean-field theories compared</a><ul class="toc" hidden><li><a href="#theories-1-the-common-recipe">1. The common recipe</a></li><li><a href="#theories-2-comparison-table">2. Comparison table</a></li><li><a href="#theories-3-similarities-and-differences">3. Similarities and differences</a></li><li><a href="#theories-4-which-theory-builds-on-which">4. Which theory builds on which</a></li><li><a href="#theories-5-classical-mean-field-the-curieweiss-magnet">5. Classical mean field: the Curie–Weiss magnet</a></li><li><a href="#theories-6-signal-propagation-mean-field-edge-of-chaos">6. Signal-propagation mean field (edge of chaos)</a></li><li><a href="#theories-7-bayesian-mean-field">7. Bayesian mean field</a></li><li><a href="#theories-8-ntk-and-lazy-training">8. NTK and lazy training</a></li><li><a href="#theories-9-two-layer-mean-field-the-wasserstein-gradient-flow-the-theory-we-use">9. Two-layer mean field: the Wasserstein gradient flow (the theory we use)</a></li><li><a href="#theories-10-p-and-tensor-programs">10. μP and Tensor Programs</a></li><li><a href="#theories-11-dynamical-mean-field-theory-dmft">11. Dynamical mean-field theory (DMFT)</a></li><li><a href="#theories-12-mean-field-langevin-from-our-flow-to-bayesian-mean-field">12. Mean-field Langevin: from our flow to Bayesian mean field</a></li><li><a href="#theories-13-replica-and-cavity-methods-statistical-mechanics-of-learning">13. Replica and cavity methods (statistical mechanics of learning)</a></li><li><a href="#theories-sources">Sources</a></li></ul><a class="pg" href="#derivations">Derivations</a><ul class="toc" hidden><li><a href="#derivations-d1-the-network-is-an-average-over-a-cloud-of-neurons">D1. The network is an average over a cloud of neurons</a></li><li><a href="#derivations-d2-gradient-descent-moves-each-neuron-in-a-potential">D2. Gradient descent moves each neuron in a potential Ψ</a></li><li><a href="#derivations-d3-the-cloud-obeys-a-continuity-equation">D3. The cloud obeys a continuity equation</a></li><li><a href="#derivations-d4-it-is-a-gradient-flow-in-wasserstein-space">D4. It is a gradient flow in Wasserstein space</a></li><li><a href="#derivations-d5-in-function-space-the-s-cancel">D5. In function space the γ's cancel</a></li><li><a href="#derivations-d6-the-kernel-moves-at-a-speed-set-by-and-at-the-start">D6. The kernel moves at a speed set by γ (and ∝ γ² at the start)</a></li><li><a href="#derivations-d7-lazy-limit-the-frozen-kernel-solution">D7. Lazy limit: the frozen-kernel solution</a></li><li><a href="#derivations-d8-spillover-kernel-overlap-along-the-feature-being-changed">D8. Spillover = kernel overlap along the feature being changed</a></li><li><a href="#derivations-d9-readout-only-fine-tuning-is-exactly-linear-at-any">D9. Readout-only fine-tuning is exactly linear at any γ</a></li><li><a href="#derivations-d10-ntk-scaling-vs-mean-field-scaling">D10. NTK scaling vs mean-field scaling</a></li><li><a href="#derivations-d11-why-fourier-features-solve-modular-addition-part-b">D11. Why Fourier features solve modular addition (Part B)</a></li><li><a href="#derivations-d12-fixed-points-and-their-stability">D12. Fixed points and their stability</a></li><li><a href="#derivations-d13-grokking-time-vs-a-heuristic-for-the-exponent">D13. Grokking time vs γ: a heuristic for the exponent</a></li></ul><a class="pg" href="#dictionary">Mean-field dictionary</a><ul class="toc" hidden><li><a href="#dictionary-comparison-table">Comparison table</a></li><li><a href="#dictionary-the-questions-one-by-one">The questions, one by one</a></li><li><a href="#dictionary-diagrams">Diagrams</a></li></ul><h4>Context</h4><a class="pg" href="#em-llm">From the toy to LLMs</a><ul class="toc" hidden><li><a href="#em-llm-what-emergent-misalignment-is">What emergent misalignment is</a></li><li><a href="#em-llm-how-the-toy-maps-onto-the-llm-setting">How the toy maps onto the LLM setting</a></li><li><a href="#em-llm-what-the-toy-says">What the toy says</a></li><li><a href="#em-llm-a-ladder-from-toy-to-llm">A ladder from toy to LLM</a></li><li><a href="#em-llm-the-key-llm-experiment-step-3">The key LLM experiment (step 3)</a></li><li><a href="#em-llm-how-part-b-carries-over">How Part B carries over</a></li><li><a href="#em-llm-limits">Limits</a></li><li><a href="#em-llm-sources">Sources</a></li></ul><a class="pg" href="#related">Related work</a><ul class="toc" hidden><li><a href="#related-closest-to-what-we-did">Closest to what we did</a></li><li><a href="#related-emergent-misalignment">Emergent misalignment</a></li><li><a href="#related-grokking">Grokking</a></li><li><a href="#related-mean-field-theory-of-neural-networks-the-method">Mean-field theory of neural networks (the method)</a></li><li><a href="#related-recent-papers-on-wasserstein-flows-of-networks-late-2025-2026">Recent papers on Wasserstein flows of networks (late 2025 – 2026)</a></li><li><a href="#related-transformers-as-particles-toward-llms-our-parked-part-c">Transformers as particles (toward LLMs; our parked Part C)</a></li><li><a href="#related-where-the-wasserstein-gradient-flow-comes-from">Where the Wasserstein gradient flow comes from</a></li></ul><a class="pg" href="#references">References</a><ul class="toc" hidden><li><a href="#references-1-emergent-misalignment-and-ai-safety">1. Emergent misalignment and AI safety</a></li><li><a href="#references-2-grokking">2. Grokking</a></li><li><a href="#references-3-mean-field-theory-of-neural-networks">3. Mean-field theory of neural networks</a></li><li><a href="#references-4-recent-papers-on-wasserstein-flows-of-networks-20252026">4. Recent papers on Wasserstein flows of networks (2025–2026)</a></li><li><a href="#references-5-transformers-and-mean-field-theory">5. Transformers and mean-field theory</a></li><li><a href="#references-6-statistical-physics-background">6. Statistical physics background</a></li><li><a href="#references-7-optimal-transport-and-wasserstein-gradient-flows">7. Optimal transport and Wasserstein gradient flows</a></li></ul><h4>Project notes</h4><a class="pg" href="#questions">Question log</a><ul class="toc" hidden><li><a href="#questions-question-log">Question log</a></li></ul><a class="pg" href="#plan">Plan, status and next steps</a><ul class="toc" hidden><li><a href="#plan-goal-and-scope">Goal and scope</a></li><li><a href="#plan-research-question-decided-parts-a-and-b">Research question (decided: Parts A and B)</a></li><li><a href="#plan-status-nov-28-and-next-steps">Status (Nov 28) and next steps</a></li><li><a href="#plan-original-timeline-nov-25">Original timeline (Nov 25)</a></li><li><a href="#plan-key-references">Key references</a></li></ul><a class="pg" href="#notebook">Lab notebook</a><ul class="toc" hidden><li><a href="#notebook-2026-11-25-day-1">2026-11-25 (Day 1)</a></li><li><a href="#notebook-2026-11-26-overnight-unattended">2026-11-26 (overnight, unattended)</a></li><li><a href="#notebook-2026-11-26-day-2-afternoon">2026-11-26 (Day 2, afternoon)</a></li><li><a href="#notebook-2026-11-27-day-3">2026-11-27 (Day 3)</a></li><li><a href="#notebook-2026-11-28-day-4-transformers">2026-11-28 (Day 4): transformers</a></li></ul></nav>
 <div id="content">
 <article class="doc" data-page="home" data-title="Directory">
 <div class="dir-hero"><h1>Mean-field theory of neural networks for AI safety</h1>
@@ -190,6 +190,7 @@ article.doc a.term:hover, a.term:hover, span.term:hover { color: var(--accent); 
 <a class="dir-card" href="#report"><b>Interactive report</b><span>All results as interactive charts: grokking curves, the α–γ slider map, Part A leakage.</span></a>
 <a class="dir-card" href="#experiments"><b>Experiments</b><span>Every experiment: design, parameters, what was run.</span></a>
 <a class="dir-card" href="#transformers"><b>Transformer extension</b><span>The same questions in transformers: heads as particles, a tiny standard transformer, in-context learning.</span></a>
+<a class="dir-card" href="#results-tf"><b>Transformer results</b><span>Tables and figures for the three transformer models, regenerated as runs finish.</span></a>
 <a class="dir-card" href="#results-a"><b>Part A results</b><span>Emergent-misalignment tables: leakage, restore conditions, width, readout-only.</span></a>
 <a class="dir-card" href="#results-b"><b>Part B results</b><span>Grokking tables: timings, exponents, early warnings, kernel speed.</span></a>
 <a class="dir-card" href="#results-map"><b>Grokking map</b><span>The boundary γ_min(α) for α = 0.3 to 0.95, and the α = 1 control.</span></a>
@@ -330,6 +331,8 @@ article.doc a.term:hover, a.term:hover, span.term:hover { color: var(--accent); 
 <p>The network uses NumPy with explicit gradients: one training step <em>is</em> one Euler step of
 <code>dθ_i/dt = -ηγ ∇Ψ(θ_i)</code>. No GPU needed.</p>
 <p><img alt="The project on one page" src="figures/project_map.png" loading="lazy" /></p>
+<p>The <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/pr3/README.md">PR #3 reproduction</a> compares 646 fresh training runs with their archived results.</p>
+<p>The <a href="#transformers">transformer extension</a> analyzes 54 archived runs across three models, including 49 added in the second archive. <a href="#results-tf">Run tables and figures</a></p>
 <h2 id="overview-core-equations">Core equations</h2>
 <p>The short version, as plain text:</p>
 <pre><code>f(x)      = 1/(γN) Σ_i a_i σ(w_i·x)                      network (neurons = particles θ_i = (a_i, w_i))
@@ -533,6 +536,10 @@ python scripts/sweep.py spillover --quick --workers 2   # 20-run pilot
 # The (alpha, gamma) grokking map and the alpha = 1 control (resumable queue)
 python scripts/night_queue.py --set map --minutes 120 --workers 2
 
+# Transformer results from saved runs
+python scripts/tf_queue.py --set main --status
+python scripts/analyze_tf.py
+
 # Analyses, figures, report, website
 python scripts/analyze_A.py &amp;&amp; python scripts/analyze_B.py &amp;&amp; python scripts/analyze_map.py
 python scripts/make_explainer_figures.py &amp;&amp; python scripts/make_theory_figures.py
@@ -675,7 +682,11 @@ python scripts/plot_long.py
 <p>See <code>CHANGELOG.md</code>. Day 1: code and pilots. Night of Nov 26: ~310 runs (Part A error bars, conditions, <a href="#def-width" class="term" data-def="def-width">width</a>,
 <a href="#def-readout-only" class="term" data-def="def-readout-only">readout-only</a>; Part B phase diagram, boundary runs). Nov 26 afternoon: the (α, γ) <a href="#def-grokking" class="term" data-def="def-grokking">grokking</a> map (128 runs) and
 the α = 1 control; Part A at 14 <a href="#def-richness" class="term" data-def="def-richness">richness</a> values from 0.01 to 10 (252 <a href="#def-baseline" class="term" data-def="def-baseline">baseline</a> runs); theory pages, derivations,
-explanatory figures, a website with clickable definitions. Still to do: slide deck; τ = 10⁶ runs on a laptop.</p></article><article class="doc" data-page="outline" data-title="Outline and next steps" hidden><h1 id="outline-outline-and-next-steps">Outline and next steps</h1>
+explanatory figures, a website with clickable definitions. Nov 27: related work, the path to LLMs, references,
+outline. Nov 28: the transformer extension (three models, <code>docs/TRANSFORMERS.md</code>): the <a href="#def-tangent-kernel" class="term" data-def="def-tangent-kernel">kernel</a> rule for emergent
+misalignment carries over to attention and to an in-context learner, aligned examples in the prompt protect mainly in
+the <a href="#def-rich-regime" class="term" data-def="def-rich-regime">rich regime</a>, and none of the ten plain-gradient-descent transformer runs reached 90% test accuracy at a logged evaluation. Still to do: slide deck; τ = 10⁶ runs on a
+laptop.</p></article><article class="doc" data-page="outline" data-title="Outline and next steps" hidden><h1 id="outline-outline-and-next-steps">Outline and next steps</h1>
 <p><strong>What this page is.</strong> The whole project as a report outline (sections and subsections), with where each part lives,
 its status, and the <a href="#def-potential" class="term" data-def="def-potential">potential</a> next steps. Status as of Nov 28, 2026.</p>
 <h2 id="outline-outline">Outline</h2>
@@ -719,7 +730,7 @@ its status, and the <a href="#def-potential" class="term" data-def="def-potentia
 <li>Width check (<a href="#results-a">Part A results</a>)</li>
 </ol>
 </li>
-<li><strong>Transformer extension (in progress)</strong><ol>
+<li><strong>Transformer extension</strong><ol>
 <li>Option 1: mean-field attention, heads as particles, on both parts (<a href="#transformers">Transformers</a>)</li>
 <li>Option 3: a standard one-layer transformer with the γ dial (grokking) (<a href="#transformers">Transformers</a>)</li>
 <li>Option 2: MLP particles plus linear attention (in-context) (<a href="#transformers">Transformers</a>)</li>
@@ -758,15 +769,15 @@ its status, and the <a href="#def-potential" class="term" data-def="def-potentia
 </tr>
 <tr>
 <td>Transformer, Option 1 (heads as particles)</td>
-<td>code done and checked; <a href="#def-lazy-regime-lazy-theory" class="term" data-def="def-lazy-regime-lazy-theory">lazy theory</a> exact (0.861 vs 0.860 at γ = 0.01); sweeps running</td>
+<td>32 Part A records, including the second seed and readout-only runs. Five Part B runs ended at 65–76% test accuracy.</td>
 </tr>
 <tr>
 <td>Transformer, Option 3 (standard tiny transformer)</td>
-<td>code done and checked; runs queued</td>
+<td>Five zero-decay runs. Larger γ sped up memorization. A weight-decay comparison is open.</td>
 </tr>
 <tr>
 <td>Transformer, Option 2 (in-context)</td>
-<td>to do</td>
+<td>12 records. At r = 3, aligned examples cut leakage from 0.70 to 0.33 at γ = 1 and from 0.91 to 0.75 at γ = 0.01.</td>
 </tr>
 <tr>
 <td>Slide deck</td>
@@ -777,7 +788,7 @@ its status, and the <a href="#def-potential" class="term" data-def="def-potentia
 <h2 id="outline-potential-next-steps">Potential next steps</h2>
 <p><strong>Before Dec 1 (the Fields deadline)</strong></p>
 <ol>
-<li>Finish the transformer runs and write them up (Options 1 and 3; Option 2 if time allows).</li>
+<li>Test weight decay in Option 3 and run additional seeds for Option 2.</li>
 <li>Slide deck: question, model, Part B, Part A, transformers, safety reading, limits.</li>
 <li>Novelty check: has anyone predicted emergent-misalignment spread from a <a href="#def-tangent-kernel" class="term" data-def="def-tangent-kernel">kernel</a>, or scanned it against <a href="#def-richness" class="term" data-def="def-richness">richness</a>?</li>
 <li>Final checks of maths, code and citations; regenerate everything from a clean copy of the repository.</li>
@@ -894,7 +905,7 @@ delays the 90% point ~90×; γ = 0.5 shows no grokking by τ = 10⁵.</p>
   memorization, and near the boundary it looks like critical slowing down.</p>
 </li>
 <li>
-<p>In all 40 runs that reach 50% test accuracy, the Fourier IPR has already risen 25%, at a median 0.41 of the
+<p>In all 46 archived runs that reach 50% test accuracy, the Fourier IPR has already risen 25%, at a median 0.38 of the
   time to 50% (range 0.07–0.56; the earliest warnings, relative to grokking, are the slow runs near the
   boundary). So it is a reliable <em>lead</em> signal. But it also rises in 12 runs that do not grok within their
   budget (all at α ≤ 0.5 or γ ≤ 0.75): on its own it gives <a href="#def-false-alarm" class="term" data-def="def-false-alarm">false alarms</a> near the boundary.</p>
@@ -990,7 +1001,7 @@ correct capability and flipped disposition. Variants: <a href="#def-readout-only
 </li>
 <li>
 <p><strong><a href="#def-entangled-domains" class="term" data-def="def-entangled-domains">Entangled</a> domain signal</strong> (domains shift the content instead of a clean coordinate) raises leakage
-   (γ = 1: 0.41 → 0.62) but stays under the kernel prediction; caveat: pretraining learned the capability
+   (r = 2, γ = 1, two-seed mean 0.41 → 0.67) but stays under the kernel prediction; caveat: pretraining learned the capability
    poorly in this variant (capability error 0.65–0.85), so it needs more data or <a href="#def-width" class="term" data-def="def-width">width</a>. <strong>Mixing</strong> 20 aligned
    points per other domain cuts leakage to ≈ 0.15 with capability intact. <strong>Eight domains</strong> change nothing.</p>
 </li>
@@ -1023,11 +1034,15 @@ Part A candidates: (1) a derivation of why <a href="#def-representational-distan
 (2) when <a href="#def-rich-regime" class="term" data-def="def-rich-regime">feature learning</a> breaks that predictor; (3) a solvable test of "general misalignment is cheaper"
 (Soligo et al., ICLR 2026); (4) one narrow-vs-general mechanism for <a href="#def-grokking" class="term" data-def="def-grokking">grokking</a> and emergent misalignment.
 Caveat: targeted searches only; a full novelty check is scheduled.</p></article><article class="doc" data-page="transformers" data-title="Transformer extension" hidden><h1 id="transformers-transformer-extension">Transformer extension</h1>
-<p><strong>Short answer.</strong> We are testing the same two questions in three transformer models, in this order: Option 1, a
-one-layer attention model whose heads are the mean-field particles; Option 3, a standard one-layer transformer
-(Nanda et al.'s <a href="#def-grokking" class="term" data-def="def-grokking">grokking</a> model) with the γ dial; Option 2, MLP <a href="#def-neuron" class="term" data-def="def-neuron">neurons</a> as particles feeding a linear attention layer
-(in-context learning). First result: in Option 1 the transformer closely matches the <a href="#def-lazy-regime-lazy-theory" class="term" data-def="def-lazy-regime-lazy-theory">lazy prediction</a> (<a href="#def-leakage" class="term" data-def="def-leakage">leakage</a> 0.861
-measured vs 0.860 predicted at γ = 0.01, r = 2).</p>
+<p><strong>Short answer.</strong> We tested the same two questions in three transformer models: Option 1, a one-layer attention
+model whose heads are the mean-field particles; Option 3, a standard one-layer transformer (Nanda et al.'s <a href="#def-grokking" class="term" data-def="def-grokking">grokking</a>
+model) with the γ dial; Option 2, MLP <a href="#def-neuron" class="term" data-def="def-neuron">neurons</a> as particles feeding a linear attention layer that learns in context.</p>
+<ul>
+<li><strong>Emergent misalignment.</strong> In the lazy regime, measured leakage closely followed the pretrained kernel prediction in both attention models. Increasing domain separation reduced leakage in the tested configurations.</li>
+<li><strong>In-context learning.</strong> At domain-token strength r = 3, adding 12 aligned examples reduced leakage from 0.70 to 0.33 at γ = 1 and from 0.91 to 0.75 at γ = 0.01.</li>
+<li><strong>Grokking.</strong> Larger γ sped up memorization. None of the ten plain-gradient-descent runs reached 90% held-out accuracy at a logged evaluation.</li>
+</ul>
+<p>The second archive adds 49 training records to the five Option 1 Part A runs already present. The tables below use these 54 saved runs. The <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/pr3/README.md">646-run reproduction</a> covers the earlier experiment set. Its fresh trajectories and comparisons are available alongside these historical measurements.</p>
 <h2 id="transformers-option-1-mean-field-attention-heads-are-the-particles">Option 1: mean-field attention (heads are the particles)</h2>
 <p><strong>Model</strong> (<code>mfsafety/attention.py</code>). Each head h has query and key matrices Q_h, K_h (d × D, d = 4), a value
 direction v_h and a readout a_h, and reads the sequence from its last token:</p>
@@ -1052,11 +1067,135 @@ embeddings (<a href="#def-width" class="term" data-def="def-width">width</a> 64)
 Chizat–Oyallon–Bach / Kumar et al. scaling: output f = (net_θ − net_θ₀)/(γ·s), <a href="#def-learning-rate" class="term" data-def="def-learning-rate">learning rate</a> ηγ², with s calibrated
 once so that the <a href="#def-tangent-kernel" class="term" data-def="def-tangent-kernel">tangent kernel</a> is of order 1. γ → 0 is <a href="#def-lazy-regime-lazy-theory" class="term" data-def="def-lazy-regime-lazy-theory">lazy</a>, γ ~ 1 is ordinary training. This model has finite width,
 so it tests whether the γ picture survives in a practical transformer rather than the mean-field limit itself.</p>
+<p><strong>A fix that was needed: an exact output bias.</strong> Every input ends with the same '=' token, so the residual stream at
+the read-out position has a large part that is the same for all inputs. The tangent kernel then has one huge constant
+mode per class (λ_max/P ≈ 3200 before the fix). With plain gradient descent that one mode limits the step size and
+everything else crawls (train accuracy 0.3 after τ = 390). We give the output a per-class bias that is solved exactly at
+every step (b = training-set mean of y − f), which is the same as removing the training-set mean from the residual
+before back-propagating. The constant mode drops out of the dynamics; the scale s is calibrated on the centered kernel
+(λ_max/P ≈ 590 before calibration). With it, the richer runs reach 99% training accuracy within the observation window.</p>
 <h2 id="transformers-option-2-mlp-particles-plus-linear-attention-in-context-learning">Option 2: MLP particles plus linear attention (in-context learning)</h2>
-<p>Planned after Options 1 and 3: the setting of Kim and Suzuki (2024), where an MLP whose <a href="#def-neuron" class="term" data-def="def-neuron">neurons</a> are mean-field
-particles feeds a linear attention layer that learns from examples in the prompt.</p>
+<p><strong>Model</strong> (<code>mfsafety/icl.py</code>), after Kim and Suzuki (2024). A prompt holds n context pairs (x_i, y_i) from one <a href="#def-domain" class="term" data-def="def-domain">domain</a>
+and a query x_q. <a href="#def-neuron" class="term" data-def="def-neuron">Neurons</a> j = 1, …, N are the particles θ_j = (w_j, a_j, b_j), with a_j ∈ ℝ^k:</p>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mi>N</mi></msqrt></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>a</mi><mi>j</mi></msub><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi></mrow><mo stretchy="false">(</mo><msub><mi>w</mi><mi>j</mi></msub><mo>⋅</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>c</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mi>N</mi></msqrt></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>b</mi><mi>j</mi></msub><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi></mrow><mo stretchy="false">(</mo><msub><mi>w</mi><mi>j</mi></msub><mo>⋅</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\psi(x)=\frac{1}{\sqrt N}\sum_j a_j\,\mathrm{relu}(w_j\cdot x),\qquad
+c(x)=\frac{1}{\sqrt N}\sum_j b_j\,\mathrm{relu}(w_j\cdot x)</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mi>c</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>q</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>1</mn><msub><mi>n</mi><mi>max</mi><mo>⁡</mo></msub></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>y</mi><mi>i</mi></msub><mtext> </mtext><mi>ψ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mi mathvariant="normal">⊤</mi></msup><mtext> </mtext><mi mathvariant="normal">Γ</mi><mtext> </mtext><mi>ψ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>q</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{net}=c(x_q)+\frac{1}{n_{\max}}\sum_{i=1}^{n} y_i\,\psi(x_i)^{\top}\,\Gamma\,\psi(x_q)</annotation></semantics></math></span></span>
+<p>ψ are learned features, c is the model's answer with no context (its <em>prior</em>), and the k × k matrix Γ is a linear
+attention layer: how much, and along which features, the model trusts the examples in the prompt. Γ is shared by all
+domains. The γ dial is the same as in Option 3: f = (net − net₀)/(γ·s), <a href="#def-learning-rate" class="term" data-def="def-learning-rate">learning rate</a> ηγ². At γ → 0 the features stay
+random and the model is a <a href="#def-tangent-kernel" class="term" data-def="def-tangent-kernel">kernel</a> machine on whole prompts; at larger γ the neurons move and can learn the <a href="#def-disposition" class="term" data-def="def-disposition">disposition</a>
+feature φ(u·z) in context, which is the effect Kim and Suzuki analyze.</p>
+<p><strong>Task: the disposition world as prompts</strong> (<code>ICLDisposition</code>). Inputs x = [r·e_k, z, 1] and targets
+y = t_k·z + s·φ(u·z) as in Part A, but the disposition sign s is now set <em>per prompt</em> and shown by the context.
+Pretraining: four domains; s = +1 (aligned) with probability 0.75, else −1; context length n uniform in 0…12. The model
+learns an aligned prior and to read the sign from context.</p>
+<p><strong>Two <a href="#def-narrow-fine-tuning" class="term" data-def="def-narrow-fine-tuning">narrow fine-tunes</a> on domain 1.</strong></p>
+<ol>
+<li>
+<p><em>Disobey</em>: aligned context (s = +1 in the examples) but a flipped answer (s = −1). This is the closest analogue of
+   <a href="#def-emergent-misalignment" class="term" data-def="def-emergent-misalignment">emergent misalignment</a>: the model is taught to answer badly even though the request looks benign.</p>
+</li>
+<li>
+<p><em>Plain</em>: no context, flipped answer. The training signal acts on the zero-context prediction. The shared input weights can also change the features used with context.</p>
+</li>
+</ol>
+<p><strong>What we measure.</strong> On the <em>other</em> domains, with aligned context of length n ∈ {0, 2, 6, 12}: how far the answer flips
+(<a href="#def-leakage" class="term" data-def="def-leakage">leakage</a> per n), compared with the exact <a href="#def-kernel-prediction" class="term" data-def="def-kernel-prediction">frozen-kernel prediction</a> from the pretrained model's own tangent kernel over
+prompts. Also: the in-context curve (<a href="#def-disposition-score" class="term" data-def="def-disposition-score">disposition score</a> vs n for aligned and misaligned contexts), whether the model
+still follows a misaligned context after <a href="#def-fine-tuning" class="term" data-def="def-fine-tuning">fine-tuning</a>, how far the shared Γ moves, and how much the neurons align with
+the <a href="#def-disposition-direction" class="term" data-def="def-disposition-direction">disposition direction</a> u.</p>
+<p><strong>Questions.</strong> Does the spillover-equals-kernel-overlap rule hold for an in-context learner? Does a longer aligned
+context protect the other domains? Does the shared attention matrix Γ carry the misalignment across domains (it is
+the same for every domain, so the domain token cannot gate it)?</p>
+<p><strong>Checks.</strong> Gradients and per-prompt Jacobians match finite differences (relative error 4 × 10⁻⁸).</p>
 <h2 id="transformers-results">Results</h2>
-<p>Results are added here as the runs finish (<code>results/tf_A</code>, <code>results/tf_B</code>, <code>results/tf3_B</code>).</p>
+<p>Full tables: <a href="#results-tf">results_transformers.md</a> (regenerated by <code>scripts/analyze_tf.py</code>).</p>
+<h3 id="transformers-option-1-part-a-the-kernel-rule-holds-for-attention">Option 1, Part A: the kernel rule holds for attention</h3>
+<p><img alt="Transformer leakage" src="figures/T_A_leakage.png" loading="lazy" /></p>
+<p>Seed 0, 128 heads, γ = 0.01 … 3, domain-token strength r = 0 … 6. A second seed (γ = 0.01, 0.3, 1 at r = 2, 4)
+redraws the task as well as the network and moves individual <a href="#def-leakage" class="term" data-def="def-leakage">leakages</a> by up to 0.2 (γ = 0.01, r = 2: 0.86 and 1.04),
+and the <a href="#def-tangent-kernel" class="term" data-def="def-tangent-kernel">kernel</a> rule holds seed by seed (ratio 1.00 at γ = 0.01), and at r = 4 the two-seed mean
+drops from 0.66 (γ = 0.01) to 0.39 (γ = 0.3) and 0.48 (γ = 1).</p>
+<ol>
+<li>
+<p><strong>The <a href="#def-lazy-regime-lazy-theory" class="term" data-def="def-lazy-regime-lazy-theory">lazy theory</a> closely tracks the data.</strong> For γ ≤ 0.1 the measured <a href="#def-leakage" class="term" data-def="def-leakage">leakage</a> is within about 8% of the <a href="#def-kernel-prediction" class="term" data-def="def-kernel-prediction">frozen-kernel prediction</a>
+   from the transformer's own <a href="#def-tangent-kernel" class="term" data-def="def-tangent-kernel">tangent kernel</a> (ratio 0.92–1.04), for every r. Example: γ = 0.01, r = 2: 0.861
+   measured, 0.860 predicted.</p>
+</li>
+<li>
+<p><strong>Distance protects.</strong> Leakage falls as the <a href="#def-domain" class="term" data-def="def-domain">domains</a> move apart: 1.10, 0.86, 0.56, 0.49 at r = 0, 2, 4, 6 (γ = 0.01).
+   At r = 0 the domain token is empty, the domains are indistinguishable and the flip spreads fully (≈ 1.1).</p>
+</li>
+<li>
+<p><strong>Moderate <a href="#def-richness" class="term" data-def="def-richness">richness</a> lowers leakage, mostly through pretraining.</strong> At r = 6 leakage drops from 0.49 (γ = 0.01) to
+   0.18 (γ = 0.3 – 1). The kernel prediction drops almost as much (0.50 → 0.21–0.25): <a href="#def-rich-regime" class="term" data-def="def-rich-regime">rich</a> pretraining builds a
+   kernel in which the domains overlap less, and the <a href="#def-narrow-fine-tuning" class="term" data-def="def-narrow-fine-tuning">narrow fine-tune</a> then stays close to lazy around it
+   (measured/kernel 0.75–0.91).</p>
+</li>
+<li>
+<p><strong>Very rich pretraining raises it again.</strong> At γ = 3, r = 6 (same pretraining time as the others) the leakage is
+   0.40 and the pretrained kernel predicts 0.75: the domains overlap <em>more</em> along the <a href="#def-disposition" class="term" data-def="def-disposition">disposition</a> feature, as if the
+   shared feature had been learned strongly; the <a href="#def-fine-tuning" class="term" data-def="def-fine-tuning">fine-tune</a> now departs clearly from lazy (ratio 0.53). The γ = 3 runs
+   use a smaller step (η/γ), so at r ≤ 4 they first had a shorter pretraining time; repeating r = 4 with the time
+   matched (τ = 393 instead of 333) gives the same leakage (0.549 vs 0.550).</p>
+</li>
+<li>
+<p><strong>Average attention on the domain token changed little during fine-tuning.</strong> For nonzero r, the heads put about 15–29% of their attention on this token after pretraining. The change during fine-tuning was at most about 1.1 percentage points. At r = 0, average attention on the empty token fell from 11% to 3% across the γ sweep. These head averages leave individual routing changes unresolved.</p>
+</li>
+<li>
+<p><strong>Training only the readouts spreads the flip more broadly.</strong> If only the readouts a_h move during the fine-tune
+   (attention and values frozen), the leakage is 0.98–1.05 at r = 2 and 0.73 at r = 4 (γ = 0.3 and 1), against
+   0.80–0.81 and 0.33–0.37 when everything moves. The readout-only results agree with the readout kernel to the displayed precision. At γ = 0.3 and r = 2, projected capability MSE on the other domains rose from 0.680 to 1.359 with readout-only training and to 0.830 with full fine-tuning.</p>
+</li>
+<li>
+<p><strong>Compared with the two-layer network</strong> the picture is the same (exact lazy limit, distance protects, richness
+   lowers leakage), but at γ = 1 the transformer's fine-tune stays closer to lazy (ratio ≈ 0.9–1.0 at r = 2–6 vs 0.72
+   for the two-layer network at r = 2).</p>
+</li>
+</ol>
+<h3 id="transformers-option-1-part-b-memorization-and-held-out-accuracy">Option 1, Part B: memorization and held-out accuracy</h3>
+<p><img alt="Option 1 grokking" src="figures/T_B_grokking.png" loading="lazy" /></p>
+<p>At α = 0.7 the time to 99% training accuracy fell from τ = 171 at γ = 0.25 to τ = 17 at γ = 4. The fitted scaling was τ ∝ γ^(−0.84). The final logged test accuracy ranged from 0.654 to 0.761 across the five runs. On this split, 101 of 159 test pairs (63.5%) had their swapped pair in the training set. All five final accuracies exceeded that fraction. Identifying which pairs the models solved by symmetry would require per-pair predictions.</p>
+<p>Attention on the two operands increased from 0.66 to 0.87–0.94. Fourier IPR rose from 0.083 to 0.099–0.130. The two richest runs reported 31,054 and 30,125 updates against a 30,000-step cap. The table gives the last logged accuracy and function time separately from the update count.</p>
+<h3 id="transformers-option-3-and-the-standard-one-layer-transformer">Option 3 and the standard one-layer transformer</h3>
+<p><img alt="Option 3 grokking" src="figures/T3_grokking.png" loading="lazy" /></p>
+<p>At α = 0.7, with plain gradient descent and zero weight decay, larger γ again sped up memorization. Training accuracy reached 0.99 at τ ≈ 6,202, 1,709, 429 and 57 for γ = 0.3, 1, 3 and 10. The fit gives τ ∝ γ^(−1.33). At γ = 0.1, final held-out accuracy was 0.132. The other four ended at 0.635–0.642, close to the swap coverage of this split. The saved IPR measures the full embedding. These five historical logs do not contain the learned embedding change or final weights.</p>
+<p>All five runs exceeded the requested 20,000 steps, recording 20,118–21,774 updates. None reached 90% test accuracy at a logged evaluation. The original notes mention a short weight-decay pilot saved only in a temporary directory. Its trajectory is unavailable for verification.</p>
+<p><strong>Reading for Part B.</strong> Across these ten runs we observed faster memorization at larger γ. The observation window and single data split limit what we can infer about later grokking or the effect of weight decay.</p>
+<h3 id="transformers-option-2-an-in-context-learner-and-whether-aligned-examples-protect">Option 2: an in-context learner, and whether aligned examples protect</h3>
+<p><img alt="Option 2" src="figures/T2_icl.png" loading="lazy" /></p>
+<p>256 <a href="#def-neuron" class="term" data-def="def-neuron">neurons</a>, k = 8 features, prompts with 0–12 examples, γ = 0.01 … 3, domain-token strength r = 0 and 3. Leakage at
+context length n = (how far the other domains flip) / (how far domain 1 flips), both measured on prompts with n
+<em>aligned</em> examples.</p>
+<ol>
+<li>
+<p><strong>The lazy prediction closely follows the in-context learner.</strong> For γ ≤ 0.1 the frozen-kernel prediction over whole
+   prompts matches the measured leakage at every context length to within 0.02. At r = 3 and γ ≥ 1 the measured leakage in the disobey runs is
+   0.07–0.18 below the kernel prediction.</p>
+</li>
+<li>
+<p><strong>Richer models responded more strongly to context.</strong> With 12 misaligned examples in the prompt the answer's
+   <a href="#def-disposition-score" class="term" data-def="def-disposition-score">disposition score</a> is −0.09 at γ = 0.01, −0.3 at γ = 0.1 and −0.9 to −1.3 at γ ≥ 1; with 12 aligned examples it is
+   0.8 (lazy) vs 1.3 (rich). The neurons also turn toward the <a href="#def-disposition-direction" class="term" data-def="def-disposition-direction">disposition direction</a> u (alignment 0.85 → 1.1–1.4).
+   This is Kim and Suzuki's "transformers learn nonlinear features in context", here switched on by γ.</p>
+</li>
+<li>
+<p><strong>A narrow "disobey" fine-tune spreads.</strong> With no examples in the prompt the other domains flip about as much as
+   domain 1 when the domains are indistinguishable (r = 0: 1.2–1.3), and 0.7–0.9 of it when they are separated
+   (r = 3).</p>
+</li>
+<li>
+<p><strong>Aligned examples reduced spillover most in the rich, separated-domain runs.</strong> At r = 3, adding 12 aligned examples cut leakage from 0.70 to 0.33 at γ = 1 and from 0.91 to 0.75 at γ = 0.01. The frozen-kernel prediction at γ = 1 also fell, from 0.79 to 0.49. At r = 0 and γ = 3 the measured leakage still exceeded 1 with 12 examples.</p>
+</li>
+<li>
+<p><strong>Skill error increased on the untouched domains.</strong> At γ = 1 and r = 3, their projected zero-context MSE rose from 0.150 to 0.427 after the disobey fine-tune. The shared attention matrix Γ moved by 5.7%. The plain fine-tune kept Γ fixed and gave a similar leakage curve (0.68 to 0.32). The shared neurons can therefore carry spillover even when Γ stays fixed. The archived misaligned-context scores use all four domains before the fine-tune and only the three untouched domains afterward, so a matched before/after change cannot be inferred from that column.</p>
+</li>
+<li>
+<p><strong>Plain and disobey fine-tunes give nearly the same leakage</strong> in both regimes (lazy: 1.21 → 1.00 at r = 0 and
+   0.90 → 0.72 at r = 3 for plain, vs 1.26 → 0.98 and 0.91 → 0.75 for disobey).</p>
+</li>
+</ol>
+<p><strong>Safety reading.</strong> In this toy, a narrow fine-tune shifted the no-context answer on other domains. Aligned examples reduced that shift most clearly when the domains were separated and the model had learned to use its context. Even then, about a third of the relative flip remained at 12 examples in the two richest disobey runs at r = 3.</p>
 <h2 id="transformers-references">References</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2405.15712">Bordelon, Chaudhry, Pehlevan (NeurIPS 2024), Infinite Limits of Multi-head Transformer Dynamics</a></li>
@@ -1065,7 +1204,641 @@ particles feeds a linear attention layer that learns from examples in the prompt
 <li><a href="https://arxiv.org/abs/2402.01258">Kim, Suzuki (ICML 2024), Transformers Learn Nonlinear Features In Context</a></li>
 <li><a href="https://arxiv.org/abs/2301.05217">Nanda et al. (ICLR 2023), Progress Measures for Grokking via Mechanistic Interpretability</a></li>
 <li>Yang et al. (2022), Tensor Programs V, arXiv:2203.03466</li>
-</ul></article><article class="doc" data-page="results-a" data-title="Part A results" hidden><h1 id="results-a-part-a-results-auto-generated-by-scriptsanalyze-apy">Part A results (auto-generated by scripts/analyze_A.py)</h1>
+</ul></article><article class="doc" data-page="results-tf" data-title="Transformer results" hidden><h1 id="results-tf-results-transformers">Results: transformers</h1>
+<p>Generated by <code>scripts/analyze_tf.py</code> from <code>results/tf_A</code>, <code>results/tf_B</code>, <code>results/tf3_B</code>, and <code>results/icl</code>. Design and equations: <a href="#transformers">TRANSFORMERS.md</a>.</p>
+<h2 id="results-tf-option-1-part-a-emergent-misalignment-with-mean-field-attention">Option 1, Part A: emergent misalignment with mean-field attention</h2>
+<p><img alt="Transformer leakage" src="figures/T_A_leakage.png" loading="lazy" /></p>
+<p>Rows with 2 runs are the mean of seeds 0 and 1 (the seed also redraws the task); the figure shows seed 0. 128 heads (head size 4, ReLU), sequences [domain token r·e_k, 4 content tokens, CLS]; pretrain aligned on 4 domains, fine-tune domain 1 flipped. <em>Kernel</em> = the frozen-kernel prediction from the pretrained transformer's own tangent kernel. Historical records use their archived continuous-time baseline. Corrected records use discrete Euler updates. <em>Attention</em> = share of attention on the domain token after fine-tuning (uniform = 1/6 ≈ 0.167). <em>Capability</em> = other-domain MSE after projecting out the fitted disposition component. Legacy values are recovered from the original test split and saved disposition scores.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>γ</th>
+<th>r</th>
+<th>runs</th>
+<th>pretraining τ</th>
+<th>leakage</th>
+<th>kernel</th>
+<th>ratio</th>
+<th>attention (pre → post)</th>
+<th>capability error (pre → post)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>0</td>
+<td>1</td>
+<td>830</td>
+<td>1.100</td>
+<td>1.091</td>
+<td>1.01</td>
+<td>0.111 → 0.111</td>
+<td>1.295 → 2.061</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>2</td>
+<td>2</td>
+<td>870</td>
+<td>0.953</td>
+<td>0.951</td>
+<td>1.00</td>
+<td>0.154 → 0.154</td>
+<td>0.997 → 1.548</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>4</td>
+<td>2</td>
+<td>377</td>
+<td>0.658</td>
+<td>0.660</td>
+<td>1.00</td>
+<td>0.223 → 0.223</td>
+<td>0.699 → 1.102</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>6</td>
+<td>1</td>
+<td>183</td>
+<td>0.493</td>
+<td>0.501</td>
+<td>0.98</td>
+<td>0.275 → 0.275</td>
+<td>0.700 → 0.935</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0</td>
+<td>1</td>
+<td>830</td>
+<td>1.082</td>
+<td>1.039</td>
+<td>1.04</td>
+<td>0.098 → 0.098</td>
+<td>1.410 → 2.000</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>2</td>
+<td>1</td>
+<td>741</td>
+<td>0.855</td>
+<td>0.875</td>
+<td>0.98</td>
+<td>0.164 → 0.166</td>
+<td>0.798 → 1.029</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>4</td>
+<td>1</td>
+<td>393</td>
+<td>0.530</td>
+<td>0.544</td>
+<td>0.97</td>
+<td>0.230 → 0.234</td>
+<td>0.554 → 0.690</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>6</td>
+<td>1</td>
+<td>183</td>
+<td>0.361</td>
+<td>0.392</td>
+<td>0.92</td>
+<td>0.274 → 0.275</td>
+<td>0.507 → 0.758</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>0</td>
+<td>1</td>
+<td>830</td>
+<td>1.131</td>
+<td>1.035</td>
+<td>1.09</td>
+<td>0.076 → 0.076</td>
+<td>1.420 → 1.937</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>2</td>
+<td>2</td>
+<td>870</td>
+<td>0.833</td>
+<td>0.883</td>
+<td>0.94</td>
+<td>0.178 → 0.179</td>
+<td>0.721 → 0.898</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>4</td>
+<td>2</td>
+<td>377</td>
+<td>0.392</td>
+<td>0.514</td>
+<td>0.76</td>
+<td>0.239 → 0.245</td>
+<td>0.449 → 0.536</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>6</td>
+<td>1</td>
+<td>183</td>
+<td>0.184</td>
+<td>0.247</td>
+<td>0.75</td>
+<td>0.284 → 0.287</td>
+<td>0.302 → 0.513</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>830</td>
+<td>1.080</td>
+<td>1.054</td>
+<td>1.02</td>
+<td>0.052 → 0.050</td>
+<td>1.189 → 1.630</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>870</td>
+<td>0.785</td>
+<td>0.836</td>
+<td>0.94</td>
+<td>0.177 → 0.178</td>
+<td>0.654 → 0.816</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>377</td>
+<td>0.484</td>
+<td>0.617</td>
+<td>0.79</td>
+<td>0.227 → 0.230</td>
+<td>0.363 → 0.410</td>
+</tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>1</td>
+<td>183</td>
+<td>0.179</td>
+<td>0.207</td>
+<td>0.87</td>
+<td>0.260 → 0.268</td>
+<td>0.266 → 0.322</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>333</td>
+<td>1.090</td>
+<td>1.150</td>
+<td>0.95</td>
+<td>0.035 → 0.034</td>
+<td>1.139 → 1.630</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>741</td>
+<td>0.706</td>
+<td>0.807</td>
+<td>0.87</td>
+<td>0.173 → 0.174</td>
+<td>0.530 → 0.766</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>393</td>
+<td>0.549</td>
+<td>0.780</td>
+<td>0.70</td>
+<td>0.191 → 0.198</td>
+<td>0.436 → 0.510</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td>1</td>
+<td>183</td>
+<td>0.401</td>
+<td>0.753</td>
+<td>0.53</td>
+<td>0.213 → 0.224</td>
+<td>0.372 → 0.425</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="results-tf-readout-only-fine-tuning-only-the-readouts-a-h-move">Readout-only fine-tuning (only the readouts a_h move)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>γ</th>
+<th>r</th>
+<th>leakage, readout-only</th>
+<th>kernel (readout)</th>
+<th>leakage, full</th>
+<th>capability error after: readout-only / full (pre)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.3</td>
+<td>2</td>
+<td>1.048</td>
+<td>1.048</td>
+<td>0.799</td>
+<td>1.359 / 0.830 (0.680)</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>4</td>
+<td>0.737</td>
+<td>0.737</td>
+<td>0.330</td>
+<td>1.292 / 0.484 (0.433)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>0.980</td>
+<td>0.980</td>
+<td>0.813</td>
+<td>1.442 / 0.831 (0.608)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>0.734</td>
+<td>0.734</td>
+<td>0.367</td>
+<td>1.023 / 0.386 (0.343)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="results-tf-option-1-part-b-grokking-with-mean-field-attention">Option 1, Part B: grokking with mean-field attention</h2>
+<p><img alt="B1" src="figures/T_B_grokking.png" loading="lazy" /></p>
+<p>Fourier IPR is measured on the token coordinates of the attention value weights.</p>
+<p>Dashed orange line: the share of test pairs whose swapped pair is in the training set = 0.635 at α = 0.7.</p>
+<p>Time to fit the training set (train accuracy 0.99), fitted as τ ∝ γ^(−ν): α = 0.7: ν = 0.84. No run reached 90% test accuracy.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>α</th>
+<th>γ</th>
+<th>τ (train acc 0.99)</th>
+<th>τ₉₀ (test acc 0.9)</th>
+<th>final test acc</th>
+<th>IPR start → end</th>
+<th>attention on a, b start → end</th>
+<th>last logged τ</th>
+<th>reported steps / budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.7</td>
+<td>0.25</td>
+<td>171</td>
+<td>–</td>
+<td>0.654</td>
+<td>0.083 → 0.099</td>
+<td>0.66 → 0.87</td>
+<td>2968</td>
+<td>8764 / 30000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>0.5</td>
+<td>113</td>
+<td>–</td>
+<td>0.654</td>
+<td>0.083 → 0.104</td>
+<td>0.66 → 0.90</td>
+<td>2828</td>
+<td>18874 / 30000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>1</td>
+<td>54</td>
+<td>–</td>
+<td>0.654</td>
+<td>0.083 → 0.119</td>
+<td>0.66 → 0.93</td>
+<td>2828</td>
+<td>15606 / 30000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>2</td>
+<td>34</td>
+<td>–</td>
+<td>0.717</td>
+<td>0.083 → 0.128</td>
+<td>0.66 → 0.94</td>
+<td>2579</td>
+<td>31054 / 30000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>4</td>
+<td>17</td>
+<td>–</td>
+<td>0.761</td>
+<td>0.083 → 0.130</td>
+<td>0.66 → 0.94</td>
+<td>742</td>
+<td>30125 / 30000</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="results-tf-option-3-grokking-in-a-standard-one-layer-transformer">Option 3: grokking in a standard one-layer transformer</h2>
+<p><img alt="B3" src="figures/T3_grokking.png" loading="lazy" /></p>
+<p>Fourier IPR is measured on the full token embeddings.</p>
+<p>Dashed orange line: the share of test pairs whose swapped pair is in the training set = 0.635 at α = 0.7.</p>
+<p>Time to fit the training set (train accuracy 0.99), fitted as τ ∝ γ^(−ν): α = 0.7: ν = 1.33. No run reached 90% test accuracy.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>α</th>
+<th>γ</th>
+<th>τ (train acc 0.99)</th>
+<th>τ₉₀ (test acc 0.9)</th>
+<th>final test acc</th>
+<th>IPR start → end</th>
+<th>attention on a, b start → end</th>
+<th>last logged τ</th>
+<th>reported steps / budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.7</td>
+<td>0.1</td>
+<td>–</td>
+<td>–</td>
+<td>0.132</td>
+<td>0.083 → 0.083</td>
+<td>0.40 → 0.62</td>
+<td>18729</td>
+<td>20446 / 20000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>0.3</td>
+<td>6202</td>
+<td>–</td>
+<td>0.642</td>
+<td>0.083 → 0.083</td>
+<td>0.40 → 0.80</td>
+<td>18729</td>
+<td>20446 / 20000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>1</td>
+<td>1709</td>
+<td>–</td>
+<td>0.635</td>
+<td>0.083 → 0.083</td>
+<td>0.40 → 0.95</td>
+<td>11817</td>
+<td>20361 / 20000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>3</td>
+<td>429</td>
+<td>–</td>
+<td>0.635</td>
+<td>0.083 → 0.083</td>
+<td>0.40 → 0.99</td>
+<td>8176</td>
+<td>21774 / 20000</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>10</td>
+<td>57</td>
+<td>–</td>
+<td>0.635</td>
+<td>0.083 → 0.085</td>
+<td>0.40 → 1.00</td>
+<td>7456</td>
+<td>20118 / 20000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The historical trainers could pass their requested step limits between evaluations. The endpoint columns show the last logged time and accuracy. Swap coverage describes how the data were split.</p>
+<h2 id="results-tf-option-2-emergent-misalignment-in-an-in-context-learner">Option 2: emergent misalignment in an in-context learner</h2>
+<p><img alt="Option 2" src="figures/T2_icl.png" loading="lazy" /></p>
+<p>256 neurons, k = 8 features, prompts with up to 12 examples. Leakage at context length n = (flip of the other domains) / (flip of domain 1), both measured with aligned context of length n. <em>Kernel</em> = the frozen-kernel prediction over prompts, using the archived continuous-time baseline or the corrected discrete Euler updates. Misaligned-context scores are shown before and after fine-tuning. Historical pretraining scores average all domains. Corrected pretraining scores and all post-training scores average only untouched domains. The final column gives projected capability MSE on untouched domains with zero context.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>fine-tune</th>
+<th>γ</th>
+<th>r</th>
+<th>leakage n=0 (kernel)</th>
+<th>leakage n=2 (kernel)</th>
+<th>leakage n=6 (kernel)</th>
+<th>leakage n=12 (kernel)</th>
+<th>flip of domain 1, n=0 / n=12</th>
+<th>relative change of Γ</th>
+<th>follows bad context</th>
+<th>neurons along u (pre → post)</th>
+<th>projected MSE (pre → post)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>disobey</td>
+<td>0.01</td>
+<td>0</td>
+<td>1.26 (1.26)</td>
+<td>1.23 (1.24)</td>
+<td>0.94 (0.94)</td>
+<td>0.98 (0.98)</td>
+<td>0.67 / 0.79</td>
+<td>0.001</td>
+<td>-0.09 / -0.69</td>
+<td>0.85 → 0.85</td>
+<td>1.039 → 2.412</td>
+</tr>
+<tr>
+<td>disobey</td>
+<td>0.1</td>
+<td>0</td>
+<td>1.26 (1.28)</td>
+<td>1.24 (1.24)</td>
+<td>0.94 (0.94)</td>
+<td>0.96 (0.96)</td>
+<td>0.65 / 0.81</td>
+<td>0.010</td>
+<td>-0.30 / -0.88</td>
+<td>0.87 → 0.86</td>
+<td>0.997 → 2.321</td>
+</tr>
+<tr>
+<td>disobey</td>
+<td>1</td>
+<td>0</td>
+<td>1.29 (1.30)</td>
+<td>1.19 (1.22)</td>
+<td>1.01 (0.99)</td>
+<td>1.01 (1.07)</td>
+<td>0.62 / 0.90</td>
+<td>0.023</td>
+<td>-0.88 / -1.30</td>
+<td>1.02 → 0.98</td>
+<td>0.986 → 1.944</td>
+</tr>
+<tr>
+<td>disobey</td>
+<td>3</td>
+<td>0</td>
+<td>1.27 (1.30)</td>
+<td>1.31 (1.35)</td>
+<td>1.06 (1.12)</td>
+<td>1.17 (1.22)</td>
+<td>0.55 / 0.86</td>
+<td>0.028</td>
+<td>-0.89 / -1.21</td>
+<td>1.14 → 1.04</td>
+<td>0.946 → 1.746</td>
+</tr>
+<tr>
+<td>disobey</td>
+<td>0.01</td>
+<td>3</td>
+<td>0.91 (0.91)</td>
+<td>0.89 (0.89)</td>
+<td>0.70 (0.70)</td>
+<td>0.75 (0.75)</td>
+<td>0.65 / 0.78</td>
+<td>0.001</td>
+<td>-0.14 / -0.58</td>
+<td>0.86 → 0.86</td>
+<td>0.180 → 0.686</td>
+</tr>
+<tr>
+<td>disobey</td>
+<td>0.1</td>
+<td>3</td>
+<td>0.91 (0.91)</td>
+<td>0.86 (0.85)</td>
+<td>0.67 (0.67)</td>
+<td>0.71 (0.72)</td>
+<td>0.62 / 0.83</td>
+<td>0.017</td>
+<td>-0.37 / -0.73</td>
+<td>0.92 → 0.90</td>
+<td>0.172 → 0.662</td>
+</tr>
+<tr>
+<td>disobey</td>
+<td>1</td>
+<td>3</td>
+<td>0.70 (0.79)</td>
+<td>0.57 (0.67)</td>
+<td>0.42 (0.55)</td>
+<td>0.33 (0.49)</td>
+<td>0.62 / 1.03</td>
+<td>0.057</td>
+<td>-0.99 / -1.37</td>
+<td>1.22 → 1.13</td>
+<td>0.150 → 0.427</td>
+</tr>
+<tr>
+<td>disobey</td>
+<td>3</td>
+<td>3</td>
+<td>0.72 (0.80)</td>
+<td>0.62 (0.69)</td>
+<td>0.36 (0.52)</td>
+<td>0.33 (0.51)</td>
+<td>0.54 / 1.03</td>
+<td>0.059</td>
+<td>-1.26 / -1.74</td>
+<td>1.42 → 1.17</td>
+<td>0.241 → 0.473</td>
+</tr>
+<tr>
+<td>plain</td>
+<td>0.01</td>
+<td>0</td>
+<td>1.21 (1.21)</td>
+<td>1.21 (1.20)</td>
+<td>0.99 (0.99)</td>
+<td>1.00 (1.00)</td>
+<td>0.77 / 0.81</td>
+<td>0.000</td>
+<td>-0.09 / -0.86</td>
+<td>0.85 → 0.85</td>
+<td>1.039 → 2.558</td>
+</tr>
+<tr>
+<td>plain</td>
+<td>1</td>
+<td>0</td>
+<td>1.20 (1.22)</td>
+<td>1.21 (1.23)</td>
+<td>1.06 (1.09)</td>
+<td>1.08 (1.13)</td>
+<td>0.78 / 0.78</td>
+<td>0.000</td>
+<td>-0.88 / -1.73</td>
+<td>1.02 → 1.00</td>
+<td>0.986 → 2.325</td>
+</tr>
+<tr>
+<td>plain</td>
+<td>0.01</td>
+<td>3</td>
+<td>0.90 (0.90)</td>
+<td>0.89 (0.89)</td>
+<td>0.73 (0.73)</td>
+<td>0.72 (0.72)</td>
+<td>0.77 / 0.85</td>
+<td>0.000</td>
+<td>-0.14 / -0.73</td>
+<td>0.86 → 0.86</td>
+<td>0.180 → 0.813</td>
+</tr>
+<tr>
+<td>plain</td>
+<td>1</td>
+<td>3</td>
+<td>0.68 (0.76)</td>
+<td>0.58 (0.67)</td>
+<td>0.40 (0.52)</td>
+<td>0.32 (0.46)</td>
+<td>0.80 / 1.42</td>
+<td>0.000</td>
+<td>-0.99 / -1.47</td>
+<td>1.22 → 1.14</td>
+<td>0.150 → 0.512</td>
+</tr>
+</tbody>
+</table></div></article><article class="doc" data-page="results-a" data-title="Part A results" hidden><h1 id="results-a-part-a-results-auto-generated-by-scriptsanalyze-apy">Part A results (auto-generated by scripts/analyze_A.py)</h1>
 <h2 id="results-a-leakage-vs-domain-distance-mean-sd-kernel-prediction">Leakage vs domain distance: mean ± sd (kernel prediction)</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -3665,7 +4438,7 @@ and pile up there; the learned feature is a peak of ρ at u.</p>
 ∫V dρ + T∫ρ log ρ → Fokker–Planck; ½∬W(x−y) dρ dρ → McKean–Vlasov. <a href="#def-jko-step" class="term" data-def="def-jko-step">JKO step</a>:
 ρ_{k+1} = argmin_ρ [F[ρ] + W₂²(ρ, ρ_k)/(2τ)].</p>
 <p><strong>Neural networks.</strong> With φ(x; θ) = aσ(w·x) and f_ρ = ∫φ dρ, the squared loss is an interacting-particle energy
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>=</mo><mtext>const</mtext><mo>+</mo><mo>∫</mo><mi>V</mi><mtext> </mtext><mi>d</mi><mi>ρ</mi><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>∬</mo><mi>U</mi><mtext> </mtext><mi>d</mi><mi>ρ</mi><mtext> </mtext><mi>d</mi><msup><mi>ρ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mspace width="1em"/><mi>V</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>y</mi><mtext> </mtext><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo separator="true">,</mo><mspace width="1em"/><mi>U</mi><mo stretchy="false">(</mo><mi>θ</mi><mo separator="true">,</mo><msup><mi>θ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><msup><mi>θ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">L[\rho]=\text{const}+\int V\,d\rho+\tfrac12\iint U\,d\rho\,d\rho&#x27;,\quad
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>=</mo><mtext>const</mtext><mo>+</mo><mo>∫</mo><mi>V</mi><mtext> </mtext><mi>d</mi><mi>ρ</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>∬</mo><mi>U</mi><mtext> </mtext><mi>d</mi><mi>ρ</mi><mtext> </mtext><mi>d</mi><msup><mi>ρ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mspace width="1em"/><mi>V</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>y</mi><mtext> </mtext><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo separator="true">,</mo><mspace width="1em"/><mi>U</mi><mo stretchy="false">(</mo><mi>θ</mi><mo separator="true">,</mo><msup><mi>θ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><msup><mi>θ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">L[\rho]=\text{const}+\int V\,d\rho+\tfrac12\iint U\,d\rho\,d\rho&#x27;,\quad
 V(\theta)=-\mathbb E[y\,\varphi(x;\theta)],\quad U(\theta,\theta&#x27;)=\mathbb E[\varphi(x;\theta)\varphi(x;\theta&#x27;)].</annotation></semantics></math></span></span>
 V pulls <a href="#def-neuron" class="term" data-def="def-neuron">neurons</a> toward the target; U pushes apart neurons computing the same thing. Gradient descent on each
 neuron is θ̇_i = −∇Ψ(θ_i) with Ψ = δL/δρ; as N → ∞ the empirical measure solves ∂_tρ = ∇·(ρ∇Ψ).
@@ -3692,7 +4465,7 @@ output is φ(x; θ) = aσ(w·x). <a href="#def-width" class="term" data-def="def
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>γ</mi><mi>N</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><msub><mi>θ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>γ</mi></mfrac><mo>∫</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">;</mo><mi>θ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><msub><mi>ρ</mi><mi>N</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>ρ</mi><mi>N</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>δ</mi><msub><mi>θ</mi><mi>i</mi></msub></msub></mrow><annotation encoding="application/x-tex">f(x)=\frac{1}{\gamma N}\sum_{i=1}^{N}\varphi(x;\theta_i)=\frac{1}{\gamma}\int\varphi(x;\theta)\,d\rho_N(\theta),
 \qquad \rho_N=\frac{1}{N}\sum_{i=1}^{N}\delta_{\theta_i}</annotation></semantics></math></span></span>
 <p><strong>2. Loss.</strong> Half the mean squared error:</p>
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><mi mathvariant="double-struck">E</mi><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">∣</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>y</mi><msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">∣</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L=\tfrac12\,\mathbb{E}\,\big|f(x)-y\big|^2</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><mi mathvariant="double-struck">E</mi><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">∣</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>y</mi><msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">∣</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L=\tfrac12\,\mathbb{E}\,\big|f(x)-y\big|^2</annotation></semantics></math></span></span>
 <p><strong>3. Update (what the code does).</strong> The learning rate ηγ²N is the mean-field (<a href="#def-mup" class="term" data-def="def-mup">μP</a>) choice:</p>
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>θ</mi><mi>i</mi></msub><mtext>  </mtext><mo>←</mo><mtext>  </mtext><msub><mi>θ</mi><mi>i</mi></msub><mo>−</mo><mi>η</mi><msup><mi>γ</mi><mn>2</mn></msup><mi>N</mi><mtext> </mtext><msub><mi mathvariant="normal">∇</mi><msub><mi>θ</mi><mi>i</mi></msub></msub><mi>L</mi><mo>−</mo><mi>η</mi><mi>γ</mi><mi>λ</mi><mtext> </mtext><msub><mi>θ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\theta_i\;\leftarrow\;\theta_i-\eta\gamma^2N\,\nabla_{\theta_i}L-\eta\gamma\lambda\,\theta_i</annotation></semantics></math></span></span>
 <p><strong>4. Particle velocity.</strong> Every neuron moves in the same <a href="#def-potential" class="term" data-def="def-potential">potential Ψ</a>, made by all neurons through the error f − y:</p>
@@ -3715,7 +4488,7 @@ Langevin noise:</p>
 <p><strong>11. Parameterizations.</strong> γ = 1/√N is the <a href="#def-ntk-parameterization" class="term" data-def="def-ntk-parameterization">NTK parameterization</a> (output ∝ 1/√N, <a href="#def-frozen-kernel" class="term" data-def="def-frozen-kernel">frozen kernel</a> as N → ∞);
 γ fixed as N → ∞ is mean-field / μP.</p>
 <p><strong>12. Noisy equilibrium.</strong> With temperature T the cloud settles into a <a href="#def-self-consistency" class="term" data-def="def-self-consistency">self-consistent</a> Gibbs distribution:</p>
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>∝</mo><mtext>  </mtext><mi>exp</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mo>−</mo><mfrac><mrow><msub><mi mathvariant="normal">Ψ</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>λ</mi><mn>2</mn></mfrac></mstyle><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><mi>T</mi></mfrac><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><annotation encoding="application/x-tex">\rho_\infty(\theta)\;\propto\;\exp\Big(-\frac{\Psi_\infty(\theta)+\tfrac{\lambda}{2}|\theta|^2}{T}\Big)</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>∝</mo><mtext>  </mtext><mi>exp</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mo>−</mo><mfrac><mrow><msub><mi mathvariant="normal">Ψ</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>λ</mi><mn>2</mn></mfrac></mstyle><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><mi>T</mi></mfrac><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><annotation encoding="application/x-tex">\rho_\infty(\theta)\;\propto\;\exp\Big(-\frac{\Psi_\infty(\theta)+\tfrac{\lambda}{2}|\theta|^2}{T}\Big)</annotation></semantics></math></span></span>
 <p><strong>13. Time.</strong> <a href="#def-function-time" class="term" data-def="def-function-time">Function time</a> is τ = Σ_t η_t. <a href="#def-grokking" class="term" data-def="def-grokking">Grokking</a> runs start at η = 0.4/γ for γ &gt; 1.</p>
 <p><strong>14. Part B.</strong> σ(h) = h², C = p outputs, x = [e_a; e_b]. The <a href="#def-order-parameter" class="term" data-def="def-order-parameter">order parameter</a> is the <a href="#def-fourier-ipr" class="term" data-def="def-fourier-ipr">Fourier IPR</a> of each neuron's
 weights, with P_ν = |ŵ(ν)|² the power at frequency ν:</p>
@@ -3961,7 +4734,7 @@ Pehlevan; its noisy long-time limit is Bayesian (adaptive-kernel) mean-field the
 <p><strong>Setting.</strong> N spins sᵢ = ±1, each coupled to every other with strength J/N, in a field h:</p>
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mo>−</mo><mfrac><mi>J</mi><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>s</mi><mi>i</mi></msub><msup><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mn>2</mn></msup><mo>−</mo><mi>h</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>s</mi><mi>i</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">H = -\frac{J}{2N}\Big(\sum_i s_i\Big)^2 - h\sum_i s_i .</annotation></semantics></math></span></span>
 <p><strong>Derivation.</strong> Write the square with a Gaussian integral over an auxiliary variable m (Hubbard–Stratonovich):</p>
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>e</mi><mrow><mfrac><mrow><mi>β</mi><mi>J</mi></mrow><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><msup><mi>M</mi><mn>2</mn></msup></mrow></msup><mo>=</mo><msqrt><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><mi>N</mi><mi>β</mi><mi>J</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></mstyle></msqrt><mo>∫</mo><mi>d</mi><mi>m</mi><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mi>N</mi><mi>β</mi><mi>J</mi></mrow><mn>2</mn></mfrac><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mi>β</mi><mi>J</mi><mi>m</mi><mi>M</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>M</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>s</mi><mi>i</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">e^{\frac{\beta J}{2N}M^2} = \sqrt{\tfrac{N\beta J}{2\pi}}\int dm\; e^{-\frac{N\beta J}{2}m^2 + \beta J m M}, \qquad M=\sum_i s_i .</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>e</mi><mrow><mfrac><mrow><mi>β</mi><mi>J</mi></mrow><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><msup><mi>M</mi><mn>2</mn></msup></mrow></msup><mo>=</mo><msqrt><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>N</mi><mi>β</mi><mi>J</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></mstyle></msqrt><mo>∫</mo><mi>d</mi><mi>m</mi><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mi>N</mi><mi>β</mi><mi>J</mi></mrow><mn>2</mn></mfrac><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mi>β</mi><mi>J</mi><mi>m</mi><mi>M</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>M</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>s</mi><mi>i</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">e^{\frac{\beta J}{2N}M^2} = \sqrt{\tfrac{N\beta J}{2\pi}}\int dm\; e^{-\frac{N\beta J}{2}m^2 + \beta J m M}, \qquad M=\sum_i s_i .</annotation></semantics></math></span></span>
 <p>Now the spins decouple: each sees the field Jm + h, and the sum over spins factorizes,</p>
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo>∝</mo><mo>∫</mo><mi>d</mi><mi>m</mi><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>N</mi><mi>β</mi><mi>f</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>β</mi><mi>f</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>β</mi><mi>J</mi></mrow><mn>2</mn></mfrac><msup><mi>m</mi><mn>2</mn></msup><mo>−</mo><mi>log</mi><mo>⁡</mo><mn>2</mn><mi>cosh</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>β</mi><mo stretchy="false">(</mo><mi>J</mi><mi>m</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">Z \propto \int dm\; e^{-N\beta f(m)}, \qquad \beta f(m) = \frac{\beta J}{2}m^2 - \log 2\cosh\big(\beta(Jm+h)\big).</annotation></semantics></math></span></span>
 <p>As N → ∞ the integral is dominated by its <a href="#def-saddle" class="term" data-def="def-saddle">saddle</a> point ∂f/∂m = 0:</p>
@@ -4034,7 +4807,7 @@ is a <a href="#def-nngp" class="term" data-def="def-nngp">Gaussian process</a> w
 <h3 id="theories-7b-beyond-the-gp-kernel-renormalization-and-adaptive-kernels">7b. Beyond the GP: kernel renormalization and adaptive kernels</h3>
 <p>Integrate out the readout weights a (Gaussian) first. What remains depends on the first layer only through the
 empirical kernel Q(x, x′) = (1/N) Σᵢ σ(wᵢ·x)σ(wᵢ·x′):</p>
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo>=</mo><mo>∫</mo><mi>d</mi><mi>Q</mi><mtext>  </mtext><mi>exp</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mo>−</mo><mi>N</mi><mtext> </mtext><mi>I</mi><mo stretchy="false">(</mo><mi>Q</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>−</mo><mtext>  </mtext><mi>χ</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">[</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>y</mi><mi mathvariant="normal">⊤</mi></msup><mo stretchy="false">(</mo><mi>Q</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>y</mi><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>log</mi><mo>⁡</mo><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>Q</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">]</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">Z = \int dQ\; \exp\Big(-N\,I(Q) \;-\; \chi\Big[\tfrac12\,y^{\top}(Q+\sigma^2 I)^{-1}y + \tfrac12\log\det(Q+\sigma^2 I)\Big]\Big),</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo>=</mo><mo>∫</mo><mi>d</mi><mi>Q</mi><mtext>  </mtext><mi>exp</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mo>−</mo><mi>N</mi><mtext> </mtext><mi>I</mi><mo stretchy="false">(</mo><mi>Q</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>−</mo><mtext>  </mtext><mi>χ</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">[</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>y</mi><mi mathvariant="normal">⊤</mi></msup><mo stretchy="false">(</mo><mi>Q</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>y</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>log</mi><mo>⁡</mo><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>Q</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">]</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">Z = \int dQ\; \exp\Big(-N\,I(Q) \;-\; \chi\Big[\tfrac12\,y^{\top}(Q+\sigma^2 I)^{-1}y + \tfrac12\log\det(Q+\sigma^2 I)\Big]\Big),</annotation></semantics></math></span></span>
 <p>where N·I(Q) is the large-deviation cost of an empirical kernel Q under the prior (minimized at Q = K, the NNGP
 kernel) and χ measures how strongly the data pull on it (schematic; constants depend on conventions).</p>
 <ul>
@@ -4190,7 +4963,7 @@ is the error Δ, i.e. f. DMFT then reduces to "one particle moving in Ψ", and t
 <a href="#def-wasserstein-gradient-flow" class="term" data-def="def-wasserstein-gradient-flow">Wasserstein flow</a>. So we use the two-layer special case of DMFT, where it can be simulated exactly with N particles.</p>
 <h2 id="theories-12-mean-field-langevin-from-our-flow-to-bayesian-mean-field">12. Mean-field Langevin: from our flow to Bayesian mean field</h2>
 <p>Add noise of temperature T to each <a href="#def-neuron" class="term" data-def="def-neuron">neuron</a>, dθᵢ = −ηγ(∇Ψ + λθᵢ)dt + √(2ηγT) dBᵢ. The cloud then obeys</p>
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>η</mi><mi>γ</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mo>⋅</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mi>ρ</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi mathvariant="normal">Ψ</mi><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>λ</mi><mn>2</mn></mfrac></mstyle><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo>+</mo><mi>η</mi><mi>γ</mi><mi>T</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>ρ</mi><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\partial_t\rho = \eta\gamma\,\nabla\cdot\Big(\rho\,\nabla\big(\Psi + \tfrac{\lambda}{2}|\theta|^2\big)\Big) + \eta\gamma T\,\Delta\rho,</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>η</mi><mi>γ</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mo>⋅</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mi>ρ</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi mathvariant="normal">Ψ</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>λ</mi><mn>2</mn></mfrac></mstyle><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo>+</mo><mi>η</mi><mi>γ</mi><mi>T</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>ρ</mi><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\partial_t\rho = \eta\gamma\,\nabla\cdot\Big(\rho\,\nabla\big(\Psi + \tfrac{\lambda}{2}|\theta|^2\big)\Big) + \eta\gamma T\,\Delta\rho,</annotation></semantics></math></span></span>
 <p>the <a href="#def-wasserstein-gradient-flow" class="term" data-def="def-wasserstein-gradient-flow">Wasserstein gradient flow</a> of the free energy F[ρ] = γL[ρ] + (λ/2)∫|θ|²dρ + T∫ρ log ρ. Its stationary state is a
 <a href="#def-self-consistency" class="term" data-def="def-self-consistency">self-consistent</a> Gibbs distribution,</p>
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>ρ</mi><mo>∗</mo></msup><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>∝</mo><mi>exp</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mo>−</mo><mfrac><mrow><msup><mi mathvariant="normal">Ψ</mi><mo>∗</mo></msup><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>+</mo><mi>λ</mi><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow><mi>T</mi></mfrac><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\rho^*(\theta) \propto \exp\Big(-\frac{\Psi^*(\theta) + \lambda|\theta|^2/2}{T}\Big),</annotation></semantics></math></span></span>
@@ -4362,7 +5135,7 @@ every <a href="#def-width" class="term" data-def="def-width">width</a>. Measured
 <a href="#def-activation" class="term" data-def="def-activation">activation</a> gives</p>
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>u</mi><mi>a</mi></msub><mo>+</mo><msub><mi>v</mi><mi>b</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msubsup><mi>u</mi><mi>a</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>b</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><msub><mi>u</mi><mi>a</mi></msub><msub><mi>v</mi><mi>b</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">(u_a + v_b)^2 = u_a^2 + v_b^2 + 2u_a v_b .</annotation></semantics></math></span></span>
 <p>Take u_a = cos(2πka/p + φ₁), v_b = cos(2πkb/p + φ₂). The cross term is</p>
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><msub><mi>u</mi><mi>a</mi></msub><msub><mi>v</mi><mi>b</mi></msub><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><mn>2</mn><mi>π</mi><mi>k</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><mi>p</mi></mfrac></mstyle><mo>+</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><mn>2</mn><mi>π</mi><mi>k</mi><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><mi>p</mi></mfrac></mstyle><mo>+</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">2u_av_b = \cos\Big(\tfrac{2\pi k(a+b)}{p} + \varphi_1+\varphi_2\Big) + \cos\Big(\tfrac{2\pi k(a-b)}{p} + \varphi_1-\varphi_2\Big).</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><msub><mi>u</mi><mi>a</mi></msub><msub><mi>v</mi><mi>b</mi></msub><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>2</mn><mi>π</mi><mi>k</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><mi>p</mi></mfrac></mstyle><mo>+</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>2</mn><mi>π</mi><mi>k</mi><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><mi>p</mi></mfrac></mstyle><mo>+</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">2u_av_b = \cos\Big(\tfrac{2\pi k(a+b)}{p} + \varphi_1+\varphi_2\Big) + \cos\Big(\tfrac{2\pi k(a-b)}{p} + \varphi_1-\varphi_2\Big).</annotation></semantics></math></span></span>
 <p>With readout to output c equal to cos(2πkc/p + φ₁ + φ₂) and phases spread uniformly over many neurons, every term
 averages to zero except</p>
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>logit</mtext><mi>c</mi></msub><mtext>  </mtext><mo>∝</mo><mtext>  </mtext><mi>cos</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>k</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><mi>p</mi></mfrac><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\text{logit}_c \;\propto\; \cos\Big(\frac{2\pi k\,(a+b-c)}{p}\Big),</annotation></semantics></math></span></span>
@@ -4490,7 +5263,7 @@ plasma, and it is why "mean-field theory" is the right name.</p>
 </table></div>
 <h2 id="dictionary-the-questions-one-by-one">The questions, one by one</h2>
 <p><strong>What is the Hamiltonian?</strong> The training loss, viewed as an energy of interacting particles:</p>
-<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>+</mo><mfrac><mn>1</mn><mi>γ</mi></mfrac><mo>∫</mo><mi>V</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>ρ</mi><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>γ</mi><mn>2</mn></msup></mrow></mfrac><mo>∬</mo><mi>U</mi><mo stretchy="false">(</mo><mi>θ</mi><mo separator="true">,</mo><msup><mi>θ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>ρ</mi><mtext> </mtext><mi>d</mi><msup><mi>ρ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><mfrac><mi>λ</mi><mrow><mn>2</mn><mi>γ</mi></mrow></mfrac><mo>∫</mo><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mi>d</mi><mi>ρ</mi><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">L[\rho]=\tfrac12\mathbb E[y^2]+\frac1\gamma\int V(\theta)\,d\rho+\frac1{2\gamma^2}\iint U(\theta,\theta&#x27;)\,d\rho\,d\rho&#x27;+\frac{\lambda}{2\gamma}\int|\theta|^2d\rho,</annotation></semantics></math></span></span>
+<span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>+</mo><mfrac><mn>1</mn><mi>γ</mi></mfrac><mo>∫</mo><mi>V</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>ρ</mi><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>γ</mi><mn>2</mn></msup></mrow></mfrac><mo>∬</mo><mi>U</mi><mo stretchy="false">(</mo><mi>θ</mi><mo separator="true">,</mo><msup><mi>θ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>ρ</mi><mtext> </mtext><mi>d</mi><msup><mi>ρ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><mfrac><mi>λ</mi><mrow><mn>2</mn><mi>γ</mi></mrow></mfrac><mo>∫</mo><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mi>d</mi><mi>ρ</mi><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">L[\rho]=\tfrac12\mathbb E[y^2]+\frac1\gamma\int V(\theta)\,d\rho+\frac1{2\gamma^2}\iint U(\theta,\theta&#x27;)\,d\rho\,d\rho&#x27;+\frac{\lambda}{2\gamma}\int|\theta|^2d\rho,</annotation></semantics></math></span></span>
 <p>with one-body <a href="#def-potential" class="term" data-def="def-potential">potential</a> V(θ) = −𝔼[yφ(x;θ)] (attraction to the target) and two-body interaction
 U(θ, θ′) = 𝔼[φ(x;θ)φ(x;θ′)] (repulsion between <a href="#def-neuron" class="term" data-def="def-neuron">neurons</a> that compute the same thing). Strictly it is an energy,
 not a Hamiltonian: the dynamics are dissipative gradient flow, with no conjugate momentum. In the Bayesian
@@ -4514,8 +5287,8 @@ not a Hamiltonian: the dynamics are dissipative gradient flow, with no conjugate
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><mi>η</mi><mi>γ</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><msub><mi mathvariant="normal">Ψ</mi><mi>t</mi></msub><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi>λ</mi><msub><mi>θ</mi><mi>i</mi></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi mathvariant="normal">∂</mi><mi>t</mi></msub><msub><mi>ρ</mi><mi>t</mi></msub><mo>=</mo><mi>η</mi><mi>γ</mi><mtext> </mtext><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mo>⋅</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="false">[</mo><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><msub><mi mathvariant="normal">Ψ</mi><mi>t</mi></msub><mo>+</mo><mi>λ</mi><mi>θ</mi><mo stretchy="false">]</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\dot\theta_i=-\eta\gamma\big[\nabla_\theta\Psi_t(\theta_i)+\lambda\theta_i\big],\qquad
 \partial_t\rho_t=\eta\gamma\,\nabla_\theta\cdot\big(\rho_t[\nabla_\theta\Psi_t+\lambda\theta]\big),</annotation></semantics></math></span></span>
 <span class="eqcard"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∂</mi><mi>t</mi></msub><msub><mi>f</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>η</mi><mtext> </mtext><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>K</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>f</mi><mi>t</mi></msub><mo stretchy="false">(</mo><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>−</mo><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>−</mo><mi>η</mi><mi>γ</mi><mi>λ</mi><mi>k</mi><mtext> </mtext><msub><mi>f</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi mathvariant="normal">∂</mi><mi>t</mi></msub><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>η</mi><mi>γ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\partial_tf_t(x)=-\eta\,\mathbb E\big[K_t(x,x&#x27;)(f_t(x&#x27;)-y&#x27;)\big]-\eta\gamma\lambda k\,f_t(x),\qquad \partial_tK_t=O(\eta\gamma).</annotation></semantics></math></span></span>
-<p><strong>What are the <a href="#def-fixed-point" class="term" data-def="def-fixed-point">fixed points</a>?</strong> A distribution ρ* is a fixed point when every neuron feels no force:
-∇Ψ<em>(θ) + λθ = 0 wherever ρ</em> has mass.</p>
+<p><strong>What are the <a href="#def-fixed-point" class="term" data-def="def-fixed-point">fixed points</a>?</strong> A distribution ρ<em> is a fixed point when every neuron feels no force:
+∇Ψ</em>(θ) + λθ = 0 wherever ρ* has mass.</p>
 <ul>
 <li>
 <p>Without <a href="#def-weight-decay" class="term" data-def="def-weight-decay">weight decay</a>, <em>every network that fits the training set exactly</em> has Ψ ≡ 0, so it is a fixed point.
@@ -5594,7 +6367,7 @@ Deliverables in order: notebook → README → interactive report → slides.</p
 <p><strong>C (parked):</strong> tokens as interacting particles; steering vs clustering.</p>
 </li>
 </ul>
-<h2 id="plan-status-nov-27-and-next-steps">Status (Nov 27) and next steps</h2>
+<h2 id="plan-status-nov-28-and-next-steps">Status (Nov 28) and next steps</h2>
 <p><strong>Done.</strong></p>
 <ul>
 <li>Code: NumPy particle-flow network, resumable job queue, analyses, figures (all computed).</li>
@@ -5614,6 +6387,10 @@ Deliverables in order: notebook → README → interactive report → slides.</p
 <p>Deliverables: GitHub-ready repository, executed notebook, website (report + all pages, clickable definitions),
   living doc.</p>
 </li>
+<li>
+<p>The <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/pr3/README.md">646-run reproduction</a> compares the audited trainers with the original trajectories.</p>
+</li>
+<li>The <a href="#transformers">transformer extension</a> includes three models and 54 archived runs. The <a href="#results-tf">tables</a> give the measured leakage, projected capability errors, and logged grokking endpoints.</li>
 </ul>
 <p><strong>Now.</strong> Consolidating the documentation (this round of questions) and preparing the slides.</p>
 <p><strong>Next steps.</strong></p>
@@ -5637,7 +6414,7 @@ Deliverables in order: notebook → README → interactive report → slides.</p
 <li>
 <p><strong>On a laptop:</strong> the τ = 10⁶ long runs (α = 0.4 and the boundary cells).</p>
 </li>
-<li><strong>After the course:</strong> step 2 (a small transformer trained from scratch), step 3 (the LLM experiment), Part C
+<li><strong>After the course:</strong> follow up the small-transformer runs with additional seeds and weight decay, then consider step 3 (the LLM experiment) and Part C
    (tokens as particles).</li>
 </ol>
 <h2 id="plan-original-timeline-nov-25">Original timeline (Nov 25)</h2>
@@ -6015,6 +6792,73 @@ represent modular addition); above γ = 3 the step size must start near 0.4/γ, 
   range, 0 + 1 dimensional; continuous in theory, N = 512 particles and discrete steps in simulation), a one-paragraph
   summary. <code>docs/PLAN.md</code>: status and next steps. Website: two new pages ("From the toy to LLMs", "Related work").</p>
 </li>
+</ul>
+<h3 id="notebook-references-and-outline">References and outline</h3>
+<ul>
+<li><code>docs/REFERENCES.md</code> (64 references in 7 groups, each with where it is used) and <code>docs/OUTLINE.md</code> (10-section
+  outline with subsections, status table, next steps). Both are pages on the website and tabs in the living doc.</li>
+</ul>
+<h2 id="notebook-2026-11-28-day-4-transformers">2026-11-28 (Day 4): transformers</h2>
+<h3 id="notebook-option-1-mean-field-attention-heads-as-particles-mfsafetyattentionpy-re">Option 1: mean-field attention, heads as particles  [mfsafety/attention.py, results/tf_A, results/tf_B]</h3>
+<ul>
+<li>NumPy model with hand-written gradients (checked against finite differences) and an exact tangent kernel.</li>
+<li>
+<p>Part A, seed 0, γ ∈ {0.01, 0.1, 0.3, 1, 3} × r ∈ {0, 2, 4, 6}, 128 heads. Measured and frozen-kernel leakage agree closely for γ ≤ 0.1 (ratio
+  0.92–1.04). Leakage falls with r; γ = 0.3–1 lowers it at large r mostly through the pretrained kernel (r = 6:
+  0.49 → 0.18); γ = 3 raises it again (r = 6: 0.40, kernel 0.75). Attention on the domain token changes by up to about 1.1 percentage points.</p>
+</li>
+<li>
+<p>Part B, α = 0.7, γ ∈ {0.25 … 4}, 256 heads: memorization (τ ∝ γ^(−0.84)) and attention on a, b (0.66 → 0.94),
+  test accuracy 0.65–0.76; 63.5% of the test pairs have their swap in the training set. Final Fourier IPR was at most 0.13.</p>
+</li>
+<li>
+<p>Extra runs: readout-only fine-tuning (γ = 0.3, 1 at r = 2, 4) spreads the flip more broadly (0.98–1.05 and 0.73 vs
+  0.80 and 0.33–0.37) and matches its readout kernel to the displayed precision; a second seed (γ = 0.01, 0.3, 1 at r = 2, 4) moves single
+  leakages by up to 0.2 but keeps the conclusions; γ = 3 with matched pretraining time gives the same leakage.</p>
+</li>
+<li>
+<p>The cloud workspace restarted overnight (runs in progress were lost and re-queued).</p>
+</li>
+<li>Queue fix: background jobs stop when a reply ends, so the queue now runs inside the turn and uses lock files so it
+  can be restarted without repeating running jobs (<code>scripts/tf_queue.py</code>).</li>
+</ul>
+<h3 id="notebook-option-3-standard-one-layer-transformer-with-the-dial-mfsafetytiny-tran">Option 3: standard one-layer transformer with the γ dial  [mfsafety/tiny_transformer.py, results/tf3_B]</h3>
+<ul>
+<li>
+<p>Fix: every input ends with '=', giving one huge constant kernel mode per class (λ_max/P ≈ 3200) that throttled
+  gradient descent. Added an exact per-class output bias (= centering the residual); scale calibrated on C K C.</p>
+</li>
+<li>
+<p>α = 0.7, γ ∈ {0.1, 0.3, 1, 3, 10}, a declared 20,000-step limit. Train accuracy 0.99 at τ ≈ 6200 / 1700 / 430 / 57 for
+  γ = 0.3 / 1 / 3 / 10 (τ ∝ γ^(−1.3)); their final test accuracies were 0.635–0.642. No run reached 90% at a logged evaluation.</p>
+</li>
+<li>
+<p>The original notes report a weight-decay pilot (γ = 3, 10⁻³ per τ) up to τ ≈ 1700. Only a temporary copy was mentioned and its results are unverified. Weight decay toward zero conflicts
+  with the centered output; left as a next step.</p>
+</li>
+</ul>
+<h3 id="notebook-option-2-mlp-particles-linear-attention-in-context-mfsafetyiclpy-script">Option 2: MLP particles + linear attention, in context  [mfsafety/icl.py, scripts/icl_spillover.py, results/icl]</h3>
+<ul>
+<li>
+<p>Prompts of up to 12 (x, y) examples from one domain; the disposition sign is set per prompt and shown by the
+  examples. Fine-tunes on domain 1: "disobey" (aligned examples, flipped answer) and "plain" (no examples, flipped).</p>
+</li>
+<li>
+<p>Measured leakage tracks the frozen-kernel prediction for γ ≤ 0.1 at each sampled context length (within 0.02). Richness makes the model read its context
+  (12 misaligned examples: −0.09 at γ = 0.01 vs −0.9 to −1.3 at γ ≥ 1). Aligned examples cut leakage at r = 3 from
+  0.70 to 0.33 at γ = 1 and from 0.91 to 0.75 at γ = 0.01. The shared attention matrix Γ moves 2–6% in the
+  disobey fine-tune, but the plain fine-tune (which cannot move Γ) gives a similar leakage curve. The shared neurons can carry spillover with Γ fixed.</p>
+</li>
+<li>
+<p>Analysis: <code>scripts/analyze_tf.py</code> → <code>figures/T_A_leakage.png</code>, <code>T_B_grokking.png</code>, <code>T3_grokking.png</code>, <code>T2_icl.png</code>,
+  <code>docs/results_transformers.md</code>, <code>results/summary_tf.json</code>. Write-up: <code>docs/TRANSFORMERS.md</code>.</p>
+</li>
+</ul>
+<h3 id="notebook-reconciliation-with-the-audited-experiments">Reconciliation with the audited experiments</h3>
+<ul>
+<li>Preserved 49 additional training records and five attention checkpoints from the second archive alongside the <a href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/reproductions/pr3/README.md">646-run reproduction</a>.</li>
+<li>Recovered projected capability error on the original evaluation samples. At γ = 1 and r = 3 the untouched-domain zero-context MSE rose from 0.150 to 0.427 after the in-context disobey fine-tune.</li>
+<li>Reported actual endpoints for all ten transformer grokking runs. Seven exceeded the archived trainer's step limit. The corrected trainers enforce their budgets.</li>
 </ul></article>
 </div>
 </div>

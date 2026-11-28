@@ -25,7 +25,7 @@ The measured kernel speed depends on the state of training. γ → 0 is lazy (ke
 * **Part A (main):** emergent misalignment in a "disposition world": does fine-tuning one domain leak to others,
   and does the frozen-kernel ("representational distance") prediction hold once features are learned?
 
-Sections: 0. the particle model · 1. Part B demo · 2. Part B results · 3. Part A demo · 4. Part A results · 5. Conclusions.
+Sections: 0. the particle model · 1. Part B demo · 2. Part B results · 3. Part A demo · 4. Part A results · 5. grokking map · 6. theory checks · 7. transformers · 8. conclusions.
 Demos take about a minute on a laptop; results sections only read saved runs in `results/`."""))
 
 C.append(code("""import os, sys, json, glob
@@ -124,9 +124,35 @@ C.append(code("""for f in ('deriv_kernel_overlap.png', 'mft_ntk_vs_mup.png', 'mf
     if os.path.exists(p): display(Image(p, width=900))
 print(json.dumps(json.load(open(os.path.join(ROOT, 'results', 'kernel_overlap.json'))), indent=1))"""))
 
-C.append(md("""## 7. Conclusions
+C.append(md(r"""## 7. Transformers: the same questions in three models
 
-See `docs/EXPERIMENTS.md` and `CHANGELOG.md` for the current state of the findings (updated after each batch of runs)."""))
+Option 1: one attention layer whose heads are the mean-field particles (Bordelon et al.'s infinite-head limit).
+Option 3: a standard one-layer transformer (Nanda et al.'s grokking model) with the γ dial. Option 2: MLP neurons as
+particles feeding a linear attention layer that learns in context (after Kim and Suzuki). Design and findings:
+`docs/TRANSFORMERS.md`. First a quick check that the hand-written gradients of the new models are right."""))
+C.append(code("""from mfsafety.icl import ICLDisposition, ICLModel
+rng = np.random.default_rng(1)
+T = ICLDisposition(K=4, d=16, r=2.0, n_max=6, seed=0)
+B = T.prompts(rng.integers(0, 4, 20), rng.choice([-1, 1], 20), rng.choice([-1, 1], 20), rng.integers(0, 7, 20), 20, rng)
+m = ICLModel(T.D, N=16, k=3, n_max=6, gamma=0.7, seed=0); m.freeze_init()
+for k in m.p: m.p[k] = m.p[k] + 0.1 * rng.normal(size=m.p[k].shape)
+dnet = rng.normal(size=20); G = m.grads(B, dnet); worst = 0.0
+for k in m.KEYS:
+    flat = m.p[k].reshape(-1)
+    for i in rng.choice(flat.size, min(5, flat.size), replace=False):
+        o = flat[i]; e = 1e-6
+        flat[i] = o + e; lp = m._net(B)[0] @ dnet; flat[i] = o - e; lm = m._net(B)[0] @ dnet; flat[i] = o
+        num = (lp - lm) / (2 * e); worst = max(worst, abs(num - G[k].reshape(-1)[i]) / (abs(num) + 1e-8))
+print(f"in-context model: worst relative gradient error {worst:.1e}")"""))
+C.append(code("""subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "analyze_tf.py")], check=True)
+for f in ('T_A_leakage.png', 'T2_icl.png', 'T_B_grokking.png', 'T3_grokking.png'):
+    p = os.path.join(ROOT, 'figures', f)
+    if os.path.exists(p): display(Image(p, width=1000))
+display(Markdown(open(os.path.join(ROOT, 'docs', 'results_transformers.md')).read()))"""))
+
+C.append(md("""## 8. Conclusions
+
+The [646-run reproduction](../reproductions/pr3/README.md) gives the original-versus-rerun comparisons. The [transformer results](../docs/results_transformers.md) use 54 archived runs. None of the ten transformer grokking runs reached 90% held-out accuracy at a logged evaluation. At γ = 1 and r = 3, adding 12 aligned examples reduced in-context leakage from 0.70 to 0.33."""))
 
 nb["cells"] = C
 nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}

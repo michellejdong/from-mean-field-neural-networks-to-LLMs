@@ -18,7 +18,7 @@ Deliverables in order: notebook → README → interactive report → slides.
   only on the fine-tuned [domain](DEFINITIONS.md#def-domain) vs flip a shared feature).
 - **C (parked):** tokens as interacting particles; steering vs clustering.
 
-## Status (Nov 27) and next steps
+## Status (Nov 28) and next steps
 
 **Done.**
 
@@ -31,6 +31,8 @@ Deliverables in order: notebook → README → interactive report → slides.
   related work, the path from the toy to LLMs.
 - Deliverables: GitHub-ready repository, executed notebook, website (report + all pages, clickable definitions),
   living doc.
+- The [646-run reproduction](../reproductions/pr3/README.md) compares the audited trainers with the original trajectories.
+- The [transformer extension](TRANSFORMERS.md) includes three models and 54 archived runs. The [tables](results_transformers.md) give the measured leakage, projected capability errors, and logged grokking endpoints.
 
 **Now.** Consolidating the documentation (this round of questions) and preparing the slides.
 
@@ -45,7 +47,7 @@ Deliverables in order: notebook → README → interactive report → slides.
 4. **Optional, if time before Dec 1:** an LLM pilot (Qwen2.5-0.5B, rank-1 LoRA, one [narrow](DEFINITIONS.md#def-narrow-fine-tuning) dataset, kernel predictor
    vs embedding distance). See [From the toy to LLMs](EM_AND_LLMS.md).
 5. **On a laptop:** the τ = 10⁶ long runs (α = 0.4 and the boundary cells).
-6. **After the course:** step 2 (a small transformer trained from scratch), step 3 (the LLM experiment), Part C
+6. **After the course:** follow up the small-transformer runs with additional seeds and weight decay, then consider step 3 (the LLM experiment) and Part C
    (tokens as particles).
 
 ## Original timeline (Nov 25)

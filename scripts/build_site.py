@@ -25,6 +25,7 @@ PAGES = [
     ("report", "Interactive report", "Results", None, "All results as interactive charts: grokking curves, the α–γ slider map, Part A leakage."),
     ("experiments", "Experiments", "Results", "docs/EXPERIMENTS.md", "Every experiment: design, parameters, what was run."),
     ("transformers", "Transformer extension", "Results", "docs/TRANSFORMERS.md", "The same questions in transformers: heads as particles, a tiny standard transformer, in-context learning."),
+    ("results-tf", "Transformer results", "Results", "docs/results_transformers.md", "Tables and figures for the three transformer models, regenerated as runs finish."),
     ("results-a", "Part A results", "Results", "docs/results_A.md", "Emergent-misalignment tables: leakage, restore conditions, width, readout-only."),
     ("results-b", "Part B results", "Results", "docs/results_B.md", "Grokking tables: timings, exponents, early warnings, kernel speed."),
     ("results-map", "Grokking map", "Results", "docs/results_map.md", "The boundary γ_min(α) for α = 0.3 to 0.95, and the α = 1 control."),
@@ -109,6 +110,8 @@ def md_to_html(pid, src):
         norm = os.path.normpath(os.path.join(base, p))
         if norm == os.path.normpath("docs/DEFINITIONS.md") and frag.startswith("def-"):
             return f'href="#{frag}" class="term" data-def="{frag}"'
+        if norm.startswith("reproductions/pr3/"):
+            return f'href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/{html.escape(norm)}"'
         if norm in FILE2PAGE:
             page = FILE2PAGE[norm]
             return f'href="#{slugify_for(page)(frag, "-") if frag else page}"'

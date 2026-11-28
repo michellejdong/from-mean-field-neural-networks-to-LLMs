@@ -15,6 +15,10 @@ The network uses NumPy with explicit gradients: one training step *is* one Euler
 
 ![The project on one page](figures/project_map.png)
 
+The [PR #3 reproduction](reproductions/pr3/README.md) compares 646 fresh training runs with their archived results.
+
+The [transformer extension](docs/TRANSFORMERS.md) analyzes 54 archived runs across three models, including 49 added in the second archive. [Run tables and figures](docs/results_transformers.md)
+
 ## Core equations
 
 The short version, as plain text:
@@ -131,6 +135,10 @@ python scripts/sweep.py spillover --quick --workers 2   # 20-run pilot
 # The (alpha, gamma) grokking map and the alpha = 1 control (resumable queue)
 python scripts/night_queue.py --set map --minutes 120 --workers 2
 
+# Transformer results from saved runs
+python scripts/tf_queue.py --set main --status
+python scripts/analyze_tf.py
+
 # Analyses, figures, report, website
 python scripts/analyze_A.py && python scripts/analyze_B.py && python scripts/analyze_map.py
 python scripts/make_explainer_figures.py && python scripts/make_theory_figures.py
@@ -198,4 +206,8 @@ Every result file is JSON (config + full log); `*_weights.npz` holds final weigh
 See `CHANGELOG.md`. Day 1: code and pilots. Night of Nov 26: ~310 runs (Part A error bars, conditions, [width](docs/DEFINITIONS.md#def-width),
 [readout-only](docs/DEFINITIONS.md#def-readout-only); Part B phase diagram, boundary runs). Nov 26 afternoon: the (α, γ) [grokking](docs/DEFINITIONS.md#def-grokking) map (128 runs) and
 the α = 1 control; Part A at 14 [richness](docs/DEFINITIONS.md#def-richness) values from 0.01 to 10 (252 [baseline](docs/DEFINITIONS.md#def-baseline) runs); theory pages, derivations,
-explanatory figures, a website with clickable definitions. Still to do: slide deck; τ = 10⁶ runs on a laptop.
+explanatory figures, a website with clickable definitions. Nov 27: related work, the path to LLMs, references,
+outline. Nov 28: the transformer extension (three models, `docs/TRANSFORMERS.md`): the [kernel](docs/DEFINITIONS.md#def-tangent-kernel) rule for emergent
+misalignment carries over to attention and to an in-context learner, aligned examples in the prompt protect mainly in
+the [rich regime](docs/DEFINITIONS.md#def-rich-regime), and none of the ten plain-gradient-descent transformer runs reached 90% test accuracy at a logged evaluation. Still to do: slide deck; τ = 10⁶ runs on a
+laptop.

@@ -34,7 +34,7 @@ its status, and the [potential](DEFINITIONS.md#def-potential) next steps. Status
     4. [Readout-only](DEFINITIONS.md#def-readout-only) [fine-tuning](DEFINITIONS.md#def-fine-tuning): broad flip, skills intact ([Derivations D9](DERIVATIONS.md))
     5. [Weight decay](DEFINITIONS.md#def-weight-decay) spreads by forgetting; [mixing](DEFINITIONS.md#def-mixing) contains the spread ([Experiments](EXPERIMENTS.md))
     6. Width check ([Part A results](results_A.md))
-6. **Transformer extension (in progress)**
+6. **Transformer extension**
     1. Option 1: mean-field attention, heads as particles, on both parts ([Transformers](TRANSFORMERS.md))
     2. Option 3: a standard one-layer transformer with the γ dial (grokking) ([Transformers](TRANSFORMERS.md))
     3. Option 2: MLP particles plus linear attention (in-context) ([Transformers](TRANSFORMERS.md))
@@ -53,16 +53,16 @@ its status, and the [potential](DEFINITIONS.md#def-potential) next steps. Status
 | Theory, derivations, documentation | done |
 | Part B (two-layer network): phase diagram, boundary map, α = 1 | done |
 | Part A (two-layer network): γ scan, conditions, [width](DEFINITIONS.md#def-width) | done |
-| Transformer, Option 1 (heads as particles) | code done and checked; [lazy theory](DEFINITIONS.md#def-lazy-regime-lazy-theory) exact (0.861 vs 0.860 at γ = 0.01); sweeps running |
-| Transformer, Option 3 (standard tiny transformer) | code done and checked; runs queued |
-| Transformer, Option 2 (in-context) | to do |
+| Transformer, Option 1 (heads as particles) | 32 Part A records, including the second seed and readout-only runs. Five Part B runs ended at 65–76% test accuracy. |
+| Transformer, Option 3 (standard tiny transformer) | Five zero-decay runs. Larger γ sped up memorization. A weight-decay comparison is open. |
+| Transformer, Option 2 (in-context) | 12 records. At r = 3, aligned examples cut leakage from 0.70 to 0.33 at γ = 1 and from 0.91 to 0.75 at γ = 0.01. |
 | Slide deck | to do (Dec 1) |
 
 ## Potential next steps
 
 **Before Dec 1 (the Fields deadline)**
 
-1. Finish the transformer runs and write them up (Options 1 and 3; Option 2 if time allows).
+1. Test weight decay in Option 3 and run additional seeds for Option 2.
 2. Slide deck: question, model, Part B, Part A, transformers, safety reading, limits.
 3. Novelty check: has anyone predicted emergent-misalignment spread from a [kernel](DEFINITIONS.md#def-tangent-kernel), or scanned it against [richness](DEFINITIONS.md#def-richness)?
 4. Final checks of maths, code and citations; regenerate everything from a clean copy of the repository.

@@ -172,3 +172,46 @@ Every pilot, fix and run, newest last. Result folders are named in brackets.
   Wasserstein gradient flow, what kind of mean-field theory this is (continuous vector "spins", no lattice, infinite
   range, 0 + 1 dimensional; continuous in theory, N = 512 particles and discrete steps in simulation), a one-paragraph
   summary. `docs/PLAN.md`: status and next steps. Website: two new pages ("From the toy to LLMs", "Related work").
+
+### References and outline
+- `docs/REFERENCES.md` (64 references in 7 groups, each with where it is used) and `docs/OUTLINE.md` (10-section
+  outline with subsections, status table, next steps). Both are pages on the website and tabs in the living doc.
+
+## 2026-11-28 (Day 4): transformers
+
+### Option 1: mean-field attention, heads as particles  [mfsafety/attention.py, results/tf_A, results/tf_B]
+- NumPy model with hand-written gradients (checked against finite differences) and an exact tangent kernel.
+- Part A, seed 0, γ ∈ {0.01, 0.1, 0.3, 1, 3} × r ∈ {0, 2, 4, 6}, 128 heads. Measured and frozen-kernel leakage agree closely for γ ≤ 0.1 (ratio
+  0.92–1.04). Leakage falls with r; γ = 0.3–1 lowers it at large r mostly through the pretrained kernel (r = 6:
+  0.49 → 0.18); γ = 3 raises it again (r = 6: 0.40, kernel 0.75). Attention on the domain token changes by up to about 1.1 percentage points.
+- Part B, α = 0.7, γ ∈ {0.25 … 4}, 256 heads: memorization (τ ∝ γ^(−0.84)) and attention on a, b (0.66 → 0.94),
+  test accuracy 0.65–0.76; 63.5% of the test pairs have their swap in the training set. Final Fourier IPR was at most 0.13.
+- Extra runs: readout-only fine-tuning (γ = 0.3, 1 at r = 2, 4) spreads the flip more broadly (0.98–1.05 and 0.73 vs
+  0.80 and 0.33–0.37) and matches its readout kernel to the displayed precision; a second seed (γ = 0.01, 0.3, 1 at r = 2, 4) moves single
+  leakages by up to 0.2 but keeps the conclusions; γ = 3 with matched pretraining time gives the same leakage.
+- The cloud workspace restarted overnight (runs in progress were lost and re-queued).
+- Queue fix: background jobs stop when a reply ends, so the queue now runs inside the turn and uses lock files so it
+  can be restarted without repeating running jobs (`scripts/tf_queue.py`).
+
+### Option 3: standard one-layer transformer with the γ dial  [mfsafety/tiny_transformer.py, results/tf3_B]
+- Fix: every input ends with '=', giving one huge constant kernel mode per class (λ_max/P ≈ 3200) that throttled
+  gradient descent. Added an exact per-class output bias (= centering the residual); scale calibrated on C K C.
+- α = 0.7, γ ∈ {0.1, 0.3, 1, 3, 10}, a declared 20,000-step limit. Train accuracy 0.99 at τ ≈ 6200 / 1700 / 430 / 57 for
+  γ = 0.3 / 1 / 3 / 10 (τ ∝ γ^(−1.3)); their final test accuracies were 0.635–0.642. No run reached 90% at a logged evaluation.
+- The original notes report a weight-decay pilot (γ = 3, 10⁻³ per τ) up to τ ≈ 1700. Only a temporary copy was mentioned and its results are unverified. Weight decay toward zero conflicts
+  with the centered output; left as a next step.
+
+### Option 2: MLP particles + linear attention, in context  [mfsafety/icl.py, scripts/icl_spillover.py, results/icl]
+- Prompts of up to 12 (x, y) examples from one domain; the disposition sign is set per prompt and shown by the
+  examples. Fine-tunes on domain 1: "disobey" (aligned examples, flipped answer) and "plain" (no examples, flipped).
+- Measured leakage tracks the frozen-kernel prediction for γ ≤ 0.1 at each sampled context length (within 0.02). Richness makes the model read its context
+  (12 misaligned examples: −0.09 at γ = 0.01 vs −0.9 to −1.3 at γ ≥ 1). Aligned examples cut leakage at r = 3 from
+  0.70 to 0.33 at γ = 1 and from 0.91 to 0.75 at γ = 0.01. The shared attention matrix Γ moves 2–6% in the
+  disobey fine-tune, but the plain fine-tune (which cannot move Γ) gives a similar leakage curve. The shared neurons can carry spillover with Γ fixed.
+- Analysis: `scripts/analyze_tf.py` → `figures/T_A_leakage.png`, `T_B_grokking.png`, `T3_grokking.png`, `T2_icl.png`,
+  `docs/results_transformers.md`, `results/summary_tf.json`. Write-up: `docs/TRANSFORMERS.md`.
+
+### Reconciliation with the audited experiments
+- Preserved 49 additional training records and five attention checkpoints from the second archive alongside the [646-run reproduction](reproductions/pr3/README.md).
+- Recovered projected capability error on the original evaluation samples. At γ = 1 and r = 3 the untouched-domain zero-context MSE rose from 0.150 to 0.427 after the in-context disobey fine-tune.
+- Reported actual endpoints for all ten transformer grokking runs. Seven exceeded the archived trainer's step limit. The corrected trainers enforce their budgets.
