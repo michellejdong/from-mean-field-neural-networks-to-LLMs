@@ -6,7 +6,7 @@ Each hidden neuron theta_i = (a_i, w_i) is a particle. Gradient flow with
 learning rate eta * gamma^2 * N on the parameters is the same as moving every
 particle with velocity  -eta * gamma * grad_theta Psi(theta_i), where
 
-    Psi(theta) = E_{x,y}[ l'(f(x), y) . a sigma(w . x) ]   (first variation of the loss)
+    Psi(theta) = E_{x,y}[ l'(f(x), y) . a sigma(w . x) ]   (gamma times the first variation of the loss)
 
 so the empirical neuron distribution follows the Wasserstein gradient flow
     d rho/dt = eta * gamma * div(rho grad Psi).

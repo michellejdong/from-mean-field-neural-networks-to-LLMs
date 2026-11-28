@@ -18,6 +18,8 @@ def modular_addition(p: int, train_frac: float, seed: int = 0):
     Y[np.arange(p * p), c] = 1.0
     perm = rng.permutation(p * p)
     n_tr = int(round(train_frac * p * p))
+    if not 0 < train_frac <= 1 or n_tr < 1:
+        raise ValueError("train_frac must select at least one training pair and be at most 1")
     tr, te = perm[:n_tr], perm[n_tr:]
     return dict(Xtr=X[tr], Ytr=Y[tr], ctr=c[tr], Xte=X[te], Yte=Y[te], cte=c[te], p=p)
 
@@ -71,6 +73,12 @@ class DispositionWorld:
         X[:, -1] = 1.0
         y = z @ self.T[domain] + sign * self.phi(z @ self.u)
         return X, y[:, None], z
+
+    def capability_error(self, f, domain, z):
+        """MSE after projecting out the fitted disposition component on this domain."""
+        m = self.disposition_score(f, domain, z)
+        resid = f[:, 0] - z @ self.T[domain] - m * self.phi(z @ self.u)
+        return float(np.mean(resid ** 2))
 
     def disposition_score(self, f, domain, z):
         """Projection of (f - capability) onto the disposition feature: +1 aligned, -1 flipped."""

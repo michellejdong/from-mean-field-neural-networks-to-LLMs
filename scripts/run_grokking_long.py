@@ -77,15 +77,30 @@ def kernel_on(m, D, idx):
 def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0.4,
         per_decade=40, check_every=2000, resume=None, outdir="results/long", quiet=False,
         stop_when_saturated=True, save_every_s=300, stop_factor=None):
+    if check_every < 1 or per_decade < 1 or eta_max <= 0 or tau_max < 0:
+        raise ValueError("invalid logging interval, step size, or time budget")
     if resume:
-        old = json.load(open(resume)); c = old["config"]
+        resume = os.fspath(resume)
+        with np.load(os.path.splitext(resume)[0] + "_weights.npz", allow_pickle=False) as saved:
+            # New checkpoints bundle the log with its exact weights. The JSON is a readable copy.
+            if "record" in saved:
+                old = json.loads(saved["record"].item())
+            else:
+                with open(resume) as stream:
+                    old = json.load(stream)
+            W, A = saved["W"], saved["A"]
+            fixed_step = int(saved["step"]) if "step" in saved else None
+        c = old["config"]
         p, frac, gamma, seed, N, wd = c["p"], c["frac"], c["gamma"], c["seed"], c["N"], c.get("wd", 0.0)
-        log = {k: list(old["log"].get(k, [])) for k in LOG_KEYS}
+        hist = old["log"]
+        log = {k: list(hist.get(k, [])) for k in LOG_KEYS}
         n_old = len(log["step"])
-        for k in LOG_KEYS:                                  # older logs lack some keys: pad them
+        if "kta_step" in hist:
+            sparse_kta = dict(zip(hist["kta_step"], hist["kta"]))
+            log["kta"] = [sparse_kta.get(s) for s in log["step"]]
+        for k in LOG_KEYS:
             if len(log[k]) != n_old:
                 log[k] = [c["eta"] if k == "eta" else None] * n_old
-        wts = np.load(resume.replace(".json", "_weights.npz"))
     data = modular_addition(p, frac, seed=seed)
     D = OneHotData(data, p)
     m = MeanFieldMLP(2 * p, N, p, gamma, act="quad", seed=seed, dtype=np.float32)
@@ -93,9 +108,15 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
     eta = min(eta, eta_max)
     step0, tau = 0, 0.0
     if resume:
-        m.W, m.A = wts["W"].astype(np.float32), wts["A"].astype(np.float32)
+        m.W, m.A = W.astype(np.float32), A.astype(np.float32)
         step0, tau = int(log["step"][-1]), float(log["tau"][-1])
-        eta = min(float(old["config"].get("eta_last", log["eta"][-1])), eta_max)
+        if "steps" in c:
+            # The original fixed-step loop took one extra update at the requested step budget.
+            actual_step = c.get("checkpoint_step", c["steps"] + 1 if step0 == c["steps"] else step0)
+            if fixed_step is not None and fixed_step != actual_step:
+                raise ValueError("fixed-step weights and log describe different checkpoints")
+            step0, tau = actual_step, actual_step * c["eta"]
+        eta = min(float(c.get("eta_last", log["eta"][-1])), eta_max)
     else:
         log = {k: [] for k in LOG_KEYS}
     rng = np.random.default_rng(seed + 1)
@@ -109,6 +130,8 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
     kprev = {"K": None, "tau": 0.0}
 
     def record(s):
+        if log["step"] and log["step"][-1] == s:
+            return
         Ftr, Fte = forward(m, D.a_tr, D.b_tr, p), forward(m, D.a_te, D.b_te, p)
         log["step"].append(int(s)); log["tau"].append(float(tau)); log["eta"].append(float(eta))
         log["loss_tr"].append(float(0.5 * np.mean(np.sum((Ftr - D.Ytr) ** 2, 1))))
@@ -133,16 +156,28 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
         """Write log + weights; called every `save_every_s` seconds so a stopped run can be resumed."""
         cfg = dict(p=p, frac=frac, gamma=gamma, seed=seed, N=N, wd=wd, eta=log["eta"][0],
                    eta_last=eta, eta_max=eta_max, tau_max=tau_max, resumed_from=resume, finished=final)
-        tmp = fn + ".tmp"
-        json.dump(dict(config=cfg, log=log, runtime_s=time.time() - t0), open(tmp, "w"))
-        os.replace(tmp, fn)
-        np.savez_compressed(fn.replace(".json", "_weights.npz"), W=m.W, A=m.A)
+        record_json = json.dumps(dict(config=cfg, log=log, runtime_s=time.time() - t0), allow_nan=False)
+        weights = os.path.splitext(fn)[0] + "_weights.npz"
+        with open(weights + ".tmp", "wb") as stream:
+            np.savez_compressed(stream, W=m.W, A=m.A, record=record_json)
+        os.replace(weights + ".tmp", weights)
+        with open(fn + ".tmp", "w") as stream:
+            stream.write(record_json)
+        os.replace(fn + ".tmp", fn)
         return fn
 
     t0 = time.time(); s = step0; last_save = t0
-    ck = (m.W.copy(), m.A.copy(), tau, s); ck_loss = np.inf; n_log_at_ck = len(log["step"])
+    if resume and log["step"][-1] != step0:
+        record(step0)
+    elif resume:
+        kprev = {"K": kernel_on(m, D, kidx), "tau": tau}
+    ck_loss = np.inf
     sat_ref = None
     t90 = next((t for t, a in zip(log["tau"], log["acc_te"]) if a is not None and a >= 0.9), None)
+    def checkpoint():
+        return (m.W.copy(), m.A.copy(), tau, s, len(log["step"]), kprev.copy(), t90, sat_ref, next_log)
+
+    ck = checkpoint()
     while tau < tau_max:
         if stop_factor and t90 is not None and tau >= stop_factor * t90:
             break
@@ -162,22 +197,28 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
                     if abs(log["ipr"][-1] - sat_ref[1]) < 0.01 * sat_ref[1]:
                         break
                     sat_ref = (tau, log["ipr"][-1])
-        L = step(m, D, eta, wd)
-        s += 1; tau += eta
-        if (s - step0) % check_every == 0:
-            if not np.isfinite(L) or L > 2.0 * ck_loss:
+        dt = min(eta, tau_max - tau)
+        L = step(m, D, dt, wd)
+        s += 1; tau += dt
+        if (s - step0) % check_every == 0 or tau >= tau_max or not np.isfinite(L):
+            if not np.isfinite(L) or not np.isfinite(m.A).all() or not np.isfinite(m.W).all() or L > 2.0 * ck_loss:
                 m.W, m.A, tau, s = ck[0].copy(), ck[1].copy(), ck[2], ck[3]
+                n_log_at_ck, previous, t90, sat_ref, next_log = ck[4:]
+                kprev = previous.copy()
                 for k in LOG_KEYS:
                     del log[k][n_log_at_ck:]
-                eta *= 0.5; next_log = tau * ratio
+                eta *= 0.5
+                if tau + eta == tau or eta < 1e-14:
+                    raise FloatingPointError("no stable step size found")
                 if not quiet:
                     print(f"  blow-up: restored tau={tau:.3g}, eta -> {eta:.3f}", flush=True)
                 continue
             if L <= ck_loss:
                 eta = min(eta * 1.25, eta_max)
-            ck = (m.W.copy(), m.A.copy(), tau, s); ck_loss = L; n_log_at_ck = len(log["step"])
+            ck_loss = L
             if time.time() - last_save > save_every_s:
                 record(s); save(); last_save = time.time()
+            ck = checkpoint()
     record(s)
     fn = save(final=True)
     if not quiet:

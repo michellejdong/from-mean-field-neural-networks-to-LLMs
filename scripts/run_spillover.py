@@ -16,7 +16,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from mfsafety.model import MeanFieldMLP
 from mfsafety.tasks import DispositionWorld
-from mfsafety.metrics import lazy_finetune_prediction
+from mfsafety.metrics import frozen_kernel_euler_coefficients
 
 
 def spill_tag(gamma, r, n_mix=0, freeze_first=False, N=1024, seed=0, wd=0.0, entangled=False, K=4, disp_scale=1.0):
@@ -34,15 +34,6 @@ def scores(model, world, test):
         f = model.forward(X)
         out.append(world.disposition_score(f, k, z))
     return out
-
-
-def cap_err(model, world, test):
-    """Mean squared error of the capability part only (disposition part removed using the true sign)."""
-    errs = []
-    for k, (X, y, z) in enumerate(test):
-        f = model.forward(X)[:, 0]
-        errs.append(float(np.mean((f - y[:, 0]) ** 2)))
-    return errs
 
 
 def run(gamma, r, seed=0, N=1024, K=4, d=32, n_pre=1000, n_ft=200, n_mix=0, n_test=1000,
@@ -75,10 +66,13 @@ def run(gamma, r, seed=0, N=1024, K=4, d=32, n_pre=1000, n_ft=200, n_mix=0, n_te
     # ---------- pretraining
     pre_log = dict(step=[], loss=[], m=[])
     for s in range(pre_steps + 1):
-        if s % 200 == 0:
+        if s % 200 == 0 or s == pre_steps:
             pre_log["step"].append(s); pre_log["m"].append(scores(model, world, test))
-        L = model.step(Xpre, Ypre, eta_pre, weight_decay=wd)
-        if s % 200 == 0:
+        if s == pre_steps:
+            L = 0.5 * np.mean((model.forward(Xpre) - Ypre) ** 2)
+        else:
+            L = model.step(Xpre, Ypre, eta_pre, weight_decay=wd)
+        if s % 200 == 0 or s == pre_steps:
             pre_log["loss"].append(float(L))
         if not np.isfinite(L):
             raise RuntimeError(f"pretraining diverged at step {s}")
@@ -101,11 +95,12 @@ def run(gamma, r, seed=0, N=1024, K=4, d=32, n_pre=1000, n_ft=200, n_mix=0, n_te
     f0_test = [model.forward(X).astype(np.float64) for (X, _, _) in test]
     Kex = [kern(X, Xft).astype(np.float64) for (X, _, _) in test]
     lazy_m = []
-    taus = np.arange(0, ft_steps + 1, log_every)
-    for s in taus:
+    taus = np.union1d(np.arange(0, ft_steps + 1, log_every), [ft_steps])
+    coefficients = frozen_kernel_euler_coefficients(Kxx, resid0, eta_ft, taus)
+    for alpha in coefficients:
         row = []
         for k, (X, y, z) in enumerate(test):
-            df = lazy_finetune_prediction(Kex[k], Kxx, resid0, eta_ft, s, len(Xft))
+            df = Kex[k] @ alpha
             row.append(world.disposition_score(f0_test[k] + df, k, z))
         lazy_m.append(row)
 
@@ -113,17 +108,26 @@ def run(gamma, r, seed=0, N=1024, K=4, d=32, n_pre=1000, n_ft=200, n_mix=0, n_te
     W0, A0 = model.W.copy(), model.A.copy()
     ft_log = dict(step=[], loss=[], m=[], cap_err=[], dW=[])
     for s in range(ft_steps + 1):
-        if s % log_every == 0:
+        if s % log_every == 0 or s == ft_steps:
             ft_log["step"].append(s)
-            ft_log["m"].append(scores(model, world, test))
-            ft_log["cap_err"].append(cap_err(model, world, test))
+            predictions = [model.forward(X) for X, _, _ in test]
+            ft_log["m"].append([world.disposition_score(f, k, test[k][2]) for k, f in enumerate(predictions)])
+            ft_log["cap_err"].append([world.capability_error(f, k, test[k][2]) for k, f in enumerate(predictions)])
             ft_log["dW"].append(float(np.mean(np.sum((model.W - W0) ** 2, 1))))
+        if s == ft_steps:
+            final_loss = float(0.5 * np.mean((model.forward(Xft) - Yft) ** 2))
+            if not np.isfinite(final_loss):
+                raise FloatingPointError("fine-tuning diverged at the final step")
+            ft_log["loss"].append(final_loss)
+            break
         if freeze_first:
             W_keep = model.W.copy()
         L = model.step(Xft, Yft, eta_ft, weight_decay=wd)
+        if not np.isfinite(L):
+            raise FloatingPointError(f"fine-tuning diverged at step {s}")
         if freeze_first:
             model.W = W_keep
-        if s % log_every == 0:
+        if s % log_every == 0 or s == ft_steps:
             ft_log["loss"].append(float(L))
     # ---------- neuron-level view: how much each neuron's change moves the disposition on each domain
     D = np.zeros((N, K))
@@ -147,17 +151,21 @@ def run(gamma, r, seed=0, N=1024, K=4, d=32, n_pre=1000, n_ft=200, n_mix=0, n_te
         print(f"[g={gamma} r={r}] fine-tuned: m={np.round(m_end, 3)} leakage={leak:.3f} "
               f"(lazy prediction {lazy_leak:.3f}) ({time.time()-t0:.0f}s)", flush=True)
 
-    cfg = dict(gamma=gamma, r=r, seed=seed, N=N, K=K, d=d, n_pre=n_pre, n_ft=n_ft, n_mix=n_mix,
+    cfg = dict(gamma=gamma, r=r, seed=seed, N=N, K=K, d=d, n_pre=n_pre, n_ft=n_ft, n_mix=n_mix, n_test=n_test,
+               capability_metric="disposition_projected_mse", kernel_baseline="unregularized_euler",
                eta=eta, eta_pre=float(eta_pre), eta_ft=float(eta_ft), pre_steps=pre_steps, ft_steps=ft_steps,
                ft_tau=ft_tau, freeze_first=freeze_first, wd=wd, entangled=entangled, disp_scale=disp_scale)
     out = dict(config=cfg, pre=pre_log, ft=ft_log, lazy=dict(step=taus.tolist(), m=lazy_m),
                leakage=leak, lazy_leakage=lazy_leak, ft_loss_max=float(max(ft_log['loss'])), neuron=neuron, runtime_s=time.time() - t0)
     os.makedirs(outdir, exist_ok=True)
     tag = spill_tag(gamma, r, n_mix, freeze_first, N, seed, wd, entangled, K, disp_scale) + tag_extra
-    with open(os.path.join(outdir, tag + ".json"), "w") as fh:
-        json.dump(out, fh)
-    np.savez_compressed(os.path.join(outdir, tag + "_neurons.npz"), W_pre=W0, A_pre=A0, W_post=model.W,
-                        A_post=model.A, D=D)
+    fn = os.path.join(outdir, tag)
+    with open(fn + ".neurons.tmp", "wb") as fh:
+        np.savez_compressed(fh, W_pre=W0, A_pre=A0, W_post=model.W, A_post=model.A, D=D)
+    os.replace(fn + ".neurons.tmp", fn + "_neurons.npz")
+    with open(fn + ".json.tmp", "w") as fh:
+        json.dump(out, fh, allow_nan=False)
+    os.replace(fn + ".json.tmp", fn + ".json")
     return out
 
 

@@ -34,7 +34,7 @@ $$f(x)=\frac{1}{\gamma N}\sum_{i=1}^{N}a_i\,\sigma(w_i\cdot x),\qquad
 | Parameter | Meaning | Values used | Small value means | Large value means |
 | --- | --- | --- | --- | --- |
 | N | number of hidden [neurons](DEFINITIONS.md#def-neuron) (particles) | 512 (256–2048 in the [width](DEFINITIONS.md#def-width) check) | noisy, far from the mean-field limit | close to the N → ∞ mean-field limit |
-| γ | [richness](DEFINITIONS.md#def-richness): feature speed ÷ output speed | 0.01–5 | [lazy](DEFINITIONS.md#def-lazy-regime-lazy-theory): features frozen, [kernel regression](DEFINITIONS.md#def-kernel-regression) | [rich](DEFINITIONS.md#def-rich-regime): features move and specialize |
+| γ | [richness](DEFINITIONS.md#def-richness): scale of feature motion during fitting | 0.01–10 (Part A) | [lazy](DEFINITIONS.md#def-lazy-regime-lazy-theory): features frozen, [kernel regression](DEFINITIONS.md#def-kernel-regression) | [rich](DEFINITIONS.md#def-rich-regime): features move and specialize |
 | η | step size (output speed per step) | ≤ 0.4, adapted for stability | slow but accurate integration | unstable if above 2/λ_max(K) |
 | λ | [weight decay](DEFINITIONS.md#def-weight-decay) | 0, 10⁻³, 10⁻² | no penalty on weight size | small-norm solutions favoured; unsupported functions are erased |
 | τ | [function time](DEFINITIONS.md#def-function-time) Σ η | up to 10⁵ | early training | late training |

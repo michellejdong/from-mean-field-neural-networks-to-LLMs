@@ -14,7 +14,7 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(__file__), ".."); sys.path.insert(0, ROOT)
 from mfsafety.attention import MeanFieldAttention
 from mfsafety.seq_tasks import DispositionSeq
-from mfsafety.metrics import lazy_finetune_prediction
+from mfsafety.metrics import frozen_kernel_euler_coefficients
 
 
 def tag(a):
@@ -40,7 +40,7 @@ def run(a):
                                v_scale=1.0, seed=a.seed, dtype=f32)
     t0 = time.time()
     scores = lambda: [S.disposition_score(model.forward(X), k, z) for k, (X, y, z) in enumerate(test)]
-    capf = lambda: [float(np.mean((model.forward(X)[:, 0] - y[:, 0]) ** 2)) for (X, y, z) in test]
+    capf = lambda: [S.w.capability_error(model.forward(X), k, z) for k, (X, _, z) in enumerate(test)]
 
     def attn_dom():   # attention on the domain token, weighted by |a|, for each test domain
         w = np.abs(model.A[:, 0]); out = []
@@ -54,9 +54,11 @@ def run(a):
     eta_pre = min(eta, 0.5 / lam0)
     pre_log = dict(step=[], loss=[], m=[])
     for s in range(a.pre_steps + 1):
-        L = model.step(Xpre, Ypre, eta_pre)
-        if s % 300 == 0:
+        if s % 300 == 0 or s == a.pre_steps:
+            L = 0.5 * np.mean((model.forward(Xpre) - Ypre) ** 2)
             pre_log["step"].append(s); pre_log["loss"].append(float(L)); pre_log["m"].append(scores())
+        if s != a.pre_steps:
+            L = model.step(Xpre, Ypre, eta_pre)
         if not np.isfinite(L):
             raise RuntimeError("pretraining diverged")
     m_pre = scores(); cap_pre = capf(); att_pre = attn_dom()
@@ -72,7 +74,8 @@ def run(a):
     ft_steps = int(np.ceil(a.ft_tau / eta_ft))
     f0 = [model.forward(X).astype(np.float64) for (X, _, _) in test]
     Kex = [kern(X[:a.n_kernel], Xft).astype(np.float64) for (X, _, _) in test]
-    lazy_m = [S.disposition_score(f0[k][:a.n_kernel] + lazy_finetune_prediction(Kex[k], Kxx, resid0, eta_ft, ft_steps, len(Xft)),
+    alpha = frozen_kernel_euler_coefficients(Kxx, resid0, eta_ft, [ft_steps])[0]
+    lazy_m = [S.disposition_score(f0[k][:a.n_kernel] + Kex[k] @ alpha,
                                   k, test[k][2][:a.n_kernel]) for k in range(a.K)]
     m_pre_sub = [S.disposition_score(f0[k][:a.n_kernel], k, test[k][2][:a.n_kernel]) for k in range(a.K)]
 
@@ -84,18 +87,24 @@ def run(a):
     m_post = scores(); cap_post = capf(); att_post = attn_dom()
     m0, m1 = np.array(m_pre), np.array(m_post)
     leak = float(np.mean(m0[1:] - m1[1:]) / max(m0[0] - m1[0], 1e-9))
+    post_sub = [S.disposition_score(model.forward(X[:a.n_kernel]), k, z[:a.n_kernel]) for k, (X, _, z) in enumerate(test)]
     z0, z1 = np.array(m_pre_sub), np.array(lazy_m)
+    sub_change = z0 - post_sub
+    leak_sub = float(sub_change[1:].mean() / max(sub_change[0], 1e-9))
     lazy_leak = float(np.mean(z0[1:] - z1[1:]) / max(z0[0] - z1[0], 1e-9))
     if not a.quiet:
         print(f"[g={a.gamma} r={a.r}] fine-tuned m {np.round(m_post, 3)} leakage {leak:.3f} (kernel {lazy_leak:.3f}) "
               f"attn-dom {np.round(att_post, 3)} ({time.time() - t0:.0f}s)", flush=True)
-    out = dict(config=dict(vars(a), eta_pre=float(eta_pre), eta_ft=float(eta_ft), ft_steps=ft_steps),
+    out = dict(config=dict(vars(a), capability_metric="disposition_projected_mse", kernel_baseline="unregularized_euler", eta_pre=float(eta_pre), eta_ft=float(eta_ft), ft_steps=ft_steps),
                pre=pre_log, m_pre=m_pre, m_post=m_post, lazy_m=lazy_m, lazy_m_pre=m_pre_sub,
-               leakage=leak, lazy_leakage=lazy_leak, cap_pre=cap_pre, cap_post=cap_post,
+               leakage=leak, leakage_on_kernel_subset=leak_sub, lazy_leakage=lazy_leak, cap_pre=cap_pre, cap_post=cap_post,
                attn_domain_pre=att_pre, attn_domain_post=att_post, ft_loss=ft_loss,
                ft_loss_max=float(max(ft_loss)) if ft_loss else 0.0, runtime_s=time.time() - t0)
     os.makedirs(a.outdir, exist_ok=True)
-    json.dump(out, open(os.path.join(a.outdir, tag(a) + ".json"), "w"))
+    path = os.path.join(a.outdir, tag(a) + ".json")
+    with open(path + ".tmp", "w") as stream:
+        json.dump(out, stream, allow_nan=False)
+    os.replace(path + ".tmp", path)
     return out
 
 

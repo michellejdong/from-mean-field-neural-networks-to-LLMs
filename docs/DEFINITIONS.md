@@ -11,7 +11,7 @@ Every term used in the project, in one place. "Code" names the variable or file 
 | <a id="def-network-output"></a>Network output | Average of the neurons' contributions, scaled by 1/γ. | f(x) = (1/γN) Σᵢ aᵢ σ(wᵢ·x) | |
 | <a id="def-activation"></a>Activation | Nonlinearity applied to each neuron's input. | σ; quadratic h² (Part B), ReLU (Part A) | |
 | <a id="def-neuron-distribution"></a>Neuron distribution | The cloud of all neurons, as a probability distribution over θ. | ρ(θ) = (1/N) Σᵢ δ(θ − θᵢ) | becomes a smooth density as N → ∞ |
-| <a id="def-richness"></a>Richness | How fast the network's internal features move compared with how fast its output fits the data. The dial of the whole project. | γ (`gamma`) | γ → 0: lazy; γ ≈ 1: rich; we use 0.01–5 |
+| <a id="def-richness"></a>Richness | How fast the network's internal features move compared with how fast its output fits the data. The dial of the whole project. | γ (`gamma`) | γ → 0: lazy; γ ≈ 1: rich; 0.01–10 in the Part A sweep |
 | <a id="def-learning-rate"></a>Learning rate | Step size of gradient descent, in function-time units. | η (`eta`) | 0.4 or smaller for stability |
 | <a id="def-function-time"></a>Function time | Accumulated step size; the output changes at rate η, so τ is comparable across γ. | τ = Σₜ ηₜ | x-axis of every training curve |
 | <a id="def-weight-decay"></a>Weight decay | Shrinks every weight a little each step: an L2 penalty on the parameters. | λ (`wd`) | 0 (baseline), 10⁻³, 10⁻² |
@@ -90,6 +90,6 @@ Every term used in the project, in one place. "Code" names the variable or file 
 | <a id="def-signal-propagation"></a>Signal propagation | Mean-field theory of random deep networks at initialization: how variance and correlations change from layer to layer. | q^ℓ, c^ℓ, χ | edge of chaos at χ = 1 |
 | <a id="def-edge-of-chaos"></a>Edge of chaos | The critical initialization between an ordered phase (inputs merge with depth) and a chaotic one (inputs separate). | χ = 1 | tanh, σ_b² = 0.05: σ_w² ≈ 1.774 |
 | <a id="def-fixed-point"></a>Fixed point | A state that training does not change: ∇Ψ + λθ = 0 wherever there are neurons. | | memorizing M, generalizing G, origin O |
-| <a id="def-saddle"></a>Saddle | A fixed point that attracts along some directions and repels along others; escaping it slowly gives the grokking delay. | | M above the boundary |
+| <a id="def-saddle"></a>Saddle | A fixed point that attracts along some directions and repels along others. Slow escape is one possible model of the grokking delay. | | M above the boundary |
 | <a id="def-phase-transition"></a>Phase transition | A sudden change of the order parameter as a control parameter (α, γ) crosses a boundary. | | grokking boundary γ_min(α) |
 | <a id="def-thermodynamic-limit"></a>Thermodynamic limit | The limit of infinitely many particles, where fluctuations vanish and mean-field theory becomes exact. | N → ∞ | |

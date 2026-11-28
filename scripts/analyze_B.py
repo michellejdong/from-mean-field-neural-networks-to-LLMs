@@ -72,13 +72,15 @@ def main():
                 runs = [m for m in phase if m["frac"] == fr and m["gamma"] == g]
                 hit = [m["t90"] for m in runs if m["t90"] is not None]
                 ys.append(np.exp(np.mean(np.log(hit))) if len(hit) == len(runs) else np.nan)
-                cens.append(max(m["tau_end"] for m in runs) if len(hit) < len(runs) else np.nan)
+                cens.extend((g, m["tau_end"]) for m in runs if m["t90"] is None)
+                if 0 < len(hit) < len(runs):
+                    a1.scatter([g] * len(hit), hit, color=colF[fr], s=25)
             ok = [(g, y) for g, y in zip(G, ys) if np.isfinite(y) and g >= 1.5]
             slope = float(np.polyfit(np.log([g for g, _ in ok]), np.log([y for _, y in ok]), 1)[0]) if len(ok) >= 3 else None
             S.setdefault("slopes_gamma_ge_1p5", {})[str(fr)] = slope
             lab = f"α = {fr:g}" + (f"  (slope {slope:.2f} for γ ≥ 1.5)" if slope is not None else "")
             a1.plot(G, ys, "-o", color=colF[fr], lw=2, ms=6, mec="white", mew=1, label=lab)
-            a1.plot(G, cens, "^", color=colF[fr], ms=7, mfc="white", mew=1.5)
+            a1.plot([g for g, _ in cens], [t for _, t in cens], "^", color=colF[fr], ms=7, mfc="white", mew=1.5)
         a1.set_xscale("log"); a1.set_yscale("log")
         from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
         a1.xaxis.set_major_locator(FixedLocator(sorted({m["gamma"] for m in phase})))

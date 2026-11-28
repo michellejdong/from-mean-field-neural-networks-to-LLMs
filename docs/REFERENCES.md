@@ -7,7 +7,7 @@ Links were opened and checked during the project; entries without a link are cit
 
 | # | Reference | Used for |
 | --- | --- | --- |
-| 1 | [Betley et al. (Nature 2026), Training large language models on narrow tasks can lead to broad misalignment](https://www.researchgate.net/publication/399777183_Training_large_language_models_on_narrow_tasks_can_lead_to_broad_misalignment) | The phenomenon Part A models |
+| 1 | [Betley et al. (Nature 2026), Training large language models on narrow tasks can lead to broad misalignment](https://www.nature.com/articles/s41586-025-09937-5) | The phenomenon Part A models |
 | 2 | [Turner, Soligo, Taylor, Rajamanoharan, Nanda (2025), Model Organisms for Emergent Misalignment](https://arxiv.org/abs/2506.11613) | 0.5B models, rank-1 LoRA, open datasets: the LLM test bed |
 | 3 | [Soligo, Turner, Rajamanoharan, Nanda (ICLR 2026), Emergent Misalignment is Easy, Narrow Misalignment is Hard](https://arxiv.org/abs/2602.07852) | Broad solution has lower norm; narrow vs general competition |
 | 4 | [Soligo, Turner, Rajamanoharan, Nanda (2025), Convergent Linear Representations of Emergent Misalignment](https://arxiv.org/abs/2506.11618) | A shared misalignment direction: our disposition feature |

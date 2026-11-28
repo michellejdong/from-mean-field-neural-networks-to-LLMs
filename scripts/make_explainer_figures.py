@@ -10,11 +10,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Circle
+from matplotlib.patches import Circle
 
 ROOT = os.path.join(os.path.dirname(__file__), ".."); sys.path.insert(0, ROOT)
 from mfsafety.model import MeanFieldMLP
-from mfsafety.metrics import fourier_ipr
 
 FIG = os.path.join(ROOT, "figures")
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -105,12 +104,12 @@ def phase_portrait():
         k = len(x) // 2
         ax.annotate("", xy=(x[min(k + 3, len(x) - 1)], y[min(k + 3, len(x) - 1)]), xytext=(x[k], y[k]),
                     arrowprops=dict(arrowstyle="-|>", color=c, lw=1.5))
-    ax.plot(0.033, 0.0, "o", ms=11, mfc="white", mec=INK, mew=1.5); ax.text(0.036, 0.04, "O  start (memorizing\n    kernel solution)", fontsize=9, color=INK)
-    ax.plot(0.45, 1.0, "*", ms=16, color=GREEN); ax.text(0.40, 0.92, "G  generalizing\n    (Fourier) fixed point", fontsize=9, color=GREEN, ha="right")
+    ax.plot(0.033, 0.0, "o", ms=11, mfc="white", mec=INK, mew=1.5); ax.text(0.036, 0.04, "O  random features", fontsize=9, color=INK)
+    ax.plot(0.45, 1.0, "*", ms=16, color=GREEN); ax.text(0.40, 0.92, "G  high test accuracy", fontsize=9, color=GREEN, ha="right")
     ax.set_xlabel("order parameter: Fourier IPR (feature learning →)"); ax.set_ylabel("test accuracy (generalization →)")
     ax.set_xscale("log"); ax.set_xlim(0.03, 0.55); ax.set_ylim(-0.03, 1.05)
     ax.grid(True, color=GRID); ax.set_axisbelow(True); ax.legend(fontsize=8.5, loc="center left")
-    ax.set_title("Phase portrait from real runs: every run that groks follows the same curve from O to G;\n"
+    ax.set_title("Runs that grok gain accuracy as Fourier features form, along different paths;\n"
                  "runs below the boundary (α = 0.4 with γ = 1, 3; α = 0.5 with γ = 0.5) stall near O", loc="left")
     from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
     ax.xaxis.set_major_locator(FixedLocator([0.03, 0.05, 0.1, 0.2, 0.3, 0.5]))
@@ -186,7 +185,6 @@ def setup_schematic():
     # (a) network as a cloud of particles
     ax = axes[0]; ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
     ax.set_title("(a) The network: neurons are particles", loc="left")
-    xs = [2.0, 4.0, 6.0, 8.0]
     for i, y in enumerate(np.linspace(2, 8, 4)):
         ax.add_patch(Circle((1, y), 0.28, color=AXIS)); ax.text(0.45, y, f"x{i + 1}", ha="right", va="center", fontsize=9, color=INK2)
     rng = np.random.default_rng(3); ys = np.linspace(1.2, 8.8, 9)

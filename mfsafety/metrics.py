@@ -46,7 +46,24 @@ def lazy_finetune_prediction(K_eval_train, K_train_train, resid0, eta, t, n_trai
     resid0 = y - f0(X), shape (n_train, C).
     """
     lam, V = np.linalg.eigh(K_train_train)
-    lam = np.clip(lam, 1e-10, None)
-    coef = (1.0 - np.exp(-eta * lam * t / n_train)) / lam
+    lam = np.maximum(lam, 0.0)
+    duration = eta * t / n_train
+    coef = np.full_like(lam, duration)
+    np.divide(-np.expm1(-duration * lam), lam, out=coef, where=lam > 0)
     alpha = V @ (coef[:, None] * (V.T @ resid0))
     return K_eval_train @ alpha
+
+
+def frozen_kernel_euler_coefficients(kernel, residual, eta, steps):
+    """Train-space coefficients for the frozen-kernel Euler updates at each requested step."""
+    n = len(kernel)
+    lam, basis = np.linalg.eigh(kernel)
+    lam = np.maximum(lam, 0.0)
+    steps = np.asarray(steps, dtype=int)
+    rates = eta * lam / n
+    # The trainers cap the step at 0.25 / lambda_max(K/n).
+    if rates.max() >= 1:
+        raise ValueError("the kernel Euler step must be smaller than 1 / lambda_max(K/n)")
+    gains = np.broadcast_to((steps * eta / n)[:, None], (len(steps), n)).copy()
+    np.divide(-np.expm1(steps[:, None] * np.log1p(-rates)), lam, out=gains, where=lam > 0)
+    return basis @ (gains[..., None] * (basis.T @ residual))

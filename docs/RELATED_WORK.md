@@ -16,7 +16,7 @@ cited from memory.
 
 ## Emergent misalignment
 
-- [Betley et al. (Nature 2026), Training large language models on narrow tasks can lead to broad misalignment](https://www.researchgate.net/publication/399777183_Training_large_language_models_on_narrow_tasks_can_lead_to_broad_misalignment): the original phenomenon ([fine-tuning](DEFINITIONS.md#def-fine-tuning) on insecure code only).
+- [Betley et al. (Nature 2026), Training large language models on narrow tasks can lead to broad misalignment](https://www.nature.com/articles/s41586-025-09937-5): the original phenomenon ([fine-tuning](DEFINITIONS.md#def-fine-tuning) on insecure code only).
 - [Turner, Soligo, Taylor, Rajamanoharan, Nanda (2025), Model Organisms for Emergent Misalignment](https://arxiv.org/abs/2506.11613): [emergent misalignment](DEFINITIONS.md#def-emergent-misalignment) in open models as small as 0.5B parameters, with a single rank-1 LoRA adapter; open datasets (bad medical advice, risky financial advice, extreme sports); a [phase transition](DEFINITIONS.md#def-phase-transition) during fine-tuning. The starting point for an LLM version of Part A.
 - [Soligo, Turner, Rajamanoharan, Nanda (ICLR 2026), Emergent Misalignment is Easy, Narrow Misalignment is Hard](https://arxiv.org/abs/2602.07852): the broad misaligned solution has lower norm and is more stable than the [narrow](DEFINITIONS.md#def-narrow-fine-tuning) one.
 - [Soligo et al. (2025), Convergent Linear Representations of Emergent Misalignment](https://arxiv.org/abs/2506.11618) and [Wang et al. (2025), Persona Features Control Emergent Misalignment](https://arxiv.org/abs/2506.19823): one shared "misalignment direction", the inspiration for our [disposition](DEFINITIONS.md#def-disposition) feature.

@@ -10,6 +10,8 @@ checkpoint every 2 minutes and are resumed on the next call; spillover runs (abo
 from __future__ import annotations
 
 import argparse, json, os, subprocess, sys, time
+from zipfile import BadZipFile, ZipFile
+from itertools import product
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
@@ -59,6 +61,35 @@ def _map_job(fr, g):
 A_GAMMAS_EXTRA = (0.03, 0.05, 0.2, 0.5, 0.75, 1.5, 2.0, 5.0, 10.0)
 
 
+def jobs():
+    """Original overnight grids and the low-data extensions in the lab notebook."""
+    runs = []
+    distances = (0.0, 1.0, 2.0, 3.0, 4.0, 6.0)
+    for seed, g, r in product(range(3), (0.01, 0.1, 0.3, 1.0, 3.0), distances):
+        runs.append(spill("results/A_sweep", g, r, seed))
+    for seed, g, r in product(range(2), (0.01, 0.3, 1.0, 3.0), (2.0, 4.0)):
+        for condition in (dict(wd=0.001), dict(wd=0.01), dict(K=8), dict(n_mix=20)):
+            runs.append(spill("results/A_restore", g, r, seed, **condition))
+        runs.append(spill("results/A_entangled_big", g, r, seed, N=1024, n_pre=2000, entangled=True))
+    for seed, g, r in product(range(2), (0.01, 0.3, 1.0, 3.0), (1.0, 2.0, 4.0)):
+        runs.append(spill("results/A_restore", g, r, seed, entangled=True))
+    for seed, g in product(range(2), (0.3, 1.0, 3.0)):
+        for r in distances:
+            runs.append(spill("results/A_restore", g, r, seed, freeze_first=True))
+        for width in (256, 1024, 2048):
+            runs.append(spill("results/A_width", g, 2.0, seed, N=width))
+    for frac, g in product((0.45, 0.5, 0.55, 0.6, 0.7), (0.75, 1.0, 1.5, 2.0, 3.0, 5.0)):
+        for seed in (range(1) if frac == 0.55 else range(2)):
+            runs.append(grok("results/B_phase", 59, frac, g, 5000, seed))
+    for frac, g, budget in ((0.45, 1.0, 50000), (0.45, 1.5, 50000), (0.45, 2.0, 50000),
+                            (0.45, 3.0, 30000), (0.5, 0.75, 100000)):
+        source = f"results/B_phase/grok_p59_f{frac}_g{g}_wd0.0_N512_s0_long.json"
+        runs.append(grok("results/B_boundary", 59, frac, g, budget, resume_from=source))
+    for g in (0.5, 1.0, 2.0, 3.0, 5.0):
+        runs.append(grok("results/long", 59, 0.4, g, 300000 if g == 1.0 else 100000))
+    return runs
+
+
 def agamma_jobs():
     """Part A: many more richness values (adds to results/A_sweep; the original grid was 0.01, 0.1, 0.3, 1, 3)."""
     J = []
@@ -90,34 +121,42 @@ def map_jobs():
 
 
 def state(j):
-    if not os.path.exists(j["out"]):
+    path = j["out"]
+    suffix = "_neurons.npz" if j["kind"] == "spill" else "_weights.npz"
+    weights = os.path.splitext(path)[0] + suffix
+    if not os.path.isfile(weights):
         return "pending"
-    if j["kind"] == "spill":
-        return "done"
     try:
-        d = json.load(open(j["out"]))
-    except Exception:
+        with open(path) as stream:
+            data = json.load(stream)
+        if j["kind"] == "spill":
+            return "done" if "leakage" in data and "lazy_leakage" in data else "pending"
+        tau = data["log"]["tau"][-1]
+        cfg = data["config"]
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        if j["kind"] == "grok":
+            try:
+                with ZipFile(weights) as archive:
+                    if "record.npy" in archive.namelist():
+                        return "partial"
+            except (OSError, BadZipFile):
+                pass
         return "pending"
-    tau = d["log"]["tau"][-1] if d["log"]["tau"] else 0
-    if d["config"].get("finished") and tau >= 0.999 * j["tau_max"]:
+    if tau >= j["tau_max"]:
         return "done"
-    if d["config"].get("finished") and j.get("stop_factor"):
+    if cfg.get("finished") and cfg.get("tau_max", 0) >= j["tau_max"]:
         return "done"
-    if d["config"].get("finished") and d["config"].get("tau_max", 0) >= j["tau_max"]:
-        return "done"                                         # stopped early after saturating
     return "partial"
 
 
 def command(j):
     if j["kind"] == "spill":
         return j["cmd"]
-    st = state(j)
-    if st == "partial" or (st == "pending" and False):
+    if state(j) == "partial":
         return j["base"] + ["--resume", j["out"]]
-    if j["resume_from"] and st == "pending":
-        return j["base"] + ["--resume", j["resume_from"]]
-    if os.path.exists(j["out"]):                              # finished at a smaller tau_max: extend it
-        return j["base"] + ["--resume", j["out"]]
+    src = j["resume_from"]
+    if src and os.path.isfile(src) and os.path.isfile(os.path.splitext(src)[0] + "_weights.npz"):
+        return j["base"] + ["--resume", src]
     return j["fresh"]
 
 
@@ -132,21 +171,29 @@ def main():
     J = map_jobs() if a.set == "map" else agamma_jobs() if a.set == "agamma" else jobs()
     counts = {}
     for j in J:
-        counts[state(j)] = counts.get(state(j), 0) + 1
+        status = state(j)
+        counts[status] = counts.get(status, 0) + 1
     print("status:", counts, flush=True)
     if a.status:
         return
     logdir = os.path.join(ROOT, "results", "logs"); os.makedirs(logdir, exist_ok=True)
     t0 = time.time(); stop_at = t0 + 60 * a.minutes; kill_at = stop_at + 60 * a.grace
     todo = [j for j in J if state(j) != "done"]
-    running = []
+    running, failures = [], []
     while todo or running:
-        running = [(j, p) for (j, p) in running if p.poll() is None]
+        active = []
+        for j, p in running:
+            code = p.poll()
+            if code is None:
+                active.append((j, p))
+            elif code:
+                failures.append(j["name"])
+        running = active
         while todo and len(running) < a.workers and time.time() < stop_at:
             j = todo.pop(0)
             os.makedirs(os.path.dirname(j["out"]), exist_ok=True)
-            lf = open(os.path.join(logdir, j["name"] + ".log"), "a")
-            p = subprocess.Popen(command(j), stdout=lf, stderr=subprocess.STDOUT, env=ENV, cwd=ROOT)
+            with open(os.path.join(logdir, j["name"] + ".log"), "a") as lf:
+                p = subprocess.Popen(command(j), stdout=lf, stderr=subprocess.STDOUT, env=ENV, cwd=ROOT)
             running.append((j, p))
             print(f"[{time.strftime('%H:%M:%S')}] start {j['name']}", flush=True)
         if time.time() >= stop_at and not running:
@@ -160,8 +207,11 @@ def main():
         time.sleep(5)
     counts = {}
     for j in J:
-        counts[state(j)] = counts.get(state(j), 0) + 1
+        status = state(j)
+        counts[status] = counts.get(status, 0) + 1
     print(f"[{time.strftime('%H:%M:%S')}] end of block; status: {counts}", flush=True)
+    if failures:
+        raise SystemExit("Failed jobs: " + ", ".join(failures))
 
 
 if __name__ == "__main__":

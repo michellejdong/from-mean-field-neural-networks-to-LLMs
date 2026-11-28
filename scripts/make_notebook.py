@@ -19,7 +19,7 @@ $$f(x)=\frac{1}{\gamma N}\sum_{i=1}^N a_i\,\sigma(w_i\cdot x),\qquad
 \dot\theta_i=-\eta\gamma\,\nabla_\theta\Psi(\theta_i),\qquad \Psi(\theta)=\mathbb E[(f(x)-y)\cdot a\sigma(w\cdot x)].$$
 
 The output moves at rate η through the tangent kernel K (no γ); the kernel itself moves at rate ηγ.
-So **γ = kernel speed ÷ output speed**: γ → 0 is lazy (kernel regression), γ ~ 1 is rich (feature learning).
+The measured kernel speed depends on the state of training. γ → 0 is lazy (kernel regression), γ ~ 1 is rich (feature learning).
 
 * **Part B (calibration):** grokking in Gromov's modular-addition model as the lazy → rich transition.
 * **Part A (main):** emergent misalignment in a "disposition world": does fine-tuning one domain leak to others,
@@ -37,13 +37,13 @@ sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 from mfsafety.model import MeanFieldMLP
 from mfsafety.tasks import modular_addition, DispositionWorld
 from mfsafety.metrics import fourier_ipr
-print('repo root:', ROOT)"""))
+print('Loaded the repository modules.')"""))
 
 C.append(md(r"""## 0. The particle model: three checks
 
 1. Symmetric initialization gives $f_0 = 0$ exactly.
 2. The tangent kernel at initialization does **not** depend on γ.
-3. During training the kernel moves by an amount proportional to γ (kernel speed $v_K\propto\gamma$)."""))
+3. With paired initialization and no decay, compare the early kernel displacement at fixed function time with $\gamma^2$."""))
 
 C.append(code("""data = modular_addition(23, 0.5, seed=0)
 X, Y = data['Xtr'], data['Ytr']
@@ -78,15 +78,16 @@ for a in (a1, a2): a.set_xscale('log'); a.set_xlabel('τ'); a.legend()
 a1.set_title('test (solid) / train (dotted) accuracy'); a2.set_title('Fourier IPR'); plt.tight_layout()"""))
 
 C.append(md("## 2. Part B results (saved runs)"))
-C.append(code("""!cd {ROOT} && {sys.executable} scripts/analyze_B.py
+C.append(code("""import subprocess
+subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "analyze_B.py")], check=True)
 for f in ('grokking_long.png', 'B_phase.png', 'B_kernel_speed.png'):
     p = os.path.join(ROOT, 'figures', f)
     if os.path.exists(p): display(Image(p, width=900))
 display(Markdown(open(os.path.join(ROOT, 'docs', 'results_B.md')).read()))"""))
 
-C.append(md(r"""## 3. Part A demo: the lazy limit is exact
+C.append(md(r"""## 3. Part A demo: testing the lazy prediction
 
-At γ = 0.01 the measured leakage after fine-tuning domain 1 must equal the frozen-kernel prediction
+At γ = 0.01 we compare the measured leakage after fine-tuning domain 1 with the frozen-kernel prediction
 $\Delta f(x)=K(x,X)K(X,X)^{-1}(I-e^{-\eta K t/n})(y-f_0(X))$."""))
 
 C.append(code("""import run_spillover as RS
@@ -96,7 +97,8 @@ out = RS.run(gamma=1.0, r=2.0, N=256, n_pre=200, pre_steps=600, outdir=tmp, quie
 print(f"gamma = 1: measured {out['leakage']:.3f}   kernel prediction {out['lazy_leakage']:.3f}")"""))
 
 C.append(md("## 4. Part A results (saved runs)"))
-C.append(code("""!cd {ROOT} && {sys.executable} scripts/analyze_A.py
+C.append(code("""import subprocess
+subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "analyze_A.py")], check=True)
 for f in ('A_leakage_vs_r.png', 'A_restore.png', 'A_width.png'):
     p = os.path.join(ROOT, 'figures', f)
     if os.path.exists(p): display(Image(p, width=900))
@@ -106,7 +108,8 @@ C.append(md(r"""## 5. The grokking boundary map and the α = 1 control
 
 Every (α, γ) cell is one run to τ = 10⁴. The boundary γ_min(α) is bracketed between the largest γ that does not
 grok and the smallest that does. At α = 1 there is no test set: the question is whether Fourier features still form."""))
-C.append(code("""!cd {ROOT} && {sys.executable} scripts/analyze_map.py
+C.append(code("""import subprocess
+subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "analyze_map.py")], check=True)
 for f in ('B_map.png', 'B_alpha1.png'):
     p = os.path.join(ROOT, 'figures', f)
     if os.path.exists(p): display(Image(p, width=900))

@@ -77,7 +77,7 @@ predictions to test, not claims about LLMs.
 
 ## Sources
 
-- [Betley et al. (Nature 2026)](https://www.researchgate.net/publication/399777183_Training_large_language_models_on_narrow_tasks_can_lead_to_broad_misalignment)
+- [Betley et al. (Nature 2026)](https://www.nature.com/articles/s41586-025-09937-5)
 - [Turner et al. (2025), Model Organisms for Emergent Misalignment](https://arxiv.org/abs/2506.11613)
 - [Soligo et al. (ICLR 2026), Emergent Misalignment is Easy, Narrow Misalignment is Hard](https://arxiv.org/abs/2602.07852)
 - [Soligo et al. (2025), Convergent Linear Representations of Emergent Misalignment](https://arxiv.org/abs/2506.11618)

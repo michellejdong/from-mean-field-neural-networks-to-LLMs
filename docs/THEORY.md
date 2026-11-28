@@ -139,12 +139,10 @@ $$
 \partial_t K_t(x,x')=-\eta\gamma\int\nabla_\theta\big[\nabla_\theta\varphi(x;\theta)\cdot\nabla_\theta\varphi(x';\theta)\big]\cdot\big[\nabla_\theta\Psi_t+\lambda\theta\big]\,d\rho_t=O(\eta\gamma)
 $$
 
-**9. Meaning of γ.** To change the output by Δf the neurons must move by about γΔf:
+**9. Meaning of γ.** For bounded gradients, the particle and output equations give these characteristic rates. Their coefficients depend on the current weights and residuals.
 
 $$
-|\Delta\theta|\sim\gamma\,|\Delta f|
-\qquad\Longleftrightarrow\qquad
-\gamma=\frac{\text{speed of the kernel}}{\text{speed of the output}}
+\dot\theta_i=O(\eta\gamma),\qquad \partial_t f_{\rm data}=O(\eta)
 $$
 
 **10. [Lazy limit](DEFINITIONS.md#def-lazy-regime-lazy-theory) γ → 0.** The kernel is frozen and training is [kernel regression](DEFINITIONS.md#def-kernel-regression):

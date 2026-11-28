@@ -35,8 +35,12 @@ def run(a):
     eta = min(a.eta_max, a.eta0 / max(1.0, a.gamma)); tau, step = 0.0, 0
     log = {k: [] for k in ("tau", "eta", "loss", "acc_tr", "acc_te", "ipr", "attn_ab", "wall")}
     next_log, t0 = 0.0, time.time(); ck = (m.params(), 0.0, 0); best = np.inf; t90 = None
-    while tau < a.tau_max:
-        if tau >= next_log:
+    if a.max_steps < 0 or a.tau_max < 0 or eta <= 0 or a.eta_max <= 0:
+        raise ValueError("invalid step budget, time budget, or learning rate")
+    saved_best, saved_t90, saved_len, saved_next_log = best, t90, 0, next_log
+    while True:
+        finished = step >= a.max_steps or tau >= a.tau_max
+        if tau >= next_log or finished:
             Ftr = m.forward(Xtr); Fte = m.forward(Xte)
             al = m.attention(Xte[:256]); wts = np.abs(m.A).sum(1); ab = float((al[:, :2, :].sum(1) * wts).sum(1).mean() / wts.sum())
             vals = dict(tau=tau, eta=eta, loss=float(0.5 * np.sum((Ftr - Ytr) ** 2) / len(Xtr)),
@@ -52,20 +56,36 @@ def run(a):
                       f"ipr {vals['ipr']:.3f} attn_ab {ab:.2f}", flush=True)
             if t90 is not None and tau >= a.stop_factor * max(t90, 1.0):
                 break
-            if vals["loss"] < 1e-7 or step >= a.max_steps:      # nothing left to learn, or step budget used
+            if vals["loss"] < 1e-7 or finished:      # nothing left to learn, or step budget used
                 break
-        loss = m.step(Xtr, Ytr, eta)
+        dt = min(eta, a.tau_max - tau)
+        loss = m.step(Xtr, Ytr, dt)
         if not np.isfinite(loss) or loss > max(20 * best, 0.05):
-            m.set_params(ck[0]); tau, step = ck[1], ck[2]; eta *= 0.5; continue
-        best = min(best, loss); tau += eta; step += 1
+            m.set_params(ck[0])
+            tau, step = ck[1], ck[2]
+            best, t90, next_log = saved_best, saved_t90, saved_next_log
+            for values in log.values():
+                del values[saved_len:]
+            eta *= 0.5
+            if eta < 1e-14 or tau + eta == tau:
+                raise FloatingPointError("no stable step size found")
+            continue
+        best = min(best, loss); tau += dt; step += 1
         if step % 500 == 0:
             ck = (m.params(), tau, step)
+            saved_best, saved_t90 = best, t90
+            saved_len, saved_next_log = len(log["tau"]), next_log
         if step % 1000 == 0:
             eta = min(a.eta_max, eta * 1.25)
     out = dict(config=vars(a), log=log, t90=t90, steps=step)
     os.makedirs(a.outdir, exist_ok=True)
-    json.dump(out, open(os.path.join(a.outdir, tag(a) + ".json"), "w"))
-    np.savez_compressed(os.path.join(a.outdir, tag(a) + "_weights.npz"), **{k: v.astype(np.float32) for k, v in m.params().items()})
+    fn = os.path.join(a.outdir, tag(a))
+    with open(fn + ".weights.tmp", "wb") as stream:
+        np.savez_compressed(stream, **m.params())
+    os.replace(fn + ".weights.tmp", fn + "_weights.npz")
+    with open(fn + ".json.tmp", "w") as stream:
+        json.dump(out, stream, allow_nan=False)
+    os.replace(fn + ".json.tmp", fn + ".json")
     return out
 
 

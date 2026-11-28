@@ -27,6 +27,8 @@ def modular_addition_seq(p, train_frac, n_noise=0, seed=0):
     y = (pairs[:, 0] + pairs[:, 1]) % p
     Y = np.eye(p)[y]
     perm = rng.permutation(len(pairs)); ntr = int(round(train_frac * len(pairs)))
+    if not 0 < ntr < len(pairs) or not 0 < train_frac < 1:
+        raise ValueError("sequence grokking requires at least one training and one test pair")
     tr, te = perm[:ntr], perm[ntr:]
     return dict(Xtr=X[tr], Ytr=Y[tr], ytr=y[tr], Xte=X[te], Yte=Y[te], yte=y[te], p=p, T=T, D=D, V=V)
 

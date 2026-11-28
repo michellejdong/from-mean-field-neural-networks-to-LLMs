@@ -96,7 +96,7 @@ footer { color: var(--ink-2); font-size: 0.85rem; }
   <h2 id="setup">The model and the dial γ</h2>
   <p>Each hidden neuron θ<sub>i</sub> = (a<sub>i</sub>, w<sub>i</sub>) is a particle. Training moves the whole cloud of neurons; the output is their average.</p>
   <div class="tablewrap"><table class="eqt"><tr><td class="m">f(x) = 1/(γN) · Σᵢ aᵢ σ(wᵢ·x)</td><td>network: neurons are particles θᵢ = (aᵢ, wᵢ)</td></tr><tr><td class="m">dθᵢ/dt = −ηγ ∇Ψ(θᵢ),  Ψ(θ) = 𝔼[(f(x) − y) · aσ(w·x)]</td><td>each neuron's velocity</td></tr><tr><td class="m">∂ₜρ = ηγ ∇·(ρ ∇Ψ)</td><td>mean-field PDE (Wasserstein gradient flow)</td></tr><tr><td class="m">∂ₜf(x) = −η 𝔼[K(x,x′)(f(x′) − y′)]</td><td>output: no γ in the learning term</td></tr><tr><td class="m">∂ₜK = O(ηγ)</td><td>the kernel moves at rate at most ηγ (measured: ∝ γ² early, since ± neuron pairs cancel the first-order term)</td></tr><tr><td class="m">Δf(x) = K(x,X) K(X,X)⁻¹ (I − e^(−ηKt/n)) (y − f₀(X))</td><td>lazy limit γ → 0: kernel regression</td></tr></table></div>
-  <p style="margin-top:10px">So <b>γ = speed of the kernel ÷ speed of the output</b>. Small γ is lazy (similarity between inputs fixed at initialization); γ of order 1 is rich (the network learns new features). Time is measured as function-time τ = Σ η.</p>
+  <p style="margin-top:10px"><b>γ sets the scale of feature motion during fitting.</b> The measured speed also depends on the current weights and residuals. Small γ is lazy (similarity between inputs fixed at initialization); γ of order 1 is rich (the network learns new features). Time is measured as function-time τ = Σ η.</p>
   <figure><img src="__IMG_setup_schematic__" alt="Schematics of the network as particles, the modular-addition clock, and the disposition world"></figure>
   <div class="howto"><b>How to read:</b> (a) inputs on the left, N hidden neurons in the middle, one output on the right; each neuron is a particle θᵢ = (wᵢ, aᵢ): wᵢ sets which inputs it responds to, aᵢ how strongly and with which sign it votes. (b) Part B's generalizing solution stores a and b as angles on a 59-hour clock and adds them. (c) Part A: four clusters of prompts (domains) a distance ∝ r apart, all sharing a hidden "disposition" direction u; fine-tuning flips u in domain 1 and leakage is how much the other domains follow.</div>
   <figure><img src="__IMG_explain_gamma__" alt="Neuron weights before and after training for three values of gamma"></figure>
@@ -117,7 +117,7 @@ footer { color: var(--ink-2); font-size: 0.85rem; }
   <h3>Grokking time vs γ</h3>
   <div class="chart" id="b-time"></div>
   <div class="legend" id="b-time-legend"></div>
-  <div class="howto"><b>How to read:</b> x = richness γ, y = τ when test accuracy first reaches 90% (both log scales); one line per training fraction α; open triangles = not reached by that τ. A straight line here is a power law τ ∝ γ^(−ν). Lines get steeper as α falls toward the data threshold (ν from 1.46 at α = 0.7 to 2.76 at α = 0.45): the slowing-down one expects near a phase boundary.</div>
+  <div class="howto"><b>How to read:</b> x = richness γ, y = τ when test accuracy first reaches 90% (both log scales); one line per training fraction α; a filled dot shows an observed crossing (geometric mean when all seeds cross), and each open triangle shows the last observation of a seed that did not cross. A straight line here is a power law τ ∝ γ^(−ν). Lines get steeper as α falls toward the data threshold (ν from 1.46 at α = 0.7 to 2.76 at α = 0.45): the slowing-down one expects near a phase boundary.</div>
   <p class="note" id="b-alarm"></p>
   <h3 id="map">Grokking map: pick α and γ</h3>
   <p>Each cell is one run (seed 0, budget τ = 10⁴). Move the sliders or click a cell to see that run. The red line marks the boundary: the smallest γ that groks for each α.</p>
@@ -140,7 +140,7 @@ footer { color: var(--ink-2); font-size: 0.85rem; }
   <div class="controls" id="pp-alpha"><span class="label">Training fraction α</span></div>
   <div class="chart" id="pp"></div><div class="legend" id="pp-legend"></div>
   <p class="note">Click a γ in the legend (or a line) to pick it out; click it again to show all. Switch α with the buttons.</p>
-  <div class="howto"><b>How to read:</b> x = Fourier IPR (feature learning, log scale), y = test accuracy; each curve is one run of the map, read from left to right as time goes on. All runs start at O (memorized, random features). Every run that groks follows the <b>same curve</b> to G whatever γ and α: test accuracy is a single function of the order parameter. Runs below the boundary stall near O. γ changes the speed along the curve, not the curve.</div>
+  <div class="howto"><b>How to read:</b> x = Fourier IPR (feature learning, log scale), y = test accuracy; each curve tracks a run through time. Runs that grok tend to move toward higher IPR and accuracy. At α = 0.5 and seed 0, the points nearest IPR = 0.12 give about 88% test accuracy at γ = 1 and 76% at γ = 5. Some low-data runs turn back toward lower IPR.</div>
   <figure><img src="__IMG_schematic_flow__" alt="Schematic flow diagram with fixed points"></figure>
   <div class="howto"><b>How to read (a caricature, not fitted to data):</b> m = reliance on memorization, g = reliance on generalizing features. Left, above the boundary: the memorizing point M is a saddle, attracting in the fast fitting direction but repelling slowly along g, so trajectories linger near M (the grokking delay) and end at G. Right, below the boundary: M is stable and G is never reached. Crossing γ_min(α) turns M from a saddle into a stable point.</div>
 </section>
@@ -309,11 +309,19 @@ function drawB() {
   const tseries = [];
   fr2.forEach((f, i) => {
     const gs = [...new Set(ph.filter(m => m.frac === f).map(m => m.gamma))].sort((a, b) => a - b);
-    const hit = [], cens = [];
+    const hit = [], cens = [], individual = [];
     for (const g of gs) { const ms = ph.filter(m => m.frac === f && m.gamma === g); const t = ms.map(m => m.t90).filter(v => v != null);
-      if (t.length === ms.length) hit.push([g, Math.exp(t.reduce((a, v) => a + Math.log(v), 0) / t.length)]); else cens.push([g, Math.max(...ms.map(m => m.tau_end))]); }
+      if (t.length === ms.length) {
+        hit.push([g, Math.exp(t.reduce((a, v) => a + Math.log(v), 0) / t.length)]);
+      } else {
+        hit.push([g, null]);
+        individual.push(...t.map(v => [g, v]));
+        cens.push(...ms.filter(m => m.t90 == null).map(m => [g, m.tau_end]));
+      }
+    }
     const c = R[Math.min(5, 1 + i)];
     tseries.push({name: "α = " + f, color: c, pts: hit, marker: "dot"});
+    if (individual.length) tseries.push({name: "α = " + f + " observed seed", color: c, pts: individual, marker: "dot", line: false});
     if (cens.length) tseries.push({name: "α = " + f + " not reached by", color: c, pts: cens, marker: "open", line: false});
   });
   if (tseries.some(s => s.pts.length)) {

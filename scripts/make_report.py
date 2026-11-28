@@ -21,18 +21,16 @@ def thin(tau, *cols, n=160):
 
 
 def grok_runs():
-    out = []
-    seen = set()
-    for sub in ("long", "B_phase"):
+    runs = {}
+    for sub in ("long", "B_phase", "B_boundary"):
         for f in sorted(glob.glob(os.path.join(ROOT, "results", sub, "*_long.json"))):
             d = json.load(open(f)); c = d["config"]; L = d["log"]
             key = (c["frac"], c["gamma"], c["seed"])
-            if sub == "B_phase" and key in seen:
-                continue
-            seen.add(key)
-            out.append(dict(frac=c["frac"], gamma=c["gamma"], seed=c["seed"], src=sub,
-                            pts=thin(L["tau"], L["acc_te"], L["acc_tr"], L["ipr"])))
-    return out
+            end = L["tau"][-1]
+            if key not in runs or end > runs[key][0]:
+                runs[key] = (end, dict(frac=c["frac"], gamma=c["gamma"], seed=c["seed"], src=sub,
+                                       pts=thin(L["tau"], L["acc_te"], L["acc_tr"], L["ipr"])))
+    return [runs[k][1] for k in sorted(runs)]
 
 
 def main():
@@ -41,9 +39,9 @@ def main():
     SB = json.load(open(os.path.join(ROOT, "results", "summary_B.json"))) if os.path.exists(
         os.path.join(ROOT, "results", "summary_B.json")) else {}
     neuron = {}
-    for f in glob.glob(os.path.join(ROOT, "results", "A_*", "spill_*.json")):
+    for f in sorted(glob.glob(os.path.join(ROOT, "results", "A_*", "spill_*.json"))):
         d = json.load(open(f)); c = d["config"]
-        if "neuron" not in d or c["r"] != 2.0:
+        if "neuron" not in d or c["r"] != 2.0 or c["N"] != 512:
             continue
         cond = ("readout-only" if c.get("freeze_first") else "wd 1e-2" if c.get("wd") == 0.01 else
                 "wd 1e-3" if c.get("wd") == 0.001 else "entangled" if c.get("entangled") else

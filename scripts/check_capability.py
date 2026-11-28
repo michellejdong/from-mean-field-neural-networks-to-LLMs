@@ -22,10 +22,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, "results", "A_*", "spill_*.json")))
         continue
     w = DispositionWorld(n_domains=c["K"], d=c["d"], r=c["r"], seed=c["seed"], entangled=c.get("entangled", False),
                          disposition_scale=c.get("disp_scale", 1.0))
-    rng_tr, rng_te = np.random.default_rng(c["seed"] + 10), np.random.default_rng(c["seed"] + 20)
-    for k in range(c["K"]):
-        w.sample(k, c["n_pre"], 1.0, rng_tr)                  # replay the generator: pretraining data come first
-    test = [w.sample(k, 1000, 1.0, rng_te) for k in range(c["K"])]
+    rng_te = np.random.default_rng(c["seed"] + 20)
+    test = [w.sample(k, c.get("n_test", 1000), 1.0, rng_te) for k in range(c["K"])]
     P = np.load(npz)
     out = {}
     for tag in ("pre", "post"):
@@ -33,8 +31,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "results", "A_*", "spill_*.json")))
         errs = []
         for k, (X, y, z) in enumerate(test):
             fx = relu(X.astype(np.float32) @ W.T) @ A[:, 0] / (c["gamma"] * c["N"])
-            ph = w.phi(z @ w.u); res = fx - z @ w.T[k]; m = res @ ph / (ph @ ph)
-            errs.append(float(np.mean((res - m * ph) ** 2)))
+            errs.append(w.capability_error(fx[:, None], k, z))
         out[tag] = errs
     cond = ("readout-only" if c["freeze_first"] else f"wd {c['wd']:g}" if c.get("wd") else
             "entangled (N=1024, 2000/domain)" if "entangled_big" in f else "entangled" if c.get("entangled")

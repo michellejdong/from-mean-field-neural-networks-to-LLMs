@@ -1,2 +1,9 @@
 numpy>=1.24
 matplotlib>=3.7
+scipy
+Markdown
+Pillow
+nbformat
+nbconvert
+ipykernel
+matplotlib-inline

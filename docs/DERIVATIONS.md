@@ -42,8 +42,7 @@ the last step by integration by parts. Since this holds for every g,
 
 $$\partial_t\rho_t = \eta\gamma\,\nabla_\theta\cdot\big(\rho_t\,\nabla_\theta\Psi_t\big).$$
 
-Mass (the number of [neurons](DEFINITIONS.md#def-neuron)) is conserved and moves with velocity v = −ηγ∇Ψ. For finite N this holds for the
-empirical ρ; as N → ∞ ρ becomes a smooth density and the equation is the mean-field limit.
+The empirical measure has total mass one. Each neuron contributes mass 1/N and moves with velocity v = −ηγ∇Ψ. The continuity equation holds weakly for the empirical measure. Under appropriate convergence and regularity assumptions it also describes the limiting distribution.
 
 ## D4. It is a gradient flow in Wasserstein space
 
@@ -92,14 +91,14 @@ K is an average of a smooth function of each [neuron](DEFINITIONS.md#def-neuron)
 
 $$\partial_t K = \frac1N\sum_i\nabla_\theta k(\theta_i)\cdot\dot\theta_i = O(\eta\gamma).$$
 
-Relative to the output, which moves at O(η), the [kernel](DEFINITIONS.md#def-tangent-kernel) moves γ times as fast: **γ = [kernel speed](DEFINITIONS.md#def-kernel-speed) ÷ output speed.**
+The output data term is O(η). The factor γ sets the scale for feature motion, and the measured [kernel speed](DEFINITIONS.md#def-kernel-speed) also depends on the weights, data, and residuals.
 
-At initialization the first-order term vanishes exactly for our symmetric start. Neurons come in pairs
+For the smooth quadratic network with λ = 0, the first-order term vanishes at our symmetric initialization. Neurons come in pairs
 θ⁺ = (a, w), θ⁻ = (−a, w), so f₀ = 0 and Ψ₀(θ) = −𝔼[y aσ(w·x)]. Under a → −a:
 
 | Quantity | Parity in a |
 | --- | --- |
-| k(θ) = σσ′ + a²σ′σ′(x·x′) | even |
+| k(θ) = σ(w·x)σ(w·x′) + a²σ′(w·x)σ′(w·x′)(x·x′) | even |
 | ∂ₐk = 2aσ′σ′(x·x′) | odd |
 | ∇_w k | even |
 | θ̇ₐ = ηγ𝔼[yσ(w·x)] | even |
@@ -168,8 +167,8 @@ with the readout part of the [kernel](DEFINITIONS.md#def-tangent-kernel) only,
 
 $$K_a(x,x') = \frac1N\sum_i\sigma(w_i\cdot x)\,\sigma(w_i\cdot x'),$$
 
-which never changes because w is frozen. D7 is then exact at every γ, not just γ → 0. This is why [readout-only](DEFINITIONS.md#def-readout-only)
-[fine-tuning](DEFINITIONS.md#def-fine-tuning) matched its [kernel prediction](DEFINITIONS.md#def-kernel-prediction) exactly in our runs. The readout features σ(w·x) of the pretrained net are
+which stays constant because w is frozen. With zero weight decay, D7 is exact in continuous time at every γ. For s Euler steps, replace the exponential in D7 with $(I-\eta K_a/n)^s$. This is why [readout-only](DEFINITIONS.md#def-readout-only)
+[fine-tuning](DEFINITIONS.md#def-fine-tuning) closely matched the continuous-time [kernel prediction](DEFINITIONS.md#def-kernel-prediction) in the archived runs. The readout features σ(w·x) of the pretrained net are
 shared by all [domains](DEFINITIONS.md#def-domain), so K_a's overlap along h is close to 1, and every domain flips ([leakage](DEFINITIONS.md#def-leakage) ≈ 1): the LLM-like
 broad misalignment. K_a is the conjugate (NNGP-type) kernel of section 7 in the theories page.
 
@@ -210,11 +209,8 @@ Stationary clouds satisfy ∂ₜρ = 0, i.e. ∇Ψ + λθ = 0 wherever ρ has ma
 - **No [weight decay](DEFINITIONS.md#def-weight-decay):** Ψ ≡ 0 whenever f = y on the training set, so every interpolating cloud is a [fixed point](DEFINITIONS.md#def-fixed-point): a
   connected manifold of solutions ([memorizing](DEFINITIONS.md#def-memorization) ones and [generalizing](DEFINITIONS.md#def-generalization) ones alike). Which one training reaches depends
   on the path, which is where γ matters.
-- **With weight decay:** −λθ = ∇Ψ selects, among interpolants, those that balance fit against norm; low-norm
-  (generalizing) solutions win, which is the usual explanation of why weight decay helps [grokking](DEFINITIONS.md#def-grokking).
-- **Stability:** expand L[ρ] to second order along transport maps. In the O / M / G picture (origin, memorizing,
-  generalizing) M is a [saddle](DEFINITIONS.md#def-saddle) when γ is above the boundary γ_min(α) (a slow escape toward G, seen as the grokking
-  delay) and stable below it (no grokking). See the schematic flow in the mean-field dictionary.
+- **With weight decay:** a stationary particle satisfies ∇Ψ = −λθ. Exact interpolation gives ∇Ψ = 0, so a nonzero particle cannot remain stationary at an exact fit when λ > 0. The regularized objective trades fit against squared norm.
+- **Stability:** the schematic flow in the mean-field dictionary models delayed grokking as slow escape near a saddle. The empirical boundary records which runs crossed 90% test accuracy within the time budget. Establishing stability of a trained network would require a separate curvature analysis.
 
 ## D13. Grokking time vs γ: a heuristic for the exponent
 
