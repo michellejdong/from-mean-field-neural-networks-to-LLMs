@@ -1,0 +1,37 @@
+name: Compare both trainers on the same machine
+on:
+  push:
+    branches: [results/full-rerun-pr3]
+    paths: ['.github/workflows/pr3-numerical-controls.yml', 'reproductions/pr3/numerical_controls.py']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: reproductions/pr3
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 393949113334363236b397b833ca9958e729e8fa
+          path: original
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ac98ffd56664be5251adbb012d99f852680b1d8b
+          path: corrected
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1
+      - run: python reproductions/pr3/numerical_controls.py --source original --output original-linux.csv
+      - run: python reproductions/pr3/numerical_controls.py --source corrected --output pr3-linux.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-numerical-controls
+          path: '*-linux.csv'
+          retention-days: 5
