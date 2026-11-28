@@ -221,3 +221,9 @@ Every pilot, fix and run, newest last. Result folders are named in brackets.
 - Reran all 49 configurations added by the second archive at the fixes merged in #5. The [paired comparison](reproductions/transformers49/README.md) links the raw outputs and ten validated grokking checkpoints.
 - None of the ten grokking runs reached 90% held-out accuracy. The richest head-based model fell from 76.1% to 66.7%, below the fresh γ = 2 run at 71.1%. The tiny transformer at γ = 0.1 newly reached 99% training accuracy.
 - At γ = 3 and r = 6 the attention model’s measured-to-kernel leakage gap narrowed from 0.352 to 0.084. Across the 12 in-context runs, all 48 measured leakage ratios reproduced within 0.00017.
+
+### Matched γ = 2 and γ = 4 attention experiments
+
+- Across 16 new matched seeds, mean held-out accuracy was 71.50% at γ = 2 and 73.55% at γ = 4. The γ = 4 model won 11 pairs, tied two, and lost three. All 32 runs stayed below 90% at logged evaluations.
+- Both historical γ = 4 checkpoints solved all 101 seed-0 test pairs covered by a reversal in training. On the other 58, the number correct fell from 20 to five. [Paired results, controlled comparisons, and checkpoints](reproductions/attention-seeds/README.md)
+- On one Linux CPU, changing OpenBLAS dispatch at fixed seed moved corrected γ = 4 accuracy by 15.09 percentage points. Switching trainer revisions with dispatch fixed changed at most two answers out of 159. The exact kernels in the historical runs are undocumented.

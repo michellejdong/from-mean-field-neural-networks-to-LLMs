@@ -1,0 +1,47 @@
+{
+  "trainer": "4b05548530c5a43c45ca0bd719b5ee515a94b0e7",
+  "seed": 4,
+  "gamma": 4,
+  "requested_core": "Haswell",
+  "prefix": false,
+  "split_hash": "49e23b6d36bb5fe9eb1840762b165aad8ccede7597632357cc6719251203ae32",
+  "trace": {
+    "attempts": 30464,
+    "restores": [
+      254,
+      2260,
+      4269,
+      7277,
+      10288,
+      13326,
+      16367,
+      19412,
+      23419,
+      26428,
+      29464
+    ],
+    "samples": [],
+    "initial_weights": "16ce6708f500c66efba300b5a70daadc884e75c9c1520f17770d542c8183a0e6"
+  },
+  "backend": {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libopenblas",
+    "version": "0.3.23.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+  },
+  "machine": "x86_64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "numpy": "1.26.4",
+  "python": "3.11.18",
+  "workflow": "46197642030",
+  "runner": "GitHub Actions 1000000086",
+  "job": "train",
+  "files": {
+    "tfB_p23_f0.7_n0_g4.0_H256_s4.json": "ad062f67152dcce4c135cb66eaef85c7423299e26893321a5d42ffdf164e4943",
+    "tfB_p23_f0.7_n0_g4.0_H256_s4_weights.npz": "10118accc56c0843e16e123f0e1ce0903c850a7c5cdce69d07a0ef51c32f6f8d"
+  }
+}

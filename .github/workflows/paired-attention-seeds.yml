@@ -1,0 +1,70 @@
+name: Paired attention seeds and seed-zero controls
+on:
+  push:
+    branches: [results/paired-attention-seeds]
+    paths: ['.github/workflows/paired-attention-seeds.yml', 'reproductions/attention-seeds/run.py']
+permissions:
+  contents: read
+jobs:
+  train:
+    name: Matched seed ${{ matrix.seed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: reproductions/attention-seeds
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4b05548530c5a43c45ca0bd719b5ee515a94b0e7
+          path: corrected
+          sparse-checkout: |
+            scripts
+            mfsafety
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.seed == 0
+        with:
+          ref: 393949113334363236b397b833ca9958e729e8fa
+          path: original
+          sparse-checkout: |
+            scripts
+            mfsafety
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 threadpoolctl==3.5.0
+      - name: Train both models on the matched split and run seed-zero controls
+        env:
+          SEED: ${{ matrix.seed }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          runner=reproductions/attention-seeds/run.py
+          run() { python -u "$runner" --seed "$SEED" --out training "$@"; }
+          run --source corrected --gamma 2 & p2=$!
+          run --source corrected --gamma 4 & p4=$!
+          if [[ "$SEED" == 0 ]]; then
+            run --source original --revision original --gamma 4 & po=$!
+            run --source corrected --core Sandybridge --gamma 4 & ps=$!
+            wait "$po"
+            run --source original --revision original --core Sandybridge --gamma 4 & pos=$!
+            wait "$ps"
+            run --source corrected --core native --gamma 4 --prefix & pn=$!
+            run --source original --revision original --core native --gamma 4 --prefix & pon=$!
+            wait "$pos"; wait "$pn"; wait "$pon"
+          fi
+          wait "$p2"; wait "$p4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: attention-seed-${{ matrix.seed }}
+          path: training/
+          if-no-files-found: warn
+          retention-days: 7
