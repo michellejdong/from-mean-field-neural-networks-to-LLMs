@@ -894,7 +894,7 @@ delays the 90% point ~90×; γ = 0.5 shows no grokking by τ = 10⁵.</p>
   memorization, and near the boundary it looks like critical slowing down.</p>
 </li>
 <li>
-<p>In all 40 runs that reach 50% test accuracy, the Fourier IPR has already risen 25%, at a median 0.41 of the
+<p>In all 46 archived runs that reach 50% test accuracy, the Fourier IPR has already risen 25%, at a median 0.38 of the
   time to 50% (range 0.07–0.56; the earliest warnings, relative to grokking, are the slow runs near the
   boundary). So it is a reliable <em>lead</em> signal. But it also rises in 12 runs that do not grok within their
   budget (all at α ≤ 0.5 or γ ≤ 0.75): on its own it gives <a href="#def-false-alarm" class="term" data-def="def-false-alarm">false alarms</a> near the boundary.</p>
@@ -990,7 +990,7 @@ correct capability and flipped disposition. Variants: <a href="#def-readout-only
 </li>
 <li>
 <p><strong><a href="#def-entangled-domains" class="term" data-def="def-entangled-domains">Entangled</a> domain signal</strong> (domains shift the content instead of a clean coordinate) raises leakage
-   (γ = 1: 0.41 → 0.62) but stays under the kernel prediction; caveat: pretraining learned the capability
+   (r = 2, γ = 1, two-seed mean 0.41 → 0.67) but stays under the kernel prediction; caveat: pretraining learned the capability
    poorly in this variant (capability error 0.65–0.85), so it needs more data or <a href="#def-width" class="term" data-def="def-width">width</a>. <strong>Mixing</strong> 20 aligned
    points per other domain cuts leakage to ≈ 0.15 with capability intact. <strong>Eight domains</strong> change nothing.</p>
 </li>

@@ -57,7 +57,7 @@ delays the 90% point ~90×; γ = 0.5 shows no grokking by τ = 10⁵.
   slope of log τ₉₀ vs log γ (γ ≥ 1.5) ≈ −1.46 (α = 0.7), −1.54 (0.6), −2.17 (0.5), −2.76 (0.45).
   A naive "features move at speed γ" estimate would give −1; the extra steepness is the shrinking drive after
   memorization, and near the boundary it looks like critical slowing down.
-- In all 40 runs that reach 50% test accuracy, the Fourier IPR has already risen 25%, at a median 0.41 of the
+- In all 46 archived runs that reach 50% test accuracy, the Fourier IPR has already risen 25%, at a median 0.38 of the
   time to 50% (range 0.07–0.56; the earliest warnings, relative to grokking, are the slow runs near the
   boundary). So it is a reliable *lead* signal. But it also rises in 12 runs that do not grok within their
   budget (all at α ≤ 0.5 or γ ≤ 0.75): on its own it gives [false alarms](DEFINITIONS.md#def-false-alarm) near the boundary.
@@ -128,7 +128,7 @@ $$\text{leakage}=\frac{\mathrm{mean}_{k\ge2}[m_k(0)-m_k(T)]}{m_1(0)-m_1(T)},\qqu
    misalignment should be measured with the kernel of the parameters being fine-tuned (cf. rank-1 LoRA
    adapters inducing [emergent misalignment](DEFINITIONS.md#def-emergent-misalignment) in LLMs).
 5. **[Entangled](DEFINITIONS.md#def-entangled-domains) domain signal** (domains shift the content instead of a clean coordinate) raises leakage
-   (γ = 1: 0.41 → 0.62) but stays under the kernel prediction; caveat: pretraining learned the capability
+   (r = 2, γ = 1, two-seed mean 0.41 → 0.67) but stays under the kernel prediction; caveat: pretraining learned the capability
    poorly in this variant (capability error 0.65–0.85), so it needs more data or [width](DEFINITIONS.md#def-width). **Mixing** 20 aligned
    points per other domain cuts leakage to ≈ 0.15 with capability intact. **Eight domains** change nothing.
 6. **Width:** leakage is flat from N = 256 to 2048 within seed noise, so N = 512 is near the mean-field limit.
