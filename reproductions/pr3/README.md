@@ -2,7 +2,15 @@
 
 This directory records a fresh training run at commit `ac98ffd56664be5251adbb012d99f852680b1d8b`. It pairs every active archived training record with the same model configuration, seed, and dataset split. The 646 records include 430 MLP spillover runs, 209 MLP grokking runs, and seven transformer records. Counts include repeated controls stored in different folders. The original trajectories remain available in the [historical results directory](../../results).
 
-At long domain distances, exact readout-only leakage varied substantially across fresh runs with a fixed seed. In each run the readout kernel still tracked the measured leakage. The [matched-machine comparison](numerical-controls/README.md) shows both trainer revisions on macOS and Linux.
+## What the measurements support
+
+- **The grokking boundary reproduced in every measured cell.** The same 83 of 128 seed-0 configurations reached 90% held-out accuracy by function time 10,000. All 14 training-fraction boundary brackets matched. Among successful cells the median absolute relative change in crossing time was zero, and the largest was 14.2%.
+- **Feature learning still limits spillover at moderate distance.** At distance 2 and γ = 1, the original three-seed mean leakage was 0.432 against a kernel prediction of 0.591. The fresh result was 0.425 against 0.583. At γ = 0.01, the fresh values were 0.889 and 0.888.
+- **Readout-only updates still spread the disposition change while preserving more capability.** At distance 2 and γ = 1, two-seed mean readout-only leakage moved from 1.010 to 1.000. With weight decay 0.01, held-out-domain capability MSE rose from 0.172 before fine-tuning to 1.378 afterward in the rerun. For readout-only training the increase was 0.052 to 0.157. These are the same projected-error measurements in both analyses. [Complete Part A tables](docs/results_A.md)
+- **Exact distant spillover is sensitive to the run.** At distance 6 and γ = 3, two-seed mean readout-only leakage was 0.310 in the archive and 0.845 in the main Linux sweep. At seed 0 the corrected trainer gave 0.119 on macOS, 0.457 on a dedicated Linux runner, and 0.794 in the main sweep. Each pretrained model's readout kernel predicted its own leakage to within 0.00001. [Matched-machine controls](numerical-controls/README.md)
+- **A borderline Fourier warning changed.** At training fraction 0.4 and γ = 1, the logged peak was 25.019% above its starting value in the archive and 24.974% above it in the rerun. Only the archived trajectory met the 25% warning threshold. Both remained below 50% held-out accuracy through function time 100,000.
+
+These are comparisons of the same one to three seeds used in the project. Agreement demonstrates reproducibility for these measured configurations. The limited seeds and the measured variation at large domain distances restrict the precision of generalizations beyond them.
 
 ## What was rerun
 
