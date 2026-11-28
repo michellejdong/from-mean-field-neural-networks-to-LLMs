@@ -10,6 +10,10 @@ This directory records a fresh training run at commit `ac98ffd56664be5251adbb012
 - **Exact distant spillover is sensitive to the run.** At distance 6 and γ = 3, two-seed mean readout-only leakage was 0.310 in the archive and 0.845 in the main Linux sweep. At seed 0 the corrected trainer gave 0.119 on macOS, 0.457 on a dedicated Linux runner, and 0.794 in the main sweep. Each pretrained model's readout kernel predicted its own leakage to within 0.00001. [Matched-machine controls](numerical-controls/README.md)
 - **A borderline Fourier warning changed.** At training fraction 0.4 and γ = 1, the logged peak was 25.019% above its starting value in the archive and 24.974% above it in the rerun. Only the archived trajectory met the 25% warning threshold. Both remained below 50% held-out accuracy through function time 100,000.
 
+The secondary controls also reproduced their main patterns. At γ = 1 and distance 2, mixing 20 aligned examples from each untouched domain gave mean leakage 0.145 originally and 0.146 in the rerun. Entangled domains gave 0.675 and 0.677. At γ = 3 and distance 2, the fraction of neurons effectively contributing to the change, measured by the participation ratio, averaged 0.032 in both sweeps.
+
+For the four low-richness transformer experiments, the largest absolute change in measured leakage was under 0.00005. The one rich transformer case moved from 1.080 to 1.095. The small modular-addition transformer pilot again peaked at 3.1% held-out accuracy. These transformer measurements use one seed.
+
 These are comparisons of the same one to three seeds used in the project. Agreement demonstrates reproducibility for these measured configurations. The limited seeds and the measured variation at large domain distances restrict the precision of generalizations beyond them.
 
 ## What was rerun
