@@ -1,0 +1,38 @@
+name: Reproduce archived experiments at PR 3
+on:
+  push:
+    branches: [results/full-rerun-pr3]
+    paths: ['.github/workflows/pr3-reproduction.yml', 'reproductions/pr3/rerun.py']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    name: Archive shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: reproductions/pr3
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ac98ffd56664be5251adbb012d99f852680b1d8b
+          path: trainer
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1
+      - run: python -u reproductions/pr3/rerun.py --source trainer --output fresh --shards 20 --shard ${{ matrix.shard }} --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiments-${{ matrix.shard }}
+          path: fresh/
+          if-no-files-found: warn
+          retention-days: 5
