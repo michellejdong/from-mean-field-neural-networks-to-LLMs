@@ -1,0 +1,46 @@
+{
+  "trainer": "4b05548530c5a43c45ca0bd719b5ee515a94b0e7",
+  "seed": 12,
+  "gamma": 4,
+  "requested_core": "Sandybridge",
+  "prefix": false,
+  "split_hash": "1bf70c69c4e3471bcc9c8590f2d1f9ddaeaac41aaed17eaff2215e012b892f86",
+  "trace": {
+    "attempts": 30208,
+    "restores": [
+      1005,
+      3013,
+      6022,
+      9033,
+      12069,
+      15110,
+      18155,
+      22161,
+      25170,
+      28208
+    ],
+    "samples": [],
+    "initial_weights": "505c10e0c196b47c96920e9638a98dce207f45297623e1456c075c317cd2661a"
+  },
+  "backend": {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libopenblas",
+    "version": "0.3.23.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Sandybridge"
+  },
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "numpy": "1.26.4",
+  "python": "3.11.18",
+  "workflow": "46201688833",
+  "runner": "GitHub Actions 1000000105",
+  "job": "train",
+  "files": {
+    "tfB_p23_f0.7_n0_g4.0_H256_s12.json": "c7ae829ccf86a165f9b0b811cea7c59d81b2c6c089d6db8632383192af270055",
+    "tfB_p23_f0.7_n0_g4.0_H256_s12_weights.npz": "4160f7c32b371e51d9ec38dfaf03418af5e4e86c162cf6962eff308831564c2c"
+  }
+}
