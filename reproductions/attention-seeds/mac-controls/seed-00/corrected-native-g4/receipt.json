@@ -1,0 +1,90 @@
+{
+  "trainer": "4b05548530c5a43c45ca0bd719b5ee515a94b0e7",
+  "seed": 0,
+  "gamma": 4,
+  "requested_core": "native",
+  "prefix": false,
+  "split_hash": "0615372d66f6591cef22a9c6bb040e2dfcdf5c65ad8bdba02ab72881dabd0096",
+  "trace": {
+    "attempts": 30423,
+    "restores": [
+      216,
+      2222,
+      4232,
+      7242,
+      10254,
+      13291,
+      16332,
+      20339,
+      23348,
+      26383,
+      29423
+    ],
+    "samples": [
+      {
+        "attempt": 1,
+        "eta": 0.1,
+        "loss": 0.5,
+        "weights": "49999a7115fe5a7a6172f362e48e075e069bb03940d51277eb00c3e3d25e305a"
+      },
+      {
+        "attempt": 2,
+        "eta": 0.1,
+        "loss": 0.4880094373548353,
+        "weights": "e8cffecb5483598e68516e1ba796bc57141489ec2a6d917e2bff7c3debb2e797"
+      },
+      {
+        "attempt": 10,
+        "eta": 0.1,
+        "loss": 0.4735942943676098,
+        "weights": "2b310dda72a3171dbf3da75cf8164a75c1839b983b3dd6b5a98f9568b2ff0355"
+      },
+      {
+        "attempt": 100,
+        "eta": 0.1,
+        "loss": 0.3920173438819679,
+        "weights": "ab3dd73cc9276f71f7ddb8be70a522fef550f323ad6411c5f7aeb0ead049b58f"
+      },
+      {
+        "attempt": 500,
+        "eta": 0.05,
+        "loss": 0.23342225358292862,
+        "weights": "541777be054201e03d0bd4a544c527d9caefd4bbfba4d7fb0e84e4645685db04"
+      },
+      {
+        "attempt": 1000,
+        "eta": 0.05,
+        "loss": 0.04028537853344067,
+        "weights": "873c27ed3f582b6386710f2fa4a5d162fbb3a7bdd0d0415804c728391b54a1a8"
+      },
+      {
+        "attempt": 2000,
+        "eta": 0.0625,
+        "loss": 0.011756826091457057,
+        "weights": "54d646808473053c24854a5138ccd0d10076a151d56529ebe5c4896e4b4d7fd4"
+      }
+    ],
+    "initial_weights": "28a206c084601c32993d26fee5fb5ce5e1d3af959835b576c7956f6b7cdefd46"
+  },
+  "backend": {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libopenblas",
+    "version": "0.3.21",
+    "threading_layer": "pthreads",
+    "architecture": "armv8"
+  },
+  "machine": "arm64",
+  "cpu": "arm",
+  "platform": "macOS-15.8.2-arm64-arm-64bit",
+  "numpy": "1.26.4",
+  "python": "3.12.7",
+  "workflow": null,
+  "runner": null,
+  "job": null,
+  "files": {
+    "tfB_p23_f0.7_n0_g4.0_H256_s0.json": "c4cd50e584229e2b61037cf83915e0eb88d5a238c9c8b1320f1ec20e73f8e842",
+    "tfB_p23_f0.7_n0_g4.0_H256_s0_weights.npz": "7dae61806777919798b1e37197bcb73acbcec67cf7b8807f757db429528c8d5c"
+  }
+}
