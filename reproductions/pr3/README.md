@@ -2,6 +2,8 @@
 
 This directory records a fresh training run at commit `ac98ffd56664be5251adbb012d99f852680b1d8b`. It pairs every active archived training record with the same model configuration, seed, and dataset split. The 646 records include 430 MLP spillover runs, 209 MLP grokking runs, and seven transformer records. Counts include repeated controls stored in different folders. The original trajectories remain available in the [historical results directory](../../results).
 
+At long domain distances, exact readout-only leakage varied substantially across fresh runs with a fixed seed. In each run the readout kernel still tracked the measured leakage. The [matched-machine comparison](numerical-controls/README.md) shows both trainer revisions on macOS and Linux.
+
 ## What was rerun
 
 The archive contains 14 active experiment folders. Two other folders contain ten records explicitly labeled superseded. The wider grids described in the project README (192 spillover configurations and 62 grokking configurations) have no archived sweep to pair with this experiment.
