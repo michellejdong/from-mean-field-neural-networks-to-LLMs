@@ -17,7 +17,7 @@ The network uses NumPy with explicit gradients: one training step *is* one Euler
 
 The [PR #3 reproduction](reproductions/pr3/README.md) compares 646 fresh training runs with their archived results.
 
-The [transformer extension](docs/TRANSFORMERS.md) analyzes 54 archived runs across three models, including 49 added in the second archive. [Run tables and figures](docs/results_transformers.md)
+The [transformer extension](docs/TRANSFORMERS.md) analyzes 54 archived runs across three models, including 49 added in the second archive. [Run tables and figures](docs/results_transformers.md) · [Fresh rerun of the 49 additions](reproductions/transformers49/README.md)
 
 ## Core equations
 

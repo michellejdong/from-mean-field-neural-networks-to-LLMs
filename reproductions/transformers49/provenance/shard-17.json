@@ -1,0 +1,25 @@
+{
+  "trainer": "1fb17c849c2b496b3f1d579a202b532f9f379384",
+  "shard": 17,
+  "shards": 20,
+  "workers": 3,
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "github_run": "46194686397",
+  "github_attempt": "1",
+  "results": [
+    {
+      "path": "results/icl/icl_plain_g0.01_r3.0_N256_s0.json",
+      "seconds": 575.043,
+      "sha256": "f70090c805b7bd228af61794948f4f68a85af9af7915383fed31836de49c4ccd"
+    },
+    {
+      "path": "results/tf_A/tfA_g1.0_r2.0_ff0_H128_s0.json",
+      "seconds": 375.504,
+      "sha256": "bc226696feba7833bdf12b29eda10c1501a130d9a2179aec7c4ddb27a5ec55ef"
+    }
+  ]
+}

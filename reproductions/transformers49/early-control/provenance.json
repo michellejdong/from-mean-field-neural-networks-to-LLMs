@@ -1,0 +1,24 @@
+{
+  "case": "results/tf_B/tfB_p23_f0.7_n0_g4.0_H256_s0.json",
+  "tau_max": 100,
+  "platform": "macOS-15.8.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.7",
+  "numpy": "1.26.4",
+  "runs": {
+    "original": {
+      "trainer": "393949113334363236b397b833ca9958e729e8fa",
+      "sha256": "6eaee6836d123d5cb9aa0c1416db04fc53bff2107c251c198b60733d1e769bd8",
+      "checkpoint_sha256": "211c166b03d4f277d374dd9bdb99629f800924df94f8bb96bc0a27f749743e5b",
+      "endpoint_correct": 124,
+      "test_count": 159
+    },
+    "corrected": {
+      "trainer": "1fb17c849c2b496b3f1d579a202b532f9f379384",
+      "sha256": "edb091debd1251f10ae1cc227fc9f7e032a1972f377decea43ca764683873681",
+      "checkpoint_sha256": "d9d08c97f4c5ddc980de87b1f9d67c15522d9876a2ea3af2ef0affe7ba9061f7",
+      "endpoint_correct": 123,
+      "test_count": 159
+    }
+  }
+}

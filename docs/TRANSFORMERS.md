@@ -10,6 +10,8 @@ model) with the γ dial; Option 2, MLP [neurons](DEFINITIONS.md#def-neuron) as p
 
 The second archive adds 49 training records to the five Option 1 Part A runs already present. The tables below use these 54 saved runs. The [646-run reproduction](../reproductions/pr3/README.md) covers the earlier experiment set. Its fresh trajectories and comparisons are available alongside these historical measurements.
 
+The [49-run reproduction](../reproductions/transformers49/README.md) revises two numbers in the historical results below. At γ = 4, the head-based model’s final test accuracy fell from 76.1% to 66.7%, below the fresh γ = 2 run at 71.1%. At γ = 3 and r = 6, attention leakage moved from 0.401 to 0.353 and the frozen-kernel prediction from 0.753 to 0.437. The in-context reduction in leakage at γ = 1 and r = 3 reproduced to three decimal places.
+
 ## Option 1: mean-field attention (heads are the particles)
 
 **Model** (`mfsafety/attention.py`). Each head h has query and key matrices Q_h, K_h (d × D, d = 4), a value
