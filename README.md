@@ -19,6 +19,102 @@ The [PR #3 reproduction](reproductions/pr3/README.md) compares 646 fresh trainin
 
 The [transformer extension](docs/TRANSFORMERS.md) analyzes 54 archived runs across three models, including 49 added in the second archive. [Run tables and figures](docs/results_transformers.md) · [Fresh rerun of the 49 additions](reproductions/transformers49/README.md) · [Paired γ = 2 and γ = 4 seed study](reproductions/attention-seeds/README.md)
 
+## Project goals
+
+1. **Measure when generalization arrives.** Use modular addition to follow a network from fitting the training pairs to predicting held-out pairs. Vary the training fraction, richness, modulus, and depth, then record when accuracy, score loss, and Fourier concentration change.
+2. **Measure how a narrow fine-tune spreads.** In the disposition world, flip the shared behavioral target on one domain and measure how much the same behavior changes on the other domains. Compare the measurements with the tangent kernel frozen at the pretrained weights.
+3. **Check which patterns carry over to attention.** Repeat the questions in small transformer and in-context models. Track capability and disposition separately, and keep the training settings and recorded observation windows with each result. [Experimental setup](docs/EXPERIMENTS.md) · [Transformer models](docs/TRANSFORMERS.md)
+
+## Project outline
+
+| Start here | What you can follow |
+| --- | --- |
+| [Interactive tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/) | Start with Outline, work through Content, and use Results to inspect individual training curves. |
+| [Setup](docs/SETUP.md) and [key definitions](#key-definitions) | Read the two tasks, the model, and the measurements before looking at the curves. |
+| [Mean-field theory](docs/THEORY.md) and [core equations](#core-equations) | Follow the network, particle flow, tangent kernel, and lazy-limit prediction. |
+| [Results at a glance](#results-at-a-glance) | Compare the richness map, prime and composite clocks, depth, spillover, and transformer experiments. |
+| [Reproduce](#reproduce) and [experiment archives](#experiment-archives) | Run one example or load the exact logs, weights, and checksums for a study. |
+| [Full report outline](docs/OUTLINE.md) and [references](docs/REFERENCES.md) | Follow the longer research argument and its sources. |
+
+## Key definitions
+
+| Term | Meaning in these experiments |
+| --- | --- |
+| Modulus $p$ | The number of positions on the clock. A run predicts $(a+b)\bmod p$ for ordered pairs $(a,b)$. There are $p^2$ pairs and $p$ possible labels. |
+| Training fraction $\alpha$ | The target share of ordered pairs used for fitting. The seeded permutation is split after `round(α × p²)` entries, and the remaining pairs are held out. |
+| Paired initialization | In the two-map model, two neurons start with the same input weights and opposite readouts. Their contributions cancel at initialization. The depth pilot preserves the paired readout construction. [Definition](docs/DEFINITIONS.md#def-symmetric-initialization) |
+| Richness $\gamma$ | Sets the relative speed of feature movement. In the two-layer model it enters both the readout scale $1/(\gamma N)$ and the particle update. The long trainer also uses it in the initial step-size rule. [Definition](docs/DEFINITIONS.md#def-richness) |
+| Function time $\tau$ | The sum of retained step sizes $\eta$. A stability rollback restores both the weights and their clock. With adaptive $\eta$, two runs can reach the same $\tau$ after different numbers of updates. [Definition](docs/DEFINITIONS.md#def-function-time) |
+| Held-out accuracy and score loss | Accuracy counts examples whose largest score selects the right label. Score loss sums squared differences from the one-hot target over all classes, averages across examples, and divides by two. |
+| Grokking and $\tau_{90}$ | Grokking is delayed generalization after the training data are already fit. $\tau_{90}$ records the first retained checkpoint with at least 90% held-out accuracy. Read it alongside the training milestone and the actual window. [Definition](docs/DEFINITIONS.md#def-grokking) |
+| Fourier IPR | The inverse participation ratio measures how concentrated the nonconstant Fourier power of the input weights is. A few frequencies can grow before held-out accuracy improves. The same rise can occur in runs that stay below the accuracy target. [Definition](docs/DEFINITIONS.md#def-fourier-ipr) |
+| Depth and width | Depth counts learned maps, including the linear readout. Width gives the number of units in each hidden layer. The comparable-depth pilot uses 512 units for two maps, 224 × 224 for three, and 172 × 172 × 172 for four. |
+| Tangent kernel $K$ | Measures how a gradient update on one input changes the output on another. The frozen-kernel prediction evaluates this using the pretrained geometry. [Definition](docs/DEFINITIONS.md#def-tangent-kernel) |
+| Disposition and leakage | The disposition score measures the shared modeled behavior after accounting for the domain skill. Leakage compares the mean drop in that score on untouched domains with the drop on the fine-tuned domain. [Definition](docs/DEFINITIONS.md#def-leakage) |
+
+### One clock run, step by step
+
+Take $p=59$, $\alpha=0.40$, $\gamma=4$, and seed 0. The pair $(52,13)$ has label 6 because 65 wraps to 6 on the clock. The split has 1,392 training pairs and 2,089 held-out pairs. The 90% held-out threshold therefore requires 1,881 correct predictions at a retained checkpoint. The run reached 90% held out at $\tau\approx 1{,}371.39$ and ended at 100% held-out accuracy. Function time records its accepted step sizes. The terminal time $\tau\approx 4{,}114.28$ comes from the scheduled post-crossing stop. [Raw-history manifest and matched context](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/957dff6569f699798b37e1d394b8eb9621d44e88/results/modulus-comparison/larger-neighbors/REPORT.md)
+
+Fourier features can represent the clock rule because the characters $\chi_k(a)=e^{2\pi i k a/p}$ satisfy $\chi_k(a)\chi_k(b)=\chi_k((a+b)\bmod p)$ for every integer $k$. Pairwise products can also be formed from squares using $2uv=(u+v)^2-u^2-v^2$. This gives a way to connect the square activation to the appearance of Fourier structure in the input weights. [Modular addition and the network](docs/SETUP.md) · [Derivations](docs/DERIVATIONS.md)
+
+### Reading the comparisons
+
+For two runs with different saved lengths, compare their curves up to the shorter endpoint. Use the last retained point at or before that shared boundary for accuracy and loss. A first threshold crossing uses the actual saved checkpoint, and the original histories retain the full available observations. The depth reports also test for a sustained intermediate plateau using at least three consecutive post-fit checkpoints between 25% and below 90%, spanning at least 100 $\tau$ with at most five percentage points of spread. [Matched depth methods](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/README.md)
+
+The clock and deeper-network comparisons describe the documented seed-0 splits and training budgets. Loss can fall as predictions become closer to their targets even when the winning classes and accuracy stay fixed. The run tables report both measures and the exact retained horizons.
+
+## Results at a glance
+
+### Modular addition and the richness map
+
+The modulo-59 map varies training fraction and richness at width 512. The original grid had 12 unfinished cells. Those cells and three additional richness columns bring the verified map to 182 settings. The phase map labels each cell by its first saved 90% held-out checkpoint or its observed coverage through the classification cutoff. [Expanded map and exact archive](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md)
+
+![Expanded modulo-59 phase map by training fraction and richness](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/figures/B_map.png)
+
+### Prime and composite clocks
+
+The clock comparisons fix seed, width, and target training fraction within each study. In the larger 59/60 through 83/84 study at $\gamma=4$, all eight clocks reached 90% held out. At $\gamma=1.25$, modulo 72 crossed and ended at 98.81%, while modulo 71 ended at 85.59% at the same $\tau=10{,}000$ cutoff. Modulo 54 at $\gamma=10$ was the only one of 16 settings to reach 90% in the 47/48 and 53/54 study. The prime/composite comparison changes clock size, the number of classes and examples, and the number of parameters. [Larger-neighbor results](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/957dff6569f699798b37e1d394b8eb9621d44e88/results/modulus-comparison/larger-neighbors/REPORT.md) · [47/48 and 53/54 at four richness values](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/REPORT.md)
+
+![Observed 90% held-out crossing times for six paired clock comparisons at two richnesses](figures/verified-neighbor-thresholds.png)
+
+The plot uses the first post-update 90% held-out checkpoint inside each matched pair window. An open marker with an upward tick shows an unobserved crossing through that pair's actual shared boundary. [Underlying pair results](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/pair-comparison.csv) · [Underlying larger-clock results](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/957dff6569f699798b37e1d394b8eb9621d44e88/results/modulus-comparison/larger-neighbors/pair-comparison.csv)
+
+### Comparing learned-map depths
+
+At 80% and 90% training, all six archived two-map references at $\gamma=0.75,2,5$ reached 90% held-out accuracy, and each ended at 100%. The twelve three- and four-map runs reached 99% training accuracy inside the corresponding shared windows. Their highest held-out accuracy strictly after fitting across their full saved windows was 2.59%. The longer 90%-training comparison at $\gamma=5$ used a shared cutoff of $\tau=10{,}000$. The last observed held-out accuracies were 100.00%, 0.29%, and 0.86% for two, three, and four maps. The two-map run reached 90% held out at $\tau\approx 38.32$. [High-fraction comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/REPORT.md) · [Longer depth comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/REPORT.md)
+
+![Training and held-out accuracy for two, three, and four learned maps over the longer shared window](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/figures/accuracy.png)
+
+![Training and held-out loss for two, three, and four learned maps over the longer shared window](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/figures/loss.png)
+
+### Disposition-world leakage
+
+The toy task gives each domain a separate skill term and all domains a shared disposition direction. Fine-tuning flips the disposition labels on domain 1. At domain distance $r=6$, measured leakage was 0.60 at $\gamma=0.01$, matching the frozen-kernel prediction to the table's precision. At $\gamma=3$, the measured value was 0.05 and the prediction was 0.13. The report gives the seed variation, restore conditions, and width checks. [Part A results](docs/results_A.md)
+
+![Leakage versus domain separation with a frozen-kernel comparison](figures/A_leakage_vs_r.png)
+
+### Transformer and in-context checks
+
+The transformer extension compares mean-field attention, a standard one-layer transformer, and an in-context learner. In the ten archived zero-decay modular-addition transformer runs summarized in the transformer report, the first recorded 90% held-out crossing was unobserved. The attention model's best final held-out accuracy was 76.1%. Its figure shows the split's swapped-pair coverage alongside accuracy and Fourier concentration. [Transformer models and hypotheses](docs/TRANSFORMERS.md) · [Transformer results](docs/results_transformers.md)
+
+![Training and held-out trajectories for modular addition with mean-field attention](figures/T_B_grokking.png)
+
+## Experiment archives
+
+| Study | What to open |
+| --- | --- |
+| Wide modulo-59 richness grid | [Reproduction notes and summary](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) |
+| Moduli 5–15 and primes through 59 | [Sweep report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/db8c38f86829c894b9c786d86cdbf989d0f609d9/results/modulus-comparison/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/db8c38f86829c894b9c786d86cdbf989d0f609d9/results/modulus-comparison/manifest.csv) |
+| Two richnesses on 23/24, 31/32, 37/38, and 41/42 | [Pair report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/287082a08c9b07008be4c1c571c54f60bbffcd80/results/modulus-comparison/adjacent-pairs/REPORT.md) |
+| Two richnesses on 59/60, 61/62, 71/72, and 83/84 | [Pair report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/957dff6569f699798b37e1d394b8eb9621d44e88/results/modulus-comparison/larger-neighbors/REPORT.md) |
+| Four richnesses on 47/48 and 53/54 | [Report and coverage](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/manifest.csv) |
+| Two, three, and four learned maps at 40–70% training | [Matched-depth report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fd42bdc0b3ecc9438ccd597ee72ba7cae78bd73c/results/depth-pilot/matched-depth/REPORT.md) |
+| Depth at 80% and 90% training | [Report and reversed-pair check](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/REPORT.md) |
+| Longer depth comparison at 90% and $\gamma=5$ | [Report and continuation checks](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/manifest.csv) |
+
+The run manifests record the actual saved endpoint and the SHA-256 of each history and checkpoint. Raw JSON gives the sampled time, step size, train and held-out accuracy and loss, and Fourier IPR for the modular-addition runs. The weight bundles hold the final maps. Pair and depth tables give the thresholds and comparison windows used in the summaries. [Archive conventions](docs/EXPERIMENTS.md#reading-the-archived-runs)
+
 ## Core equations
 
 The short version, as plain text:
@@ -149,7 +245,7 @@ python scripts/build_site.py       # site/index.html (run `npm install katex` in
 
 Set `--workers` to the number of performance cores.
 
-## Next runs on a laptop (not done in the cloud workspace)
+## Long-run recipes from the original project
 
 ```bash
 # missing low-data runs to tau = 1e5
@@ -191,8 +287,9 @@ python scripts/plot_long.py
 | `docs/` | Plan, theory tutorial, definitions, setup, mean-field dictionary, mean-field theories compared, derivations, FAQ, result tables (`docs/README.md` lists them) |
 | `CHANGELOG.md` | Lab notebook: every pilot, fix and run |
 
-Every result file is JSON (config + full log); `*_weights.npz` holds final weights so runs can be resumed;
-`*_neurons.npz` (Part A) holds pre/post fine-tuning weights in float16 and the per-neuron change matrix D.
+Raw run histories are JSON with the configuration and logged observations. `*_weights.npz` holds final weights.
+For Part A, `*_neurons.npz` holds pre- and post-fine-tuning weights in float16 and the per-neuron change matrix D.
+The newer CSV manifests link the exact histories, checkpoint files, and hashes.
 
 ## Conventions
 
