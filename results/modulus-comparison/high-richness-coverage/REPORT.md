@@ -4,8 +4,8 @@ The sweep covers the 37 previously measured moduli and adds the first measuremen
 
 | Richness γ | New | Original archive | Pending |
 | --- | --- | --- | --- |
-| 5 | 0 | 16 | 25 |
-| 10 | 11 | 4 | 26 |
+| 5 | 2 | 16 | 23 |
+| 10 | 14 | 4 | 23 |
 
 ![First held-out 90% crossings and measured endpoints for gamma 5 and gamma 10](thresholds.png)
 
@@ -13,6 +13,8 @@ The sweep covers the 37 previously measured moduli and adds the first measuremen
 
 | Modulus | γ | Type | Native endpoint τ | First held-out τ90 | Peak held out | Final held out | Final held-out loss |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 55 | 5 | composite | 4,391.23 | 1,463.71 | 96.75% | 94.33% | 0.4491 |
+| 60 | 5 | composite | 1,959.61 | 653.13 | 100.00% | 100.00% | 0.1431 |
 | 5 | 10 | prime | 2,025.18 | — | 0.00% | 0.00% | 0.7696 |
 | 6 | 10 | composite | 10,000.00 | — | 0.00% | 0.00% | 0.6595 |
 | 7 | 10 | prime | 10,000.00 | — | 0.00% | 0.00% | 0.7033 |
@@ -24,6 +26,11 @@ The sweep covers the 37 previously measured moduli and adds the first measuremen
 | 13 | 10 | prime | 10,000.00 | — | 1.98% | 0.00% | 0.7039 |
 | 14 | 10 | composite | 10,000.00 | — | 5.08% | 0.00% | 0.7149 |
 | 15 | 10 | composite | 10,000.00 | — | 5.93% | 0.00% | 0.7132 |
+| 55 | 10 | composite | 582.81 | 194.25 | 99.94% | 99.94% | 0.284 |
+| 56 | 10 | composite | 617.50 | 205.81 | 99.95% | 99.95% | 0.2654 |
+| 59 | 10 | prime | 308.91 | 102.95 | 100.00% | 100.00% | 0.2792 |
+
+![Held-out accuracy and Fourier IPR for the new gamma-5 clocks](gamma-5-curves.png)
 
 ![Held-out accuracy and Fourier IPR for the new gamma-10 clocks](gamma-10-curves.png)
 
@@ -53,6 +60,32 @@ The sweep covers the 37 previously measured moduli and adds the first measuremen
 | 54 | 10 | composite | 734.30 | 244.75 | 100.00% | 100.00% | 0.1946 |
 
 The original histories link to the midrange and small-clock reports. The audit recovered the original wide-sweep modulo-59, γ = 5 record through **τ = 2,933.00**, where it had 100% held-out accuracy. A separate reproduction at the same setting remains linked as an alternate source. [Original midrange report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/REPORT.md) · [Original small-clock study](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/tree/eb7ed83de71d42187d094a3c27c5e81faa52f305/results/small-clock-extension) · [Alternate source](alternate-sources.json)
+
+## Comparing richness within one clock
+
+For a modulus with both settings available, its shared cutoff is the earlier of the two saved endpoints. Each value comes from the last checkpoint at or before that cutoff. The CSV includes each observation time, held-out accuracy and loss, Fourier IPR, and first held-out 90% crossing within the same window. [Matched clock measurements](matched-pairs.csv)
+
+| Modulus | Shared τ | Last τ at γ = 5 | Last τ at γ = 10 | Held out at γ = 5 | Held out at γ = 10 |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 2,025.18 | 1,951.02 | 2,025.18 | 0.00% | 0.00% |
+| 6 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 7 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 8 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 9 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 10 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 11 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 12 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 13 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 14 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 15 | 10,000.00 | 10,000.00 | 10,000.00 | 0.00% | 0.00% |
+| 47 | 10,000.00 | 10,000.00 | 10,000.00 | 8.15% | 44.83% |
+| 48 | 10,000.00 | 10,000.00 | 10,000.00 | 27.93% | 59.70% |
+| 53 | 10,000.00 | 10,000.00 | 10,000.00 | 33.35% | 81.84% |
+| 54 | 734.30 | 732.97 | 734.30 | 40.06% | 100.00% |
+| 55 | 582.81 | 582.00 | 582.81 | 27.99% | 99.94% |
+| 59 | 308.91 | 308.50 | 308.91 | 30.64% | 100.00% |
+
+![Differences in held-out accuracy, loss, and Fourier IPR inside each clock’s shared window](matched-pairs.png)
 
 ## Observation rules
 
