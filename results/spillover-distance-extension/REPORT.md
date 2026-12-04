@@ -1,13 +1,13 @@
 # Fine-tuning spillover at wider topic separations
 
-This extension uses the original disposition-world recipes at r = 5, 7, and 8. It contains 60 new two-layer runs and 3 new attention runs. The paired references at r = 4 and 6 come from the original archived sweep. [Run manifest](manifest.csv) · [Original references](references.csv) · [Per-run comparisons](comparison.csv) · [Per-topic measurements](topics.csv) · [Import index](import.json)
+This extension uses the original disposition-world recipes at r = 5, 7, and 8. It contains 86 new two-layer runs and 7 new attention runs. The paired references at r = 4 and 6 come from the original archived sweep. [Run manifest](manifest.csv) · [Original references](references.csv) · [Per-run comparisons](comparison.csv) · [Per-topic measurements](topics.csv) · [Import index](import.json)
 
 | Model | r = 5 | r = 7 | r = 8 | Verified |
 | --- | --- | --- | --- | --- |
-| two-layer | 42 | 13 | 5 | 60 |
-| attention | 3 | 0 | 0 | 3 |
+| two-layer | 42 | 39 | 5 | 86 |
+| attention | 5 | 2 | 0 | 7 |
 
-The availability index records 78 pending settings against the planned sets of 126 two-layer and 15 attention-head runs. [Availability index](availability.json)
+The availability index records 48 pending settings against the planned sets of 126 two-layer and 15 attention-head runs. [Availability index](availability.json)
 
 ## How separation enters the input
 
@@ -26,9 +26,11 @@ Each table entry gives measured leakage / the frozen-kernel prediction. Leakage 
 | two-layer | 0.3 | 0.232 / 0.540 | 0.189 / 0.497 | 0.168 / 0.491 | 0.172 / 0.498 | 0.178 / 0.498 |
 | two-layer | 1 | 0.183 / 0.356 | 0.143 / 0.455 | 0.101 / 0.476 | 0.082 / 0.549 | 0.033 / 0.602 |
 | two-layer | 3 | 0.099 / 0.196 | 0.044 / 0.211 | 0.042 / 0.113 | 0.022 / 0.197 | 0.031 / 0.196 |
-| attention | 0.01 | 0.561 / 0.569 | 0.500 / 0.513 | 0.493 / 0.501 | — | — |
-| attention | 0.1 | 0.530 / 0.544 | 0.436 / 0.450 | 0.361 / 0.392 | — | — |
+| attention | 0.01 | 0.561 / 0.569 | 0.500 / 0.513 | 0.493 / 0.501 | 0.471 / 0.452 | — |
+| attention | 0.1 | 0.530 / 0.544 | 0.436 / 0.450 | 0.361 / 0.392 | 0.325 / 0.350 | — |
 | attention | 0.3 | 0.330 / 0.362 | 0.310 / 0.311 | 0.184 / 0.247 | — | — |
+| attention | 1 | 0.367 / 0.424 | 0.280 / 0.293 | 0.179 / 0.207 | — | — |
+| attention | 3 | 0.550 / 0.780 | 0.493 / 0.501 | 0.401 / 0.753 | — | — |
 
 ![Seed-zero measured and frozen-kernel spillover by topic separation](matched-spillover.png)
 
