@@ -27,6 +27,12 @@ All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 pr
 
 [Protocol and archive](results/modulus-comparison/) · [Report and figures](results/modulus-comparison/REPORT.md) · [Editable run table](results/modulus-comparison/RUNS.md) · [Manifest and SHA-256 checksums](results/modulus-comparison/manifest.csv)
 
+## Three-layer pilot
+
+Modulo 59, target α = 0.40, seed 0, and zero weight decay were held fixed to compare the two-layer square-activation model with three learned maps and two square hidden layers. The parameter-count-nearby pilot uses 224 units in each hidden layer at γ = 1.25, 4.0, and 5.0, with the same bridge normalization across richnesses. The archived two-layer runs crossed 90% held out at τ ≈ 1,371 at γ = 4.0 and τ ≈ 978 at γ = 5.0. The three primary pilot runs had no 90% held-out crossing in the same window. All three primary pilots logged 100% train accuracy in that window. The primary shared window ends at τ ≈ 1,424.
+
+[Model and protocol](results/depth-pilot/README.md) · [Results and curves](results/depth-pilot/REPORT.md) · [Manifest and SHA-256 checksums](results/depth-pilot/manifest.csv)
+
 ## Core equations
 
 The short version, as plain text:

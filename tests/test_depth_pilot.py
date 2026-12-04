@@ -1,0 +1,91 @@
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from depth_pilot_metrics import saved_milestones
+from run_depth_pilot import ThreeLayerSquare, run
+from run_grokking_long import OneHotData
+from mfsafety.model import MeanFieldMLP
+from mfsafety.tasks import modular_addition
+
+
+class DepthPilotTests(unittest.TestCase):
+    def test_post_fit_metrics_use_saved_updates_and_window(self):
+        log = {
+            "step": [0, 1, 2, 3, 4, 5], "tau": [0, 10, 40, 95, 145, 200],
+            "acc_tr": [0, .99, 1, 1, 1, 1], "acc_te": [.40, .05, .27, .28, .29, .92],
+        }
+        summary = saved_milestones(log, 150)
+        self.assertEqual(summary["held_out_at_train_99"], .05)
+        self.assertEqual(summary["best_after_initialization"], .29)
+        self.assertEqual(summary["first_post_fit_25"], 40)
+        self.assertIsNone(summary["first_post_fit_90"])
+        self.assertEqual(summary["plateau"]["span"], 105)
+        self.assertEqual(saved_milestones(log, 200)["outcome"], "delayed high generalization")
+
+    def test_forward_and_gradients(self):
+        p, width, gamma = 5, 8, 1.25
+        sample = modular_addition(p, 0.4, seed=0)
+        data = OneHotData(sample, p)
+        model = ThreeLayerSquare(p, width, width, gamma, 0, dtype=np.float64)
+        reference = MeanFieldMLP(2 * p, width, p, gamma, act="quad", seed=0, dtype=np.float64)
+        np.testing.assert_array_equal(model.W, reference.W)
+        np.testing.assert_array_equal(model.A, reference.A)
+        np.testing.assert_allclose(model.forward(data.a_tr, data.b_tr)[-1], 0, atol=1e-14)
+
+        rng = np.random.default_rng(5)
+        for weights in model.parameters():
+            weights += 0.03 * rng.normal(size=weights.shape)
+
+        def dense_loss():
+            h1 = (sample["Xtr"] @ model.W.T) ** 2
+            h2 = (h1 @ model.U / np.sqrt(6 * width)) ** 2
+            scores = h2 @ model.A / (gamma * width)
+            return 0.5 * np.mean(np.sum((scores - sample["Ytr"]) ** 2, axis=1))
+
+        loss, gradients = model.loss_gradients(data)
+        self.assertAlmostEqual(loss, dense_loss(), places=12)
+        epsilon = 1e-6
+        for weights, gradient in zip(model.parameters(), gradients, strict=True):
+            direction = rng.normal(size=weights.shape)
+            shared = weights.copy()
+            weights[:] = shared + epsilon * direction
+            plus = dense_loss()
+            weights[:] = shared - epsilon * direction
+            minus = dense_loss()
+            weights[:] = shared
+            numerical = (plus - minus) / (2 * epsilon)
+            analytic = np.sum(gradient * direction) / (gamma * width)
+            self.assertAlmostEqual(numerical, analytic, places=7)
+
+    def test_update_and_time_limits_save_matching_checkpoint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for budget, horizon, reason, end, rollbacks in (
+                (1, 0.12, "update limit", 0.0, 1),
+                (8, 0.01, "time limit", 0.01, 0),
+            ):
+                with self.subTest(budget=budget):
+                    path = run(5, 0.4, 4.0, 0, 8, 8, horizon, budget, Path(directory) / str(budget))
+                    raw = path.read_text()
+                    record = json.loads(raw)
+                    self.assertEqual(record["stop_reason"], reason)
+                    self.assertEqual(record["config"]["parameter_count"], 8 * 10 + 8 * 8 + 8 * 5)
+                    self.assertLessEqual(record["attempted_updates"], budget)
+                    self.assertAlmostEqual(record["log"]["tau"][-1], end)
+                    self.assertEqual(record["rollbacks"], rollbacks)
+                    self.assertTrue(np.all(np.diff(record["log"]["tau"]) > 0))
+                    with np.load(path.with_name(path.stem + "_weights.npz"), allow_pickle=False) as weights:
+                        self.assertEqual(weights["record"].item(), raw)
+                        self.assertEqual(weights["W"].shape, (8, 10))
+                        self.assertEqual(weights["U"].shape, (8, 8))
+                        self.assertEqual(weights["A"].shape, (8, 5))
+
+
+if __name__ == "__main__":
+    unittest.main()
