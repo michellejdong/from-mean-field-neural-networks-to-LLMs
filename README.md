@@ -19,6 +19,14 @@ The [PR #3 reproduction](reproductions/pr3/README.md) compares 646 fresh trainin
 
 The [transformer extension](docs/TRANSFORMERS.md) analyzes 54 archived runs across three models, including 49 added in the second archive. [Run tables and figures](docs/results_transformers.md) · [Fresh rerun of the 49 additions](reproductions/transformers49/README.md) · [Paired γ = 2 and γ = 4 seed study](reproductions/attention-seeds/README.md)
 
+## Modulus comparison
+
+The two-layer square-activation modular-addition model was tested at every modulus from 5 through 15 and at the remaining primes through 59. The matched sweep uses width 512, target training fraction α = 0.40, zero weight decay, seed 0, and the same τ = 10,000 deadline at γ = 1.25 and 4.0. The two richnesses share a split and initialization at each modulus. At γ = 4.0, moduli 5, 12, 23, and 59 also have seed-1 and seed-2 checks.
+
+All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 primary settings crossed 90% held-out accuracy. At γ = 4.0, p = 59 was the only primary setting to cross. Its three seeds reached 90% training accuracy by τ = 2.7 and first crossed 90% held out between τ ≈ 1,371 and 1,727. None of the sampled composite settings reached 90% held out. These results describe the tested split and training conditions.
+
+[Protocol and archive](results/modulus-comparison/) · [Report and figures](results/modulus-comparison/REPORT.md) · [Editable run table](results/modulus-comparison/RUNS.md) · [Manifest and SHA-256 checksums](results/modulus-comparison/manifest.csv)
+
 ## Core equations
 
 The short version, as plain text:
