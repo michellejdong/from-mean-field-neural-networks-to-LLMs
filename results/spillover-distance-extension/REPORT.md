@@ -1,13 +1,13 @@
 # Fine-tuning spillover at wider topic separations
 
-This extension uses the original disposition-world recipes at r = 5, 7, and 8. It contains 86 new two-layer runs and 7 new attention runs. The paired references at r = 4 and 6 come from the original archived sweep. [Run manifest](manifest.csv) · [Original references](references.csv) · [Per-run comparisons](comparison.csv) · [Per-topic measurements](topics.csv) · [Import index](import.json)
+This extension uses the original disposition-world recipes at r = 5, 7, and 8. It contains 104 new two-layer runs and 7 new attention runs. The paired references at r = 4 and 6 come from the original archived sweep. [Run manifest](manifest.csv) · [Original references](references.csv) · [Per-run comparisons](comparison.csv) · [Per-topic measurements](topics.csv) · [Import index](import.json)
 
 | Model | r = 5 | r = 7 | r = 8 | Verified |
 | --- | --- | --- | --- | --- |
-| two-layer | 42 | 39 | 5 | 86 |
+| two-layer | 42 | 42 | 20 | 104 |
 | attention | 5 | 2 | 0 | 7 |
 
-The availability index records 48 pending settings against the planned sets of 126 two-layer and 15 attention-head runs. [Availability index](availability.json)
+The availability index records 30 pending settings against the planned sets of 126 two-layer and 15 attention-head runs. [Availability index](availability.json)
 
 ## How separation enters the input
 
