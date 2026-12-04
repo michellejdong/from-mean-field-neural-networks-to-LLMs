@@ -1,0 +1,98 @@
+diff --git a/scripts/tf_grokking.py b/scripts/tf_grokking.py
+index 4370e4f..bffc039 100644
+--- a/scripts/tf_grokking.py
++++ b/scripts/tf_grokking.py
+@@ -33,13 +33,39 @@ def run(a):
+     Xtr, Ytr, Xte = D["Xtr"].astype(dt), D["Ytr"].astype(dt), D["Xte"].astype(dt)
++    Yte = D["Yte"].astype(dt)
+     m = MeanFieldAttention(D["D"], a.H, a.p, a.gamma, d=a.d, act="quad", qk_scale=a.qk_scale, seed=a.seed, dtype=dt)
+     eta = min(a.eta_max, a.eta0 / max(1.0, a.gamma)); tau, step = 0.0, 0
+-    log = {k: [] for k in ("tau", "eta", "loss", "acc_tr", "acc_te", "ipr", "attn_ab", "wall")}
++    log = {k: [] for k in ("tau", "eta", "loss", "acc_tr", "acc_te", "ipr", "attn_ab", "wall",
++                           "step", "loss_te", "retained")}
+     next_log, t0 = 0.0, time.time(); ck = (m.params(), 0.0, 0); best = np.inf; t90 = None
++    attempts, rollbacks = 0, 0
++    stop_reason = "time limit"
++    os.makedirs(a.outdir, exist_ok=True)
++    fn = os.path.join(a.outdir, tag(a))
++    recovery = fn + ".resume.npz"
++    resume_events = []
++    if os.path.isfile(recovery):
++        with np.load(recovery, allow_pickle=False) as saved:
++            state = json.loads(saved["state"].item())
++            if state["config"] != vars(a) or state["step"] % 2000:
++                raise ValueError("continuation settings do not match the saved state")
++            m.set_params({k: saved[k] for k in ("Q", "K", "V", "A")})
++        tau, eta, step, best = (state[k] for k in ("tau", "eta", "step", "best"))
++        next_log, t90, log = (state[k] for k in ("next_log", "t90", "log"))
++        attempts, rollbacks = state["attempts"], state["rollbacks"]
++        t0 -= state["active_wall"]
++        ck = (m.params(), tau, step)
++        resume_events = state["resume_events"] + [dict(tau=tau, step=step)]
++        print(f"Resumed exact optimizer state at tau {tau:.9g}, accepted step {step}", flush=True)
++
++    def observe():
++        Ftr = m.forward(Xtr); Fte = m.forward(Xte)
++        al = m.attention(Xte[:256]); wts = np.abs(m.A).sum(1); ab = float((al[:, :2, :].sum(1) * wts).sum(1).mean() / wts.sum())
++        return dict(tau=tau, eta=eta, loss=float(0.5 * np.sum((Ftr - Ytr) ** 2) / len(Xtr)),
++                    acc_tr=float((Ftr.argmax(1) == D["ytr"]).mean()), acc_te=float((Fte.argmax(1) == D["yte"]).mean()),
++                    ipr=ipr_single(m.V, a.p), attn_ab=ab, wall=time.time() - t0,
++                    step=step, loss_te=float(0.5 * np.sum((Fte - Yte) ** 2) / len(Xte)), retained=True)
++
+     while tau < a.tau_max:
+         if tau >= next_log:
+-            Ftr = m.forward(Xtr); Fte = m.forward(Xte)
+-            al = m.attention(Xte[:256]); wts = np.abs(m.A).sum(1); ab = float((al[:, :2, :].sum(1) * wts).sum(1).mean() / wts.sum())
+-            vals = dict(tau=tau, eta=eta, loss=float(0.5 * np.sum((Ftr - Ytr) ** 2) / len(Xtr)),
+-                        acc_tr=float((Ftr.argmax(1) == D["ytr"]).mean()), acc_te=float((Fte.argmax(1) == D["yte"]).mean()),
+-                        ipr=ipr_single(m.V, a.p), attn_ab=ab, wall=time.time() - t0)
++            vals = observe()
+             for k, v in vals.items():
+@@ -51,10 +77,21 @@ def run(a):
+                 print(f"tau {tau:9.1f} eta {eta:.3f} loss {vals['loss']:.4f} tr {vals['acc_tr']:.3f} te {vals['acc_te']:.3f} "
+-                      f"ipr {vals['ipr']:.3f} attn_ab {ab:.2f}", flush=True)
++                      f"ipr {vals['ipr']:.3f} attn_ab {vals['attn_ab']:.2f}", flush=True)
+             if t90 is not None and tau >= a.stop_factor * max(t90, 1.0):
++                stop_reason = "three-times-90% stop"
+                 break
+             if vals["loss"] < 1e-7 or step >= a.max_steps:      # nothing left to learn, or step budget used
++                stop_reason = "train loss floor" if vals["loss"] < 1e-7 else "step budget at evaluation"
+                 break
+         loss = m.step(Xtr, Ytr, eta)
++        attempts += 1
+         if not np.isfinite(loss) or loss > max(20 * best, 0.05):
+-            m.set_params(ck[0]); tau, step = ck[1], ck[2]; eta *= 0.5; continue
++            m.set_params(ck[0]); tau, step = ck[1], ck[2]; eta *= 0.5
++            rollbacks += 1
++            for i, observed_step in enumerate(log["step"]):
++                if observed_step > step:
++                    log["retained"][i] = False
++            if tau + eta == tau or eta == 0.0:
++                stop_reason = "stability limit"
++                break
++            continue
+         best = min(best, loss); tau += eta; step += 1
+@@ -64,6 +101,19 @@ def run(a):
+             eta = min(a.eta_max, eta * 1.25)
+-    out = dict(config=vars(a), log=log, t90=t90, steps=step)
+-    os.makedirs(a.outdir, exist_ok=True)
+-    json.dump(out, open(os.path.join(a.outdir, tag(a) + ".json"), "w"))
+-    np.savez_compressed(os.path.join(a.outdir, tag(a) + "_weights.npz"), **{k: v.astype(np.float32) for k, v in m.params().items()})
++        if step % 2000 == 0:
++            state = dict(config=vars(a), tau=tau, eta=eta, step=step, best=best, next_log=next_log, t90=t90,
++                         attempts=attempts, rollbacks=rollbacks, log=log, active_wall=time.time()-t0,
++                         resume_events=resume_events)
++            with open(recovery + ".tmp", "wb") as stream:
++                np.savez_compressed(stream, state=json.dumps(state, allow_nan=False), **ck[0])
++            os.replace(recovery + ".tmp", recovery)
++        if step % 5000 == 0 and not a.quiet:
++            print(f"accepted {step}, attempted {attempts}, tau {tau:.6g}, rollbacks {rollbacks}", flush=True)
++    out = dict(config=vars(a), log=log, t90=t90, steps=step, attempted_updates=attempts, rollbacks=rollbacks,
++               stop_reason=stop_reason, terminal=observe(), resume_events=resume_events)
++    with open(fn + ".weights.tmp", "wb") as stream:
++        np.savez_compressed(stream, **m.params())
++    os.replace(fn + ".weights.tmp", fn + "_weights.npz")
++    with open(fn + ".json.tmp", "w") as stream:
++        json.dump(out, stream, allow_nan=False)
++    os.replace(fn + ".json.tmp", fn + ".json")
+     return out
