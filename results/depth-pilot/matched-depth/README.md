@@ -2,6 +2,8 @@
 
 The modulo-59 study compares two, three, and four learned weight maps at each of six primary settings. At α = 0.40 it compares γ = 1.25, 4.0, and 5.0. At α = 0.50, 0.60, and 0.70 it fixes γ = 5.0. The archive also retains a four-layer run that had already started at α = 0.70 and γ = 4.0, with its two-layer match, as an exploratory pair. [Report and curves](REPORT.md) · [Manifest and SHA-256 checksums](manifest.csv) · [Common-window metrics](comparison.csv) · [Post-fit metrics and full saved horizons](post-fit.csv)
 
+The [80% and 90% follow-up](../high-fraction/) adds three richnesses with the same widths and split-matching protocol.
+
 ## Model family
 
 Depth counts learned maps. Every hidden activation is an elementwise square and the output is linear. There are no biases.
