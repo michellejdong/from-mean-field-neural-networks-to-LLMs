@@ -2,6 +2,8 @@
 
 This is a matched comparison of the two-layer square-activation model across clock sizes. The primary sweep uses every integer from 5 through 15 and the larger primes 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, and 59. Each modulus has one seed-0 run at each richness, γ = 1.25 and 4.0. At γ = 4.0, moduli 5, 12, 23, and 59 also have runs at seeds 1 and 2. That gives 44 primary settings and eight additional seed checks. [Run report and charts](REPORT.md) · [Editable run table](RUNS.md) · [Full-precision manifest and checksums](manifest.csv)
 
+The [adjacent-pair extension](adjacent-pairs/REPORT.md) compares 23/24, 31/32, 37/38, and 41/42 using the same protocol.
+
 ## Protocol
 
 Each input is an ordered pair `(a, b)` with `0 ≤ a, b < p`, represented by two one-hot blocks. The label is `(a + b) mod p`. All runs use width 512, square activation, zero weight decay, and target training fraction α = 0.40. The trainer permutes all p² pairs with the requested seed and uses the first `round(0.40 × p²)` for training. The remaining pairs are held out. The same seed gives both richnesses the same ordered split and paired initialization at each p. Changing seed changes the split and initialization together. [Dataset code](../../mfsafety/tasks.py) · [Long-run trainer](../../scripts/run_grokking_long.py)
