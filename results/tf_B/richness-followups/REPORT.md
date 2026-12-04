@@ -48,7 +48,13 @@ The recipe uses η₀ = 0.4, η maximum = 1, a three-times-90% stop, and a train
 
 The runs used Python 3.12.7 and NumPy 1.26.4 with single-threaded OpenBLAS on arm64 macOS. Verification rebuilt the seeded split and recomputed accuracy, score loss, attention mass, and Fourier IPR from the new saved weights. The earlier comparison documents numerical sensitivity in this attention model. [Numerical comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/9197569ed6c616a2016b020d1291af5546bded24/reproductions/transformers49/README.md)
 
+Run these commands from the checkout containing this report. The detached checkout uses the pinned trainer revision.
+
 ```sh
+trainer_dir=$(mktemp -d "${TMPDIR:-/tmp}/attention-trainer.XXXXXX")
+git worktree add --detach "$trainer_dir" 393949113334363236b397b833ca9958e729e8fa
+git -C "$trainer_dir" apply "$PWD/results/tf_B/richness-followups/tf-grokking-observations.patch"
+cd "$trainer_dir"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 python scripts/tf_grokking.py --p 23 --frac 0.7 --noise 0 --H 256 --d 4 --qk_scale 1 --seed 0 \
   --gamma 0.75 --tau_max 3000 --max_steps 30000 --eta0 0.4 --eta_max 1 --stop_factor 3 --outdir /tmp/attention-followup
