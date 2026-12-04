@@ -185,6 +185,7 @@ python scripts/plot_long.py
 | `results/A_sweep/`, `A_restore/`, `A_width/`, `A_entangled_big/` | Part A runs (3 seeds), restore conditions, [width](docs/DEFINITIONS.md#def-width) check, [entangled](docs/DEFINITIONS.md#def-entangled-domains) variant |
 | `results/B_phase/`, `B_boundary/`, `B_map/`, `B_alpha1/` | Part B phase diagram, boundary runs, the (α, γ) map, the α = 1 control |
 | [`results/B_map/completion/`](results/B_map/completion/) | Twelve additional runs that complete the wide (α, γ) map |
+| [`results/B_map/richness-extension/`](results/B_map/richness-extension/) | Manifest and provenance for 42 runs at γ = 0.40, 1.25, and 4.0, stored in `results/B_map/` |
 | `figures/` | PNG figures |
 | `report/index.html` | Interactive report (self-contained; open in a browser) |
 | `site/index.html` | Project website: directory + report + all docs (open in a browser; figures in `site/figures/`) |
