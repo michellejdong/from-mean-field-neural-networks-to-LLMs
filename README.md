@@ -37,6 +37,8 @@ The matched-depth extension adds four learned maps with three 172-unit square hi
 
 The [80% and 90% training comparison](results/depth-pilot/high-fraction/REPORT.md) adds twelve three- and four-map runs at γ = 0.75, 2, and 5. It includes matched training and held-out accuracy and loss, post-fit milestones, and the reversed-pair diagnostic.
 
+The [longer depth comparison](results/depth-pilot/long-90-percent/REPORT.md) extends all three depths at 90% training and γ = 5 with a shared τ target of 10,000.
+
 ## Core equations
 
 The short version, as plain text:
