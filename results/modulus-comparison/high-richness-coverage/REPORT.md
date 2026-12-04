@@ -5,7 +5,7 @@ The sweep covers the 37 previously measured moduli and adds the first measuremen
 | Richness γ | New | Original archive | Pending |
 | --- | --- | --- | --- |
 | 5 | 0 | 16 | 25 |
-| 10 | 4 | 4 | 33 |
+| 10 | 11 | 4 | 26 |
 
 ![First held-out 90% crossings and measured endpoints for gamma 5 and gamma 10](thresholds.png)
 
@@ -13,10 +13,17 @@ The sweep covers the 37 previously measured moduli and adds the first measuremen
 
 | Modulus | γ | Type | Native endpoint τ | First held-out τ90 | Peak held out | Final held out | Final held-out loss |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 10 | prime | 2,025.18 | — | 0.00% | 0.00% | 0.7696 |
 | 6 | 10 | composite | 10,000.00 | — | 0.00% | 0.00% | 0.6595 |
+| 7 | 10 | prime | 10,000.00 | — | 0.00% | 0.00% | 0.7033 |
 | 8 | 10 | composite | 10,000.00 | — | 0.00% | 0.00% | 0.7802 |
 | 9 | 10 | composite | 10,000.00 | — | 4.08% | 0.00% | 0.6947 |
 | 10 | 10 | composite | 10,000.00 | — | 5.00% | 0.00% | 0.7124 |
+| 11 | 10 | prime | 10,000.00 | — | 4.11% | 0.00% | 0.7365 |
+| 12 | 10 | composite | 10,000.00 | — | 0.00% | 0.00% | 0.7069 |
+| 13 | 10 | prime | 10,000.00 | — | 1.98% | 0.00% | 0.7039 |
+| 14 | 10 | composite | 10,000.00 | — | 5.08% | 0.00% | 0.7149 |
+| 15 | 10 | composite | 10,000.00 | — | 5.93% | 0.00% | 0.7132 |
 
 ![Held-out accuracy and Fourier IPR for the new gamma-10 clocks](gamma-10-curves.png)
 
@@ -50,6 +57,12 @@ The original histories link to the midrange and small-clock reports. The audit r
 ## Observation rules
 
 The matched protocol targets τ = 10,000. It disables the saturation-and-stable-IPR stop and retains the original stop at three times the recorded 90% crossing. Each curve ends at its real save. An empty threshold means no crossing was observed within that specific saved window. The peak in the table comes from post-update observations. The CSV includes training and held-out 25%, 50%, 75%, and 90% milestones and vector-score loss. Direct comparisons also use the common time window ending at the earliest saved endpoint in this release.
+
+The original stability guard stopped the following runs before the planned cutoff. A measurement patch saves its restored weights at that same condition. [Endpoint-only patch](stability-endpoint.patch)
+
+| Modulus | γ | Stable saved τ |
+| --- | --- | --- |
+| 5 | 10 | 2,025.18 |
 
 The new runs use the same trainer and adaptive checks as the earlier midrange experiments, with nominal initial step η = 0.4/γ and maximum step η = 0.4. A rollback to initialization can reduce the first retained step size. The manifest records the nominal and retained values. Verification reconstructed the splits and recomputed initialization, the first retained update, and final metrics from the new histories and weights. The historical modulo-59 endpoint was checked against its original weights. [Pinned trainer](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f4e21423e8a34a568fe1ba271cfdcabc44c2cb46/scripts/run_grokking_long.py)
 
