@@ -8,6 +8,8 @@ The [larger-neighbor extension](larger-neighbors/REPORT.md) compares 59/60, 61/6
 
 The [47/48 and 53/54 extension](midrange-neighbors/REPORT.md) adds γ = 5 and 10 alongside the earlier richness values.
 
+The [clock follow-up](clock-followups/REPORT.md) extends 71/72 to τ = 20,000 and compares the odd prime 73 with the odd composite 75.
+
 ## Protocol
 
 Each input is an ordered pair `(a, b)` with `0 ≤ a, b < p`, represented by two one-hot blocks. The label is `(a + b) mod p`. All runs use width 512, square activation, zero weight decay, and target training fraction α = 0.40. The trainer permutes all p² pairs with the requested seed and uses the first `round(0.40 × p²)` for training. The remaining pairs are held out. The same seed gives both richnesses the same ordered split and paired initialization at each p. Changing seed changes the split and initialization together. [Dataset code](../../mfsafety/tasks.py) · [Long-run trainer](../../scripts/run_grokking_long.py)
