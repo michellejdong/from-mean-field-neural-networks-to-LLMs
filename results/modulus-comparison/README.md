@@ -4,6 +4,8 @@ This is a matched comparison of the two-layer square-activation model across clo
 
 The [adjacent-pair extension](adjacent-pairs/REPORT.md) compares 23/24, 31/32, 37/38, and 41/42 using the same protocol.
 
+The [larger-neighbor extension](larger-neighbors/REPORT.md) compares 59/60, 61/62, 71/72, and 83/84 with recorded cutoff coverage and matched loss measurements.
+
 ## Protocol
 
 Each input is an ordered pair `(a, b)` with `0 ≤ a, b < p`, represented by two one-hot blocks. The label is `(a + b) mod p`. All runs use width 512, square activation, zero weight decay, and target training fraction α = 0.40. The trainer permutes all p² pairs with the requested seed and uses the first `round(0.40 × p²)` for training. The remaining pairs are held out. The same seed gives both richnesses the same ordered split and paired initialization at each p. Changing seed changes the split and initialization together. [Dataset code](../../mfsafety/tasks.py) · [Long-run trainer](../../scripts/run_grokking_long.py)
