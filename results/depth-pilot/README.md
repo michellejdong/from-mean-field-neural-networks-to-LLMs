@@ -46,3 +46,5 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREAD
 Each new JSON contains the saved step, τ, step size η, train and held-out accuracies and losses, first-layer Fourier IPR, and preactivation RMS values. The paired NPZ saves W, U, A and an exact embedded copy of the JSON. The manifest includes both run types, their SHA-256 hashes, accepted and attempted update counts where recorded, and timing and scale diagnostics. Initialization diagnostics include the output response to a single proposed step before restoring the starting parameters.
 
 The depth tests check paired cancellation, finite-difference gradients for all three maps, and checkpoint writes after bounded and rejected updates. The run validation checks the seed-0 data split, initial scale and endpoint accuracy/loss/IPR, log timing and finite values, and exact agreement between the saved checkpoint and JSON history. [Numerical tests](../../tests/test_depth_pilot.py)
+
+Compare these pilots with the four-layer runs and the added training fractions in the [Matched-depth extension](matched-depth/).

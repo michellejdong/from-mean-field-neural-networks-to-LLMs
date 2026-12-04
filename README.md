@@ -33,6 +33,8 @@ Modulo 59, target α = 0.40, seed 0, and zero weight decay were held fixed to co
 
 [Model and protocol](results/depth-pilot/README.md) · [Results and curves](results/depth-pilot/REPORT.md) · [Manifest and SHA-256 checksums](results/depth-pilot/manifest.csv)
 
+The matched-depth extension adds four learned maps with three 172-unit square hidden layers (89,612 parameters). It compares all three depths at α = 0.40 across γ = 1.25, 4.0, and 5.0, and at α = 0.50, 0.60, and 0.70 at γ = 5.0. The new three- and four-layer fraction runs had no 90% held-out crossing in their matched windows. [Matched-depth protocol and report](results/depth-pilot/matched-depth/) · [Exact manifest](results/depth-pilot/matched-depth/manifest.csv)
+
 ## Core equations
 
 The short version, as plain text:
