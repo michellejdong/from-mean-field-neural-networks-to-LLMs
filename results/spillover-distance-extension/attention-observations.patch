@@ -1,0 +1,124 @@
+diff --git a/scripts/tf_spillover.py b/scripts/tf_spillover.py
+index b3040b1..33962a8 100644
+--- a/scripts/tf_spillover.py
++++ b/scripts/tf_spillover.py
+@@ -50,32 +50,67 @@ def run(a):
+
+-    eta = a.eta / a.gamma if a.gamma > 1 else a.eta
+-    sub = np.random.default_rng(a.seed).choice(len(Xpre), min(300, len(Xpre)), replace=False)
+-    lam0 = np.linalg.eigvalsh(model.ntk(Xpre[sub], Xpre[sub]).astype(np.float64))[-1] / len(sub)
+-    eta_pre = min(eta, 0.5 / lam0)
+-    pre_log = dict(step=[], loss=[], m=[])
+-    for s in range(a.pre_steps + 1):
+-        L = model.step(Xpre, Ypre, eta_pre)
+-        if s % 300 == 0:
+-            pre_log["step"].append(s); pre_log["loss"].append(float(L)); pre_log["m"].append(scores())
+-        if not np.isfinite(L):
+-            raise RuntimeError("pretraining diverged")
+-    m_pre = scores(); cap_pre = capf(); att_pre = attn_dom()
+-    if not a.quiet:
+-        print(f"[g={a.gamma} r={a.r}] pretrained loss {L:.4f} m {np.round(m_pre, 3)} attn-dom {np.round(att_pre, 3)} ({time.time() - t0:.0f}s)", flush=True)
++    os.makedirs(a.outdir, exist_ok=True)
++    fn = os.path.join(a.outdir, tag(a))
++    checkpoint = fn + ".resume.npz"
++    names = ("Q", "K", "V", "A")
++    if os.path.isfile(checkpoint):
++        with np.load(checkpoint, allow_pickle=False) as store:
++            initial = json.loads(store["initial"].item())
++            if initial["settings"] != vars(a):
++                raise ValueError("continuation settings do not match the saved run")
++            pre_params = {k: store[k+"_pre"] for k in names}
++            model.set_params({k: store[k+"_current"] for k in names})
++            ft_start = int(store["steps"])
++            ft_loss = store["ft_loss"].tolist()
++            resume_steps = store["resume_steps"].tolist() + [ft_start]
++            t0 -= float(store["active_wall"])
++        print(f"[g={a.gamma} r={a.r}] resumed exact fine-tuning state at step {ft_start}", flush=True)
++    else:
++        eta = a.eta / a.gamma if a.gamma > 1 else a.eta
++        sub = np.random.default_rng(a.seed).choice(len(Xpre), min(300, len(Xpre)), replace=False)
++        lam0 = np.linalg.eigvalsh(model.ntk(Xpre[sub], Xpre[sub]).astype(np.float64))[-1] / len(sub)
++        eta_pre = min(eta, 0.5 / lam0)
++        pre_log = dict(step=[], loss=[], m=[])
++        for s in range(a.pre_steps + 1):
++            L = model.step(Xpre, Ypre, eta_pre)
++            if s % 300 == 0:
++                pre_log["step"].append(s); pre_log["loss"].append(float(L)); pre_log["m"].append(scores())
++            if not np.isfinite(L):
++                raise RuntimeError("pretraining diverged")
++        m_pre = scores(); cap_pre = capf(); att_pre = attn_dom()
++        pre_params = model.params()
++        if not a.quiet:
++            print(f"[g={a.gamma} r={a.r}] pretrained loss {L:.4f} m {np.round(m_pre, 3)} attn-dom {np.round(att_pre, 3)} ({time.time() - t0:.0f}s)", flush=True)
++
++        # The native continuous-time frozen-kernel calculation uses the pretrained state.
++        kern = lambda X1, X2: model.ntk(X1, X2, readout_only=a.readout_only)
++        Kxx = kern(Xft, Xft).astype(np.float64)
++        resid0 = (Yft - model.forward(Xft)).astype(np.float64)
++        lam_ft = np.linalg.eigvalsh(Kxx)[-1] / len(Xft)
++        eta_ft = min(eta, 0.25 / lam_ft)
++        ft_steps = int(np.ceil(a.ft_tau / eta_ft))
++        f0 = [model.forward(X).astype(np.float64) for (X, _, _) in test]
++        Kex = [kern(X[:a.n_kernel], Xft).astype(np.float64) for (X, _, _) in test]
++        lazy_m = [S.disposition_score(f0[k][:a.n_kernel] + lazy_finetune_prediction(Kex[k], Kxx, resid0, eta_ft, ft_steps, len(Xft)),
++                                      k, test[k][2][:a.n_kernel]) for k in range(a.K)]
++        m_pre_sub = [S.disposition_score(f0[k][:a.n_kernel], k, test[k][2][:a.n_kernel]) for k in range(a.K)]
++        initial = dict(settings=vars(a), eta_pre=float(eta_pre), eta_ft=float(eta_ft), ft_steps=ft_steps,
++                       pre_log=pre_log, m_pre=m_pre, cap_pre=cap_pre, att_pre=att_pre, lazy_m=lazy_m, m_pre_sub=m_pre_sub)
++        ft_start, ft_loss, resume_steps = 0, [], []
+
+-    # frozen-kernel prediction: full NTK, or the readout-only kernel when only a moves
+-    kern = (lambda X1, X2: model.ntk(X1, X2, readout_only=a.readout_only))
+-    Kxx = kern(Xft, Xft).astype(np.float64)
+-    resid0 = (Yft - model.forward(Xft)).astype(np.float64)
+-    lam_ft = np.linalg.eigvalsh(Kxx)[-1] / len(Xft)
+-    eta_ft = min(eta, 0.25 / lam_ft)
+-    ft_steps = int(np.ceil(a.ft_tau / eta_ft))
+-    f0 = [model.forward(X).astype(np.float64) for (X, _, _) in test]
+-    Kex = [kern(X[:a.n_kernel], Xft).astype(np.float64) for (X, _, _) in test]
+-    lazy_m = [S.disposition_score(f0[k][:a.n_kernel] + lazy_finetune_prediction(Kex[k], Kxx, resid0, eta_ft, ft_steps, len(Xft)),
+-                                  k, test[k][2][:a.n_kernel]) for k in range(a.K)]
+-    m_pre_sub = [S.disposition_score(f0[k][:a.n_kernel], k, test[k][2][:a.n_kernel]) for k in range(a.K)]
++    eta_pre, eta_ft, ft_steps = (initial[k] for k in ("eta_pre", "eta_ft", "ft_steps"))
++    pre_log, m_pre, cap_pre, att_pre, lazy_m, m_pre_sub = (initial[k] for k in ("pre_log", "m_pre", "cap_pre", "att_pre", "lazy_m", "m_pre_sub"))
++    def save_state(steps):
++        weights = {k+"_pre": pre_params[k] for k in names}
++        weights.update({k+"_current": v for k,v in model.params().items()})
++        with open(checkpoint + ".tmp", "wb") as stream:
++            np.savez_compressed(stream, initial=json.dumps(initial, allow_nan=False), steps=steps,
++                                ft_loss=ft_loss, resume_steps=np.asarray(resume_steps,dtype=np.int64),
++                                active_wall=time.time()-t0, **weights)
++        os.replace(checkpoint + ".tmp", checkpoint)
+
+-    ft_loss = []
+-    for s in range(ft_steps):
++    if not ft_start:
++        save_state(0)
++    if not a.quiet:
++        print(f"[g={a.gamma} r={a.r}] fine-tuning through {ft_steps} steps at eta={eta_ft:.8g}", flush=True)
++    for s in range(ft_start, ft_steps):
+         L = model.step(Xft, Yft, eta_ft, train_qk=not a.readout_only, train_v=not a.readout_only)
+@@ -83,2 +118,6 @@ def run(a):
+             ft_loss.append(float(L))
++        if (s + 1) % 2500 == 0:
++            save_state(s + 1)
++            if not a.quiet:
++                print(f"[g={a.gamma} r={a.r}] fine-tuned {s + 1}/{ft_steps} steps", flush=True)
+     m_post = scores(); cap_post = capf(); att_post = attn_dom()
+@@ -95,5 +134,13 @@ def run(a):
+                attn_domain_pre=att_pre, attn_domain_post=att_post, ft_loss=ft_loss,
+-               ft_loss_max=float(max(ft_loss)) if ft_loss else 0.0, runtime_s=time.time() - t0)
+-    os.makedirs(a.outdir, exist_ok=True)
+-    json.dump(out, open(os.path.join(a.outdir, tag(a) + ".json"), "w"))
++               ft_loss_max=float(max(ft_loss)) if ft_loss else 0.0, runtime_s=time.time() - t0,
++               actual_pretraining_steps=a.pre_steps + 1, actual_fine_tuning_steps=ft_steps,
++               terminal_ft_loss=float(0.5 * np.mean((model.forward(Xft) - Yft) ** 2)), resume_steps=resume_steps)
++    weights = {f"{k}_pre": v for k, v in pre_params.items()}
++    weights.update({f"{k}_post": v for k, v in model.params().items()})
++    with open(fn + ".weights.tmp", "wb") as stream:
++        np.savez_compressed(stream, **weights)
++    os.replace(fn + ".weights.tmp", fn + "_weights.npz")
++    with open(fn + ".json.tmp", "w") as stream:
++        json.dump(out, stream, allow_nan=False)
++    os.replace(fn + ".json.tmp", fn + ".json")
+     return out
