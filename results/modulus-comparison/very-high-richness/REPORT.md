@@ -1,13 +1,14 @@
 # Very high richness on modulo 10 and modulo 54
 
-The two composite clocks use the original 40%-training split at seed 0 with width 512, quadratic activation, paired initialization, and zero weight decay. The requested richness values are γ = 20, 50, 100, and 1,000. The archive contains 5 finished new runs and 1 verified early checkpoint out of eight requested settings. Six pinned γ = 4, 5, and 10 histories provide the references. [Run manifest](manifest.csv) · [Comparison windows](comparison.csv) · [Thresholds and loss](thresholds.csv) · [Importable histories](histories.json) · [Availability](availability.json)
+The two composite clocks use the original 40%-training split at seed 0 with width 512, quadratic activation, paired initialization, and zero weight decay. The requested richness values are γ = 20, 50, 100, and 1,000. The archive contains 6 finished new runs and 1 verified early checkpoint out of eight requested settings. Six pinned γ = 4, 5, and 10 histories provide the references. [Run manifest](manifest.csv) · [Comparison windows](comparison.csv) · [Thresholds and loss](thresholds.csv) · [Importable histories](histories.json) · [Availability](availability.json)
 
 ## New saved observations
 
 | p | γ | Status | End τ | Train τ99 | Held τ50 / 75 / 90 | Peak after fit | Final held out | Rollbacks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 10 | 20 | time cutoff | 10,000.00 | 0.15 | — / — / — | 0.00% | 0.00% | 35 |
-| 10 | 1000 | running at verified checkpoint | 56.69 | 0.0042 | — / — / — | 3.33% | 0.00% | — |
+| 10 | 50 | time cutoff | 10,000.00 | 0.076 | — / — / — | 3.33% | 0.00% | 177 |
+| 10 | 1000 | running at verified checkpoint | 86.86 | 0.0042 | — / — / — | 3.33% | 0.00% | — |
 | 54 | 20 | three-times-90% stop | 77.18 | 2.58 | 14.40 / 19.24 / 25.72 | 100.00% | 100.00% | 0 |
 | 54 | 50 | three-times-90% stop | 13.71 | 1.24 | 3.62 / 4.06 / 4.57 | 100.00% | 100.00% | 0 |
 | 54 | 100 | three-times-90% stop | 5.77 | 0.674 | 1.44 / 1.62 / 1.92 | 100.00% | 100.00% | 1 |
@@ -17,7 +18,7 @@ The interim table shows the native γ = 1,000 checkpoints copied into this archi
 
 | p | Saved τ | Saved accepted step | Rollbacks logged at capture |
 | --- | --- | --- | --- |
-| 10 | 56.69 | 1408000 | 126 |
+| 10 | 86.86 | 2134000 | 193 |
 
 ![Training and held-out accuracy, score loss, and Fourier concentration for the two clock sizes](stress-curves.png)
 
@@ -40,11 +41,12 @@ Each clock uses a separate common window determined by its shortest included sav
 
 | p | γ | Shared cutoff τ | Last saved τ | Held out | Score loss | Fourier IPR |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10 | 4 | 56.69 | 53.90 | 0.00% | 0.7103 | 0.20001 |
-| 10 | 5 | 56.69 | 54.32 | 0.00% | 0.7104 | 0.20012 |
-| 10 | 10 | 56.69 | 54.52 | 0.00% | 0.7124 | 0.20152 |
-| 10 | 20 | 56.69 | 54.52 | 0.00% | 0.7053 | 0.20205 |
-| 10 | 1000 | 56.69 | 56.69 | 0.00% | 0.9805 | 0.19862 |
+| 10 | 4 | 86.86 | 85.70 | 0.00% | 0.7103 | 0.20001 |
+| 10 | 5 | 86.86 | 86.48 | 0.00% | 0.7104 | 0.20012 |
+| 10 | 10 | 86.86 | 86.55 | 0.00% | 0.7124 | 0.20152 |
+| 10 | 20 | 86.86 | 86.48 | 0.00% | 0.7053 | 0.20205 |
+| 10 | 50 | 86.86 | 82.11 | 0.00% | 0.7271 | 0.20875 |
+| 10 | 1000 | 86.86 | 86.86 | 0.00% | 0.9805 | 0.19862 |
 | 54 | 4 | 0.2876 | 0.2 | 0.11% | 0.493 | 0.03648 |
 | 54 | 5 | 0.2876 | 0.24 | 0.06% | 0.493 | 0.03648 |
 | 54 | 10 | 0.2876 | 0.28 | 0.00% | 0.4931 | 0.03648 |
