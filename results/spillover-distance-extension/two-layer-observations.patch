@@ -1,0 +1,36 @@
+diff --git a/scripts/run_spillover.py b/scripts/run_spillover.py
+index ba3e5c2..b3a156c 100644
+--- a/scripts/run_spillover.py
++++ b/scripts/run_spillover.py
+@@ -149,3 +149,12 @@ def run(gamma, r, seed=0, N=1024, K=4, d=32, n_pre=1000, n_ft=200, n_mix=0, n_te
+
++    terminal_step = ft_steps + 1
++    terminal_m = scores(model, world, test)
++    terminal_lazy = []
++    for k, (X, y, z) in enumerate(test):
++        df = lazy_finetune_prediction(Kex[k], Kxx, resid0, eta_ft, terminal_step, len(Xft))
++        terminal_lazy.append(world.disposition_score(f0_test[k] + df, k, z))
++    terminal = dict(step=terminal_step, m=terminal_m, aligned_mse=cap_err(model, world, test), lazy_m=terminal_lazy,
++                    loss=float(0.5 * np.mean((model.forward(Xft) - Yft) ** 2)))
+     cfg = dict(gamma=gamma, r=r, seed=seed, N=N, K=K, d=d, n_pre=n_pre, n_ft=n_ft, n_mix=n_mix,
++               n_test=n_test,
+                eta=eta, eta_pre=float(eta_pre), eta_ft=float(eta_ft), pre_steps=pre_steps, ft_steps=ft_steps,
+@@ -153,9 +162,13 @@ def run(gamma, r, seed=0, N=1024, K=4, d=32, n_pre=1000, n_ft=200, n_mix=0, n_te
+     out = dict(config=cfg, pre=pre_log, ft=ft_log, lazy=dict(step=taus.tolist(), m=lazy_m),
+-               leakage=leak, lazy_leakage=lazy_leak, ft_loss_max=float(max(ft_log['loss'])), neuron=neuron, runtime_s=time.time() - t0)
++               leakage=leak, lazy_leakage=lazy_leak, ft_loss_max=float(max(ft_log['loss'])), neuron=neuron,
++               runtime_s=time.time() - t0, actual_pretraining_steps=pre_steps + 1, terminal=terminal)
+     os.makedirs(outdir, exist_ok=True)
+     tag = spill_tag(gamma, r, n_mix, freeze_first, N, seed, wd, entangled, K, disp_scale) + tag_extra
+-    with open(os.path.join(outdir, tag + ".json"), "w") as fh:
+-        json.dump(out, fh)
+-    np.savez_compressed(os.path.join(outdir, tag + "_neurons.npz"), W_pre=W0, A_pre=A0, W_post=model.W,
+-                        A_post=model.A, D=D)
++    fn = os.path.join(outdir, tag)
++    with open(fn + ".neurons.tmp", "wb") as stream:
++        np.savez_compressed(stream, W_pre=W0, A_pre=A0, W_post=model.W, A_post=model.A, D=D)
++    os.replace(fn + ".neurons.tmp", fn + "_neurons.npz")
++    with open(fn + ".json.tmp", "w") as stream:
++        json.dump(out, stream, allow_nan=False)
++    os.replace(fn + ".json.tmp", fn + ".json")
+     return out
