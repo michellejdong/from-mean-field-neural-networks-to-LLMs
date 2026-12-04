@@ -4,6 +4,8 @@ Exported from the project's living doc ("Tutorial & Q&A" tab), sections 3c–5, 
 
 ## Reading the archived runs
 
+The [supplemental boundary grid](../results/boundary-followups/REPORT.md) describes the five additional seed-0 runs, preserved phase histories, and the Long view alias.
+
 The raw files retain the measurements from the original experiments. In the original Part A trainer, the reported leakage uses the last logged fine-tuning step. For 422 of the 436 runs in the top-level spillover experiment directories, that observation precedes the configured endpoint. The neuron archives contain weights after one additional update beyond the configured step count. For the 416 runs with neuron archives, the largest absolute difference between a logged domain-score change and the change summed over neurons is 0.00166 or less.
 
 In these files, `ft.cap_err` is MSE against the aligned target, which includes both capability and disposition. The capability comparison in `results/capability_check.json` uses the residual after fitting the disposition coefficient. The original transformer fields `cap_pre` and `cap_post` likewise contain aligned-target MSE. New runs identify the projected metric in their config, log the exact endpoint, and use the finite-step frozen-kernel prediction. The archived baselines used continuous-time kernel flow. Both baselines omit weight decay, including for comparisons against networks trained with decay.
