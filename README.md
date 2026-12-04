@@ -29,6 +29,8 @@ All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 pr
 
 The [adjacent-modulus comparison](results/modulus-comparison/adjacent-pairs/REPORT.md) adds 24, 32, 38, and 42 at both richnesses and compares them with the archived 23, 31, 37, and 41 across the common τ = 10,000 window.
 
+The [larger-neighbor comparison](results/modulus-comparison/larger-neighbors/REPORT.md) covers 59/60, 61/62, 71/72, and 83/84 at γ = 1.25 and 4. It reports the actual observed horizons and the matched accuracy, score loss, and Fourier IPR.
+
 ## Core equations
 
 The short version, as plain text:
