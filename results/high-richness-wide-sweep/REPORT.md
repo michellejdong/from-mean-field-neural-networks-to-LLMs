@@ -1,17 +1,60 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 5/70 finished original-window records, 1 additional interim record, and 0 finished continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 47/70 finished original-window records, 2 additional interim records, and 0 finished continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
 | Training | γ | Window | State | Native stop | Saved τ | First held τ90 | Held out | Rollbacks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 40% | 10 | original window | archived reference | three-times-90% stop | 308.91 | 102.95 | 100.00% | 0 |
-| 35% | 10 | original window | interim | running checkpoint | 305.00 | — | 21.79% | 0 |
+| 30% | 10 | original window | interim | running checkpoint | 2,054.58 | — | 1.60% | 6 |
+| 35% | 10 | original window | interim | running checkpoint | 2,778.93 | — | 21.30% | 10 |
+| 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
+| 35% | 50 | original window | finished | three-times-90% stop | 27.51 | 9.17 | 100.00% | 0 |
+| 35% | 100 | original window | finished | three-times-90% stop | 7.70 | 2.56 | 100.00% | 0 |
 | 40% | 20 | original window | finished | three-times-90% stop | 61.20 | 20.40 | 100.00% | 0 |
 | 40% | 50 | original window | finished | three-times-90% stop | 13.71 | 4.57 | 100.00% | 0 |
 | 40% | 100 | original window | finished | three-times-90% stop | 5.75 | 1.92 | 100.00% | 0 |
+| 45% | 10 | original window | finished | three-times-90% stop | 122.40 | 40.80 | 100.00% | 0 |
+| 45% | 20 | original window | finished | three-times-90% stop | 38.46 | 12.82 | 100.00% | 0 |
+| 45% | 50 | original window | finished | three-times-90% stop | 10.86 | 3.62 | 100.00% | 0 |
+| 45% | 100 | original window | finished | three-times-90% stop | 5.12 | 1.70 | 100.00% | 0 |
 | 50% | 10 | original window | finished | three-times-90% stop | 81.50 | 27.16 | 100.00% | 0 |
+| 50% | 20 | original window | finished | three-times-90% stop | 30.50 | 10.16 | 100.00% | 0 |
+| 50% | 50 | original window | finished | three-times-90% stop | 9.66 | 3.22 | 100.00% | 0 |
+| 50% | 100 | original window | finished | three-times-90% stop | 5.12 | 1.70 | 100.00% | 0 |
+| 55% | 10 | original window | finished | three-times-90% stop | 68.52 | 22.84 | 100.00% | 0 |
+| 55% | 20 | original window | finished | three-times-90% stop | 27.14 | 9.04 | 100.00% | 0 |
+| 55% | 50 | original window | finished | three-times-90% stop | 9.66 | 3.22 | 100.00% | 0 |
+| 55% | 100 | original window | finished | three-times-90% stop | 4.55 | 1.52 | 100.00% | 0 |
+| 60% | 10 | original window | finished | three-times-90% stop | 64.72 | 21.56 | 100.00% | 0 |
+| 60% | 20 | original window | finished | three-times-90% stop | 25.58 | 8.52 | 100.00% | 0 |
+| 60% | 50 | original window | finished | three-times-90% stop | 9.66 | 3.22 | 100.00% | 0 |
+| 60% | 100 | original window | finished | three-times-90% stop | 4.55 | 1.52 | 100.00% | 0 |
+| 65% | 10 | original window | finished | three-times-90% stop | 57.52 | 19.16 | 100.00% | 0 |
+| 65% | 20 | original window | finished | three-times-90% stop | 25.58 | 8.52 | 100.00% | 0 |
+| 65% | 50 | original window | finished | three-times-90% stop | 9.10 | 3.03 | 100.00% | 0 |
+| 65% | 100 | original window | finished | three-times-90% stop | 4.55 | 1.52 | 100.00% | 0 |
+| 70% | 10 | original window | finished | three-times-90% stop | 54.28 | 18.08 | 100.00% | 0 |
+| 70% | 20 | original window | finished | three-times-90% stop | 25.58 | 8.52 | 100.00% | 0 |
+| 70% | 50 | original window | finished | three-times-90% stop | 9.10 | 3.03 | 100.00% | 0 |
+| 70% | 100 | original window | finished | three-times-90% stop | 3.85 | 1.28 | 100.00% | 1 |
+| 75% | 10 | original window | finished | three-times-90% stop | 54.28 | 18.08 | 100.00% | 0 |
+| 75% | 20 | original window | finished | three-times-90% stop | 25.58 | 8.52 | 100.00% | 0 |
+| 75% | 50 | original window | finished | three-times-90% stop | 8.58 | 2.86 | 100.00% | 0 |
+| 75% | 100 | original window | finished | three-times-90% stop | 3.82 | 1.27 | 100.00% | 0 |
+| 80% | 10 | original window | finished | three-times-90% stop | 51.16 | 17.04 | 100.00% | 0 |
+| 80% | 20 | original window | finished | three-times-90% stop | 22.76 | 7.58 | 100.00% | 0 |
+| 80% | 50 | original window | finished | three-times-90% stop | 8.58 | 2.86 | 100.00% | 0 |
+| 80% | 100 | original window | finished | three-times-90% stop | 3.85 | 1.28 | 100.00% | 1 |
+| 85% | 10 | original window | finished | three-times-90% stop | 51.16 | 17.04 | 100.00% | 0 |
+| 90% | 10 | original window | finished | three-times-90% stop | 51.16 | 17.04 | 100.00% | 0 |
+| 90% | 20 | original window | finished | three-times-90% stop | 22.76 | 7.58 | 100.00% | 0 |
+| 90% | 50 | original window | finished | three-times-90% stop | 8.58 | 2.86 | 100.00% | 0 |
+| 90% | 100 | original window | finished | three-times-90% stop | 4.05 | 1.35 | 100.00% | 0 |
+| 95% | 10 | original window | finished | three-times-90% stop | 48.28 | 16.08 | 100.00% | 0 |
+| 95% | 20 | original window | finished | three-times-90% stop | 22.76 | 7.58 | 100.00% | 0 |
+| 95% | 50 | original window | finished | three-times-90% stop | 8.58 | 2.86 | 100.00% | 0 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -23,9 +66,41 @@ At each training fraction the archive compares every available higher γ with γ
 
 | Training | γ | Window | Shared τ | Held out at γ = 10 | Held out at higher γ | Change (points) |
 | --- | --- | --- | --- | --- | --- | --- |
+| 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
+| 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
+| 35% | 100 | original | 7.70 | 0.00% | 100.00% | +100.00 |
 | 40% | 20 | original | 61.20 | 54.43% | 100.00% | +45.57 |
 | 40% | 50 | original | 13.71 | 0.10% | 100.00% | +99.90 |
 | 40% | 100 | original | 5.75 | 0.00% | 100.00% | +100.00 |
+| 45% | 20 | original | 38.46 | 53.73% | 100.00% | +46.27 |
+| 45% | 50 | original | 10.86 | 0.10% | 100.00% | +99.90 |
+| 45% | 100 | original | 5.12 | 0.00% | 100.00% | +100.00 |
+| 50% | 20 | original | 30.50 | 97.70% | 100.00% | +2.30 |
+| 50% | 50 | original | 9.66 | 0.06% | 100.00% | +99.94 |
+| 50% | 100 | original | 5.12 | 0.00% | 100.00% | +100.00 |
+| 55% | 20 | original | 27.14 | 99.87% | 100.00% | +0.13 |
+| 55% | 50 | original | 9.66 | 0.00% | 100.00% | +100.00 |
+| 55% | 100 | original | 4.55 | 0.00% | 100.00% | +100.00 |
+| 60% | 20 | original | 25.58 | 82.83% | 100.00% | +17.17 |
+| 60% | 50 | original | 9.66 | 0.00% | 100.00% | +100.00 |
+| 60% | 100 | original | 4.55 | 0.00% | 100.00% | +100.00 |
+| 65% | 20 | original | 25.58 | 100.00% | 100.00% | +0.00 |
+| 65% | 50 | original | 9.10 | 0.00% | 100.00% | +100.00 |
+| 65% | 100 | original | 4.55 | 0.00% | 100.00% | +100.00 |
+| 70% | 20 | original | 25.58 | 100.00% | 100.00% | +0.00 |
+| 70% | 50 | original | 9.10 | 0.00% | 100.00% | +100.00 |
+| 70% | 100 | original | 3.85 | 0.00% | 100.00% | +100.00 |
+| 75% | 20 | original | 25.58 | 100.00% | 100.00% | +0.00 |
+| 75% | 50 | original | 8.58 | 0.00% | 100.00% | +100.00 |
+| 75% | 100 | original | 3.82 | 0.00% | 100.00% | +100.00 |
+| 80% | 20 | original | 22.76 | 100.00% | 100.00% | +0.00 |
+| 80% | 50 | original | 8.58 | 0.00% | 100.00% | +100.00 |
+| 80% | 100 | original | 3.85 | 0.00% | 100.00% | +100.00 |
+| 90% | 20 | original | 22.76 | 88.79% | 100.00% | +11.21 |
+| 90% | 50 | original | 8.58 | 0.00% | 100.00% | +100.00 |
+| 90% | 100 | original | 4.05 | 0.00% | 100.00% | +100.00 |
+| 95% | 20 | original | 22.76 | 100.00% | 100.00% | +0.00 |
+| 95% | 50 | original | 8.58 | 0.00% | 100.00% | +100.00 |
 
 
 ![Held-out change at the same clock and training fraction](matched-richness.png)
