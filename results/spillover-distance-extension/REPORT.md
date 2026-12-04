@@ -1,13 +1,13 @@
 # Fine-tuning spillover at wider topic separations
 
-This extension uses the original disposition-world recipes at r = 5, 7, and 8. It contains 12 new two-layer runs and 0 new attention-head runs. The paired references at r = 4 and 6 come from the original archived sweep. [Run manifest](manifest.csv) · [Original references](references.csv) · [Per-run comparisons](comparison.csv) · [Per-topic measurements](topics.csv) · [Import index](import.json)
+This extension uses the original disposition-world recipes at r = 5, 7, and 8. It contains 30 new two-layer runs and 1 new attention run. The paired references at r = 4 and 6 come from the original archived sweep. [Run manifest](manifest.csv) · [Original references](references.csv) · [Per-run comparisons](comparison.csv) · [Per-topic measurements](topics.csv) · [Import index](import.json)
 
 | Model | r = 5 | r = 7 | r = 8 | Verified |
 | --- | --- | --- | --- | --- |
-| two-layer | 5 | 5 | 2 | 12 |
-| attention | 0 | 0 | 0 | 0 |
+| two-layer | 20 | 5 | 5 | 30 |
+| attention | 1 | 0 | 0 | 1 |
 
-The availability index records 129 pending settings against the planned sets of 126 two-layer and 15 attention-head runs. [Availability index](availability.json)
+The availability index records 110 pending settings against the planned sets of 126 two-layer and 15 attention-head runs. [Availability index](availability.json)
 
 ## How separation enters the input
 
@@ -23,11 +23,16 @@ Each table entry gives measured leakage / the frozen-kernel prediction. Leakage 
 | --- | --- | --- | --- | --- | --- | --- |
 | two-layer | 0.01 | 0.660 / 0.664 | 0.596 / 0.596 | 0.551 / 0.545 | 0.516 / 0.506 | 0.485 / 0.477 |
 | two-layer | 0.1 | 0.400 / 0.541 | 0.396 / 0.507 | 0.392 / 0.492 | 0.381 / 0.487 | 0.370 / 0.473 |
-| two-layer | 0.3 | 0.232 / 0.540 | 0.189 / 0.497 | 0.168 / 0.491 | 0.172 / 0.498 | — |
-| two-layer | 1 | 0.183 / 0.356 | 0.143 / 0.455 | 0.101 / 0.476 | 0.082 / 0.549 | — |
-| two-layer | 3 | 0.099 / 0.196 | 0.044 / 0.211 | 0.042 / 0.113 | 0.022 / 0.197 | — |
+| two-layer | 0.3 | 0.232 / 0.540 | 0.189 / 0.497 | 0.168 / 0.491 | 0.172 / 0.498 | 0.178 / 0.498 |
+| two-layer | 1 | 0.183 / 0.356 | 0.143 / 0.455 | 0.101 / 0.476 | 0.082 / 0.549 | 0.033 / 0.602 |
+| two-layer | 3 | 0.099 / 0.196 | 0.044 / 0.211 | 0.042 / 0.113 | 0.022 / 0.197 | 0.031 / 0.196 |
+| attention | 0.01 | 0.561 / 0.569 | 0.500 / 0.513 | 0.493 / 0.501 | — | — |
 
 ![Seed-zero measured and frozen-kernel spillover by topic separation](matched-spillover.png)
+
+The aggregate table reports the sample count, mean, and sample standard deviation for every observed richness and separation. It identifies each setting with all three two-layer seeds. [Multi-seed comparisons](aggregate.csv)
+
+![Two-layer measured and frozen-kernel leakage averaged across all three seeds](two-layer-full-sweep.png)
 
 ## Original recipes and observation times
 
