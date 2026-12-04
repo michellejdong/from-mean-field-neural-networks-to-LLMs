@@ -1,4 +1,4 @@
-"""Bounded full-batch pilot with two square hidden layers on modular addition."""
+"""Bounded full-batch pilot with two or three square hidden layers on modular addition."""
 
 from __future__ import annotations
 
@@ -23,56 +23,71 @@ LOG_FIELDS = (
 )
 
 
-class ThreeLayerSquare:
-    """Three learned maps with a normalized bridge and paired initialization."""
+class SquareStack:
+    """Learned input, normalized bridge, and readout maps with paired initialization."""
 
-    def __init__(self, p, width1, width2, gamma, seed, dtype=np.float32):
-        if any(width < 2 or width % 2 for width in (width1, width2)):
+    def __init__(self, p, widths, gamma, seed, dtype):
+        if len(widths) not in (2, 3) or any(width < 2 or width % 2 for width in widths):
             raise ValueError("Hidden widths must be positive even integers")
         if gamma <= 0 or not np.isfinite(gamma):
             raise ValueError("Richness must be positive and finite")
         self.p = p
-        self.width1 = width1
-        self.width2 = width2
+        self.widths = widths
         self.gamma = gamma
-        self.bridge = float(1 / np.sqrt(6 * width1))
+        self.bridge_names = ("U", "V")[:len(widths) - 1]
+        self.parameter_names = ("W", *self.bridge_names, "A")
+        self.bridge_scales = tuple(float(1 / np.sqrt(6 * width)) for width in widths[:-1])
         rng = np.random.default_rng(seed)
-        first = rng.normal(size=(width1 // 2, 2 * p)).astype(dtype)
-        readout = rng.normal(size=(width2 // 2, p)).astype(dtype)
-        bridge_half = rng.normal(size=(width1, width2 // 2)).astype(dtype)
-        # At initialization the two halves of h1 agree, so swapping the rows
-        # of a bridge column leaves the paired preactivations equal.
-        first_half, second_half = np.split(bridge_half, 2, axis=0)
-        bridge_pair = np.concatenate([second_half, first_half], axis=0)
+        first = rng.normal(size=(widths[0] // 2, 2 * p)).astype(dtype)
+        readout = rng.normal(size=(widths[-1] // 2, p)).astype(dtype)
         self.W = np.concatenate([first, first], axis=0)
-        self.U = np.concatenate([bridge_half, bridge_pair], axis=1)
         self.A = np.concatenate([readout, -readout], axis=0)
+        for name, incoming, outgoing in zip(self.bridge_names, widths[:-1], widths[1:], strict=True):
+            half = rng.normal(size=(incoming, outgoing // 2)).astype(dtype)
+            # Equal halves in the input make the swapped pair agree at initialization.
+            upper, lower = np.split(half, 2, axis=0)
+            pair = np.concatenate([lower, upper], axis=0)
+            setattr(self, name, np.concatenate([half, pair], axis=1))
 
     def parameters(self):
-        return self.W, self.U, self.A
+        return tuple(getattr(self, name) for name in self.parameter_names)
+
+    def restore_parameters(self, parameters):
+        for name, weights in zip(self.parameter_names, parameters, strict=True):
+            setattr(self, name, weights)
 
     def forward(self, a, b):
         WT = np.ascontiguousarray(self.W.T)
-        z1 = WT[a] + WT[self.p + b]
-        h1 = z1 * z1
-        z2 = (h1 @ self.U) * self.bridge
-        h2 = z2 * z2
-        scores = h2 @ self.A / (self.gamma * self.width2)
-        return z1, h1, z2, h2, scores
+        z = WT[a] + WT[self.p + b]
+        h = z * z
+        states = [z, h]
+        for name, scale in zip(self.bridge_names, self.bridge_scales, strict=True):
+            z = (h @ getattr(self, name)) * scale
+            h = z * z
+            states.extend((z, h))
+        scores = h @ self.A / (self.gamma * self.widths[-1])
+        return (*states, scores)
 
     def loss_gradients(self, data):
         """Return the loss and gradients with the common readout factor removed."""
-        z1, h1, z2, h2, scores = self.forward(data.a_tr, data.b_tr)
+        *states, scores = self.forward(data.a_tr, data.b_tr)
         residual = scores - data.Ytr
         n_train = len(data.a_tr)
         error = residual / n_train
-        output_gradient = h2.T @ error
-        bridge_back = (error @ self.A.T) * (2 * z2)
-        bridge_gradient = (h1.T @ bridge_back) * self.bridge
-        input_back = ((bridge_back @ self.U.T) * self.bridge) * (2 * z1)
+        output_gradient = states[-1].T @ error
+        back = error @ self.A.T
+        bridge_gradients = []
+        for index in reversed(range(len(self.bridge_names))):
+            matrix = getattr(self, self.bridge_names[index])
+            scale = self.bridge_scales[index]
+            incoming_h, outgoing_z = states[2 * index + 1:2 * index + 3]
+            dz = back * (2 * outgoing_z)
+            bridge_gradients.append((incoming_h.T @ dz) * scale)
+            back = (dz @ matrix.T) * scale
+        input_back = back * (2 * states[0])
         input_gradient = (data.XsT @ input_back).T
         loss = 0.5 * float(np.sum(residual * residual)) / n_train
-        return loss, (input_gradient, bridge_gradient, output_gradient)
+        return loss, (input_gradient, *reversed(bridge_gradients), output_gradient)
 
     def step(self, data, eta):
         loss, gradients = self.loss_gradients(data)
@@ -82,19 +97,29 @@ class ThreeLayerSquare:
         return loss
 
 
+class ThreeLayerSquare(SquareStack):
+    def __init__(self, p, width1, width2, gamma, seed, dtype=np.float32):
+        super().__init__(p, (width1, width2), gamma, seed, dtype)
+
+
+class FourLayerSquare(SquareStack):
+    def __init__(self, p, width1, width2, width3, gamma, seed, dtype=np.float32):
+        super().__init__(p, (width1, width2, width3), gamma, seed, dtype)
+
+
 def rms(x):
     return float(np.sqrt(np.mean(x.astype(np.float64) ** 2)))
 
 
 def initial_scale(model, data, eta):
-    z1, _, z2, _, output = model.forward(data.a_tr, data.b_tr)
+    *states, output = model.forward(data.a_tr, data.b_tr)
     original = tuple(weights.copy() for weights in model.parameters())
     loss = model.step(data, eta)
     updated = model.forward(data.a_tr, data.b_tr)[-1]
-    model.W, model.U, model.A = original
+    model.restore_parameters(original)
     delta = rms(updated - output)
     return {
-        "z1_rms": rms(z1), "z2_rms": rms(z2),
+        **{f"z{i}_rms":rms(z) for i,z in enumerate(states[::2],1)},
         "output_rms": rms(output), "output_max_abs": float(np.max(np.abs(output))),
         "first_step_output_change_rms": delta if np.isfinite(delta) else None,
         "initial_train_loss": loss,
@@ -107,27 +132,31 @@ def write_pair(history, model, record):
     pending_weights = weights.with_suffix(".npz.tmp")
     pending_history = history.with_suffix(".json.tmp")
     with pending_weights.open("wb") as stream:
-        np.savez_compressed(stream, W=model.W, U=model.U, A=model.A, record=raw)
+        np.savez_compressed(stream, **dict(zip(model.parameter_names, model.parameters(), strict=True)), record=raw)
     pending_history.write_text(raw)
     pending_weights.replace(weights)
     pending_history.replace(history)
 
 
-def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir):
+def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir, width3=None):
     if not 0 < frac < 1 or not np.isfinite(tau_max) or tau_max <= 0 or max_updates < 1:
         raise ValueError("Require a held-out split and positive time and update budgets")
     source = modular_addition(p, frac, seed=seed)
     if not len(source["cte"]):
         raise ValueError("The rounded split must leave held-out pairs")
     data = OneHotData(source, p)
-    model = ThreeLayerSquare(p, width1, width2, gamma, seed)
+    model = (ThreeLayerSquare(p, width1, width2, gamma, seed) if width3 is None
+             else FourLayerSquare(p, width1, width2, width3, gamma, seed))
     eta_initial = min(ETA_MAX, ETA_MAX / gamma)
     eta = eta_initial
     scale = initial_scale(model, data, eta_initial)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    path = outdir / f"depth3_p{p}_f{frac}_g{gamma}_N{width1}x{width2}_s{seed}.json"
-    log = {field: [] for field in LOG_FIELDS}
+    depth = len(model.parameter_names)
+    widths = "x".join(map(str, model.widths))
+    path = outdir / f"depth{depth}_p{p}_f{frac}_g{gamma}_N{widths}_s{seed}.json"
+    fields = LOG_FIELDS if width3 is None else (*LOG_FIELDS,"z3_rms")
+    log = {field: [] for field in fields}
     start = time.monotonic()
     logged_every = 10 ** (1 / PER_DECADE)
     accepted, attempted, rollbacks = 0, 0, 0
@@ -135,13 +164,13 @@ def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir):
     checkpoint_loss = scale["initial_train_loss"]
 
     def measure():
-        z1, _, z2, _, train_scores = model.forward(data.a_tr, data.b_tr)
+        *states, train_scores = model.forward(data.a_tr, data.b_tr)
         held_out = model.forward(data.a_te, data.b_te)[-1]
         observations = {
             "loss_tr": float(.5 * np.mean(np.sum((train_scores - data.Ytr) ** 2, axis=1))),
             "loss_te": float(.5 * np.mean(np.sum((held_out - data.Yte) ** 2, axis=1))),
             "acc_tr": accuracy(train_scores, data.ctr), "acc_te": accuracy(held_out, data.cte),
-            "ipr": fourier_ipr(model.W, p), "z1_rms": rms(z1), "z2_rms": rms(z2),
+            "ipr": fourier_ipr(model.W, p), **{f"z{i}_rms":rms(z) for i,z in enumerate(states[::2],1)},
         }
         return observations if all(np.isfinite(v) for v in observations.values()) else None
 
@@ -161,14 +190,17 @@ def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir):
 
     def save(reason, finished):
         config = {
-            "model": "three-layer square", "p": p, "frac": frac, "gamma": gamma, "seed": seed,
+            "model": ("three-layer square" if width3 is None else "four-layer square"),
+            "p": p, "frac": frac, "gamma": gamma, "seed": seed,
             "width1": width1, "width2": width2, "wd": 0.0, "dtype": "float32",
             "parameter_count": sum(weights.size for weights in model.parameters()),
-            "bridge_scale": model.bridge, "eta_initial": eta_initial, "eta_max": ETA_MAX,
+            "bridge_scale": model.bridge_scales[0], "eta_initial": eta_initial, "eta_max": ETA_MAX,
             "eta_last": eta, "tau_max": tau_max, "max_updates": max_updates,
             "check_every": CHECK_EVERY, "per_decade": PER_DECADE,
             "n_train": len(data.ctr), "n_held_out": len(data.cte), "finished": finished,
         }
+        if width3 is not None:
+            config.update(width3=width3, bridge_scale_2=model.bridge_scales[1])
         write_pair(path, model, {
             "config": config, "log": log, "initial_scale": scale, "attempted_updates": attempted,
             "rollbacks": rollbacks, "stop_reason": reason, "runtime_s": time.monotonic() - start,
@@ -181,7 +213,7 @@ def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir):
     def restore():
         nonlocal tau, accepted, next_log
         parameters, tau, accepted, next_log, n_log = saved
-        model.W, model.U, model.A = (weights.copy() for weights in parameters)
+        model.restore_parameters(weights.copy() for weights in parameters)
         for values in log.values():
             del values[n_log:]
 
@@ -252,6 +284,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--width1", type=int, default=224)
     parser.add_argument("--width2", type=int, default=224)
+    parser.add_argument("--width3", type=int, help="Include a third square hidden layer of this width")
     parser.add_argument("--tau-max", type=float, default=2000)
     parser.add_argument("--max-updates", type=int, default=16000)
     parser.add_argument("--outdir", default="results/depth-pilot/runs")

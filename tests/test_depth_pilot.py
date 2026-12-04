@@ -9,13 +9,43 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from depth_pilot_metrics import saved_milestones
-from run_depth_pilot import ThreeLayerSquare, run
+from run_depth_pilot import FourLayerSquare, ThreeLayerSquare, run
 from run_grokking_long import OneHotData
 from mfsafety.model import MeanFieldMLP
 from mfsafety.tasks import modular_addition
 
 
 class DepthPilotTests(unittest.TestCase):
+    def test_four_layer_gradients(self):
+        p, gamma = 5, 4.0
+        sample = modular_addition(p, 0.4, seed=0)
+        data = OneHotData(sample, p)
+        model = FourLayerSquare(p, 6, 8, 10, gamma, 0, dtype=np.float64)
+        np.testing.assert_allclose(model.forward(data.a_tr, data.b_tr)[-1], 0, atol=1e-14)
+        rng = np.random.default_rng(7)
+        for weights in model.parameters():
+            weights += .02*rng.normal(size=weights.shape)
+
+        def dense_loss():
+            h1 = (sample["Xtr"] @ model.W.T) ** 2
+            h2 = (h1 @ model.U / np.sqrt(36)) ** 2
+            h3 = (h2 @ model.V / np.sqrt(48)) ** 2
+            scores = h3 @ model.A / (gamma * 10)
+            return .5*np.mean(np.sum((scores - sample["Ytr"])**2, axis=1))
+
+        loss, gradients = model.loss_gradients(data)
+        self.assertAlmostEqual(loss, dense_loss(), places=12)
+        epsilon=1e-6
+        for weights, gradient in zip(model.parameters(), gradients, strict=True):
+            original=weights.copy()
+            direction=rng.normal(size=weights.shape)
+            weights[:]=original+epsilon*direction
+            plus=dense_loss()
+            weights[:]=original-epsilon*direction
+            minus=dense_loss()
+            weights[:]=original
+            self.assertAlmostEqual((plus-minus)/(2*epsilon), np.sum(gradient*direction)/(gamma*10), places=7)
+
     def test_post_fit_metrics_use_saved_updates_and_window(self):
         log = {
             "step": [0, 1, 2, 3, 4, 5], "tau": [0, 10, 40, 95, 145, 200],
