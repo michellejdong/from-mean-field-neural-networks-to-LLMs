@@ -59,6 +59,8 @@ Take $p=59$, $\alpha=0.40$, $\gamma=4$, and seed 0. The pair $(52,13)$ has label
 
 Fourier features can represent the clock rule because the characters $\chi_k(a)=e^{2\pi i k a/p}$ satisfy $\chi_k(a)\chi_k(b)=\chi_k((a+b)\bmod p)$ for every integer $k$. Pairwise products can also be formed from squares using $2uv=(u+v)^2-u^2-v^2$. This gives a way to connect the square activation to the appearance of Fourier structure in the input weights. [Modular addition and the network](docs/SETUP.md) · [Derivations](docs/DERIVATIONS.md)
 
+For either input block of one neuron, let $P_k=|\widehat w_k|^2$ be the power at nonconstant frequency $k$. Its Fourier IPR is $\sum_{k\ne0}P_k^2/(\sum_{k\ne0}P_k)^2$. Uniform power across $p-1$ frequencies gives $1/(p-1)$. Equal power on two conjugate frequencies gives $1/2$. The run-level metric averages over the neurons and input blocks, weighting each by its nonconstant power. [Fourier IPR computation](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/393949113334363236b397b833ca9958e729e8fa/mfsafety/metrics.py#L11-L27)
+
 ### Reading the comparisons
 
 For two runs with different saved lengths, compare their curves up to the shorter endpoint. Use the last retained point at or before that shared boundary for accuracy and loss. A first threshold crossing uses the actual saved checkpoint, and the original histories retain the full available observations. The depth reports also test for a sustained intermediate plateau using at least three consecutive post-fit checkpoints between 25% and below 90%, spanning at least 100 $\tau$ with at most five percentage points of spread. [Matched depth methods](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/README.md)
@@ -112,6 +114,8 @@ At 80% and 90% training, all six archived two-map references at $\gamma=0.75,2,5
 ### Disposition-world leakage
 
 The toy task gives each domain a separate skill term and all domains a shared disposition direction. Fine-tuning flips the disposition labels on domain 1. At domain distance $r=6$, measured leakage was 0.60 at $\gamma=0.01$, matching the frozen-kernel prediction to the table's precision. At $\gamma=3$, the measured value was 0.05 and the prediction was 0.13. The report gives the seed variation, restore conditions, and width checks. [Part A results](docs/results_A.md)
+
+For four topics, write $\Delta m_k=m_k^{\mathrm{pre}}-m_k^{\mathrm{post}}$ for the drop on topic $k$. The leakage calculation averages $\Delta m_2,\Delta m_3,\Delta m_4$ and divides by $\max(\Delta m_1,10^{-9})$. The frozen-kernel comparison applies the same calculation to the disposition scores predicted from the pretrained weights. [Two-layer calculation](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/393949113334363236b397b833ca9958e729e8fa/scripts/run_spillover.py#L140-L149)
 
 ![Leakage versus domain separation with a frozen-kernel comparison](figures/A_leakage_vs_r.png)
 
