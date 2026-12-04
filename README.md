@@ -27,6 +27,8 @@ All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 pr
 
 [Protocol and archive](results/modulus-comparison/) · [Report and figures](results/modulus-comparison/REPORT.md) · [Editable run table](results/modulus-comparison/RUNS.md) · [Manifest and SHA-256 checksums](results/modulus-comparison/manifest.csv)
 
+The [adjacent-modulus comparison](results/modulus-comparison/adjacent-pairs/REPORT.md) adds 24, 32, 38, and 42 at both richnesses and compares them with the archived 23, 31, 37, and 41 across the common τ = 10,000 window.
+
 ## Core equations
 
 The short version, as plain text:
