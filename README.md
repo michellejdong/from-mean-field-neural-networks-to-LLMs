@@ -51,6 +51,7 @@ The [transformer extension](docs/TRANSFORMERS.md) analyzes 54 archived runs acro
 | Depth and width | Depth counts learned maps, including the linear readout. Width gives the number of units in each hidden layer. The comparable-depth pilot uses 512 units for two maps, 224 × 224 for three, and 172 × 172 × 172 for four. |
 | Tangent kernel $K$ | Measures how a gradient update on one input changes the output on another. The frozen-kernel prediction evaluates this using the pretrained geometry. [Definition](docs/DEFINITIONS.md#def-tangent-kernel) |
 | Disposition and leakage | The disposition score measures the shared modeled behavior after accounting for the domain skill. Leakage compares the mean drop in that score on untouched domains with the drop on the fine-tuned domain. [Definition](docs/DEFINITIONS.md#def-leakage) |
+| Topic separation $r$ | Scales the active one-hot topic coordinate while the content coordinates stay fixed. The two-layer input is $[r e_k,z,1]$. The attention model places the scaled coordinate in the first token. [Input encodings](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/879dff2dcb2f4a7e50ebaddce6b2dfadb2f6bb3e/results/spillover-distance-extension/REPORT.md#how-separation-enters-the-input) |
 
 ### One clock run, step by step
 
@@ -88,6 +89,12 @@ At $\gamma=4$ both odd clocks had 100% held-out accuracy at their last checkpoin
 
 ![Follow-up held-out accuracy and score loss for the 71/72 and 73/75 clock pairs](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/f4e21423e8a34a568fe1ba271cfdcabc44c2cb46/results/modulus-comparison/clock-followups/figures/comparison.png)
 
+#### An early observation at very high richness
+
+At $\gamma=1{,}000$, modulo 54 first reached 90% held out at $\tau\approx 0.0958$ and ended at 100% under the planned early stop at $\tau=0.2876$. Modulo 10 had 100% training accuracy and 0% held-out accuracy at its first archived running checkpoint at $\tau\approx 10.305$. The two clocks used the same target training fraction of 40%, width 512, and seed 0. The comparison gives six earlier baselines and a separate matched observation window for each clock. [First verified high-richness snapshot](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/6e26b4966dfebf8c81a0198e415fad318836591c/results/modulus-comparison/very-high-richness/REPORT.md)
+
+![Training and held-out accuracy, score loss, and Fourier IPR for the first high-richness clock comparison](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/6e26b4966dfebf8c81a0198e415fad318836591c/results/modulus-comparison/very-high-richness/stress-curves.png)
+
 ### Comparing learned-map depths
 
 At 80% and 90% training, all six archived two-map references at $\gamma=0.75,2,5$ reached 90% held-out accuracy, and each ended at 100%. The twelve three- and four-map runs reached 99% training accuracy inside the corresponding shared windows. Their highest held-out accuracy strictly after fitting across their full saved windows was 2.59%. The longer 90%-training comparison at $\gamma=5$ used a shared cutoff of $\tau=10{,}000$. The last observed held-out accuracies were 100.00%, 0.29%, and 0.86% for two, three, and four maps. The two-map run reached 90% held out at $\tau\approx 38.32$. [High-fraction comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/REPORT.md) · [Longer depth comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/REPORT.md)
@@ -102,11 +109,19 @@ The toy task gives each domain a separate skill term and all domains a shared di
 
 ![Leakage versus domain separation with a frozen-kernel comparison](figures/A_leakage_vs_r.png)
 
+At $r=5$ and $\gamma=0.5$, the measured two-layer leakage averaged 0.155 across three seeds, with a sample standard deviation of 0.012. This means the mean drop on the three untouched topics was about 15.5% of the drop on the fine-tuned topic. The frozen-kernel prediction averaged 0.599. The wider-separation archive also gives seed-0 attention runs. For example, at $\gamma=0.1$ their measured leakage was 0.530, 0.436, 0.361, and 0.325 for $r=4,5,6,7$, respectively. [Wider-separation report and run table](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/8a665bfff9583081aaa747df7d54beba0f764cda/results/spillover-distance-extension/REPORT.md)
+
+![Measured and frozen-kernel leakage as the topics move farther apart in the two-layer and attention models](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/8a665bfff9583081aaa747df7d54beba0f764cda/results/spillover-distance-extension/matched-spillover.png)
+
 ### Transformer and in-context checks
 
 The transformer extension compares mean-field attention, a standard one-layer transformer, and an in-context learner. In the ten archived zero-decay modular-addition transformer runs summarized in the transformer report, the first recorded 90% held-out crossing was unobserved. The attention model's best final held-out accuracy was 76.1%. Its figure shows the split's swapped-pair coverage alongside accuracy and Fourier concentration. [Transformer models and hypotheses](docs/TRANSFORMERS.md) · [Transformer results](docs/results_transformers.md)
 
 ![Training and held-out trajectories for modular addition with mean-field attention](figures/T_B_grokking.png)
+
+The four additional modulo-23 attention runs use 256 heads and the same 70% training split. At $\gamma=0.75,3,5,10$ the final held-out accuracies were 64.78%, 67.92%, 66.04%, and 71.70%. The $\gamma=5$ and 10 runs reached the update budget first and ended at $\tau\approx 2{,}363.44$ and $680.00$. The report gives the shared observation window, post-fit plateaus, and the final measurements recomputed from the saved weights. [Four-run attention follow-up](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/b0a1f96f5e195297bf30fd747eac771055952a91/results/tf_B/richness-followups/REPORT.md)
+
+![Attention-head generalization at four additional richness settings with the common observation window](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/b0a1f96f5e195297bf30fd747eac771055952a91/results/tf_B/richness-followups/curves.png)
 
 ## Experiment archives
 
@@ -118,11 +133,20 @@ The transformer extension compares mean-field attention, a standard one-layer tr
 | Two richnesses on 59/60, 61/62, 71/72, and 83/84 | [Pair report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/957dff6569f699798b37e1d394b8eb9621d44e88/results/modulus-comparison/larger-neighbors/REPORT.md) |
 | Four richnesses on 47/48 and 53/54 | [Report and coverage](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/manifest.csv) |
 | Longer 71/72 runs and odd clocks 73/75 | [Report and curves](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f4e21423e8a34a568fe1ba271cfdcabc44c2cb46/results/modulus-comparison/clock-followups/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f4e21423e8a34a568fe1ba271cfdcabc44c2cb46/results/modulus-comparison/clock-followups/manifest.csv) |
+| Very high richness on clocks 10 and 54 | [First verified snapshot](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/6e26b4966dfebf8c81a0198e415fad318836591c/results/modulus-comparison/very-high-richness/REPORT.md) · [Review and later snapshots](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/25) |
 | Two, three, and four learned maps at 40–70% training | [Matched-depth report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fd42bdc0b3ecc9438ccd597ee72ba7cae78bd73c/results/depth-pilot/matched-depth/REPORT.md) |
 | Depth at 80% and 90% training | [Report and reversed-pair check](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/REPORT.md) |
 | Longer depth comparison at 90% and $\gamma=5$ | [Report and continuation checks](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/manifest.csv) |
+| Fine-tuning spillover at wider topic separations | [Multi-seed statistics and per-topic results](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/8a665bfff9583081aaa747df7d54beba0f764cda/results/spillover-distance-extension/REPORT.md) · [Review and later snapshots](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/22) |
+| Additional attention-head generalization runs | [Report and curves](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/b0a1f96f5e195297bf30fd747eac771055952a91/results/tf_B/richness-followups/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/b0a1f96f5e195297bf30fd747eac771055952a91/results/tf_B/richness-followups/manifest.csv) |
 
 The run manifests record the actual saved endpoint and the SHA-256 of each history and checkpoint. Raw JSON gives the sampled time, step size, train and held-out accuracy and loss, and Fourier IPR for the modular-addition runs. The weight bundles hold the final maps. Pair and depth tables give the thresholds and comparison windows used in the summaries. [Archive conventions](docs/EXPERIMENTS.md#reading-the-archived-runs)
+
+### Follow a point from the plot to the archive
+
+1. Open the comparison table and note its shared cutoff, last observed time, and richness. A run's last observed time can precede the shared cutoff when it was logged on a coarser schedule.
+2. Use the manifest to find its raw history, saved weights, and source revision. The history records the observation used in the table. The saved weights allow a separate check of the endpoint on the seeded split.
+3. Check the stop reason before comparing final accuracies. A planned time limit, an update budget, and a stop after crossing a target can all produce different saved horizons.
 
 ## Core equations
 
