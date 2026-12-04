@@ -184,6 +184,7 @@ python scripts/plot_long.py
 | `results/long/` | Part B runs out to τ = 10⁵ (and 10⁶ when resumed) |
 | `results/A_sweep/`, `A_restore/`, `A_width/`, `A_entangled_big/` | Part A runs (3 seeds), restore conditions, [width](docs/DEFINITIONS.md#def-width) check, [entangled](docs/DEFINITIONS.md#def-entangled-domains) variant |
 | `results/B_phase/`, `B_boundary/`, `B_map/`, `B_alpha1/` | Part B phase diagram, boundary runs, the (α, γ) map, the α = 1 control |
+| [`results/B_map/completion/`](results/B_map/completion/) | Twelve additional runs that complete the wide (α, γ) map |
 | `figures/` | PNG figures |
 | `report/index.html` | Interactive report (self-contained; open in a browser) |
 | `site/index.html` | Project website: directory + report + all docs (open in a browser; figures in `site/figures/`) |

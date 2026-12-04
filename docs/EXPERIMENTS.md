@@ -62,7 +62,7 @@ delays the 90% point ~90×; γ = 0.5 shows no grokking by τ = 10⁵.
   boundary). So it is a reliable *lead* signal. But it also rises in 12 runs that do not grok within their
   budget (all at α ≤ 0.5 or γ ≤ 0.75): on its own it gives [false alarms](DEFINITIONS.md#def-false-alarm) near the boundary.
 
-**Boundary map (`docs/results_map.md`, `figures/B_map.png`).** 128 of 140 grid cells were run, with α = 0.3–0.95, γ = 0.1–5, and a classification budget of τ = 10⁴. The twelve unmeasured cells combine α < 0.5 with γ < 0.5. Some map entries reuse longer trajectories.
+**Boundary map (`docs/results_map.md`, `figures/B_map.png`).** The archived map has 128 of 140 grid cells, with α = 0.3–0.95, γ = 0.1–5, and a classification budget of τ = 10⁴. Some map entries reuse longer trajectories. [The completion runs](../results/B_map/completion/) cover the twelve previously unmeasured cells with α < 0.5 and γ < 0.5.
 The boundary γ_min(α) falls steeply with data: > 5 at α ≤ 0.35, (3, 5] at 0.4, (1.5, 2] at 0.45, (1, 1.5] at 0.5,
 (0.5, 0.75] at 0.55, (0.3, 0.5] at 0.6, (0.2, 0.3] at 0.65, (0.1, 0.2] for α = 0.7–0.95.
 
