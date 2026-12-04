@@ -31,6 +31,8 @@ The [adjacent-modulus comparison](results/modulus-comparison/adjacent-pairs/REPO
 
 The [larger-neighbor comparison](results/modulus-comparison/larger-neighbors/REPORT.md) covers 59/60, 61/62, 71/72, and 83/84 at γ = 1.25 and 4. It reports the actual observed horizons and the matched accuracy, score loss, and Fourier IPR.
 
+The [47/48 and 53/54 study](results/modulus-comparison/midrange-neighbors/REPORT.md) compares the two pairs at γ = 1.25, 4, 5, and 10.
+
 ## Core equations
 
 The short version, as plain text:
