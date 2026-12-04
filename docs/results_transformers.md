@@ -42,6 +42,8 @@ Rows with 2 runs are the mean of seeds 0 and 1 (the seed also redraws the task);
 
 ## Option 1, Part B: grokking with mean-field attention
 
+The [richness follow-ups](../results/tf_B/richness-followups/REPORT.md) add γ = 0.75, 3, 5, and 10 using the original 256-head setup.
+
 ![B1](../figures/T_B_grokking.png)
 
 Fourier IPR is measured on the token coordinates of the attention value weights.
