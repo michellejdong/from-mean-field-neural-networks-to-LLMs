@@ -76,3 +76,7 @@ At the same τ = 10,000 and on the same seed-0 split, γ = 20 took 470,705 accep
 ![Accepted updates and held-out score loss for four modulo-10 models at the same cutoff](modulo10-accepted-updates.png)
 
 Run the [figure script](plot_modulo10_steps.py) from this checkout to verify the raw checksums and regenerate the comparison.
+
+## Longer modulo-10 examples across seeds
+
+[Longer modulo-10 examples across three seeds](longer-seed-examples/REPORT.md) compares original and longer trajectories at γ = 20, with held-out predictions and error offsets for each seed.
