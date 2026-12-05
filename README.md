@@ -94,6 +94,10 @@ At 30% training, the two richness settings share the same 2,437 held-out pairs. 
 
 ![Verified held-out crossings and saved observation windows at higher richness](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/971c9f07200d1e75b0f33540539f415d5ef8a1b2/results/high-richness-wide-sweep/phase-coverage.png)
 
+![Held-out accuracy change in percentage points from gamma 10, at the shared original-window cutoff for each comparison](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/971c9f07200d1e75b0f33540539f415d5ef8a1b2/results/high-richness-wide-sweep/matched-richness.png)
+
+Each cell compares the last saved held-out accuracy through the shared original window at the same training fraction. Positive values indicate a higher measured accuracy than the $\gamma=10$ baseline.
+
 The 30%-training $\gamma=50$ continuation first recorded 100% held-out accuracy at $\tau\approx10{,}314.89$, after 22,000 updates beyond the original cutoff. The native stop was armed at $\tau\approx10{,}592.54$ during a scheduled accuracy check. After a disk-full interruption, training resumed from matching weights and history at $\tau\approx13{,}368.15$ with the original stopping target of $\tau\approx31{,}777.62$. Resuming starts a new stability-check interval and logging schedule. [Original histories and recovery records](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/971c9f07200d1e75b0f33540539f415d5ef8a1b2/results/high-richness-wide-sweep/REPORT.md#storage-interruption-and-recovery)
 
 ![Held-out accuracy in the low-training-fraction runs and their continuations beyond function time 10,000](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/971c9f07200d1e75b0f33540539f415d5ef8a1b2/results/high-richness-wide-sweep/longer-trajectories.png)
