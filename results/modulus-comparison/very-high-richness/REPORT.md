@@ -9,7 +9,7 @@ The two composite clocks use the original 40%-training split at seed 0 with widt
 | 10 | 20 | time cutoff | 10,000.00 | 0.15 | — / — / — | 0.00% | 0.00% | 35 |
 | 10 | 50 | time cutoff | 10,000.00 | 0.076 | — / — / — | 3.33% | 0.00% | 177 |
 | 10 | 100 | time cutoff | 10,000.00 | 0.038 | — / — / — | 0.00% | 0.00% | 491 |
-| 10 | 1000 | running at verified checkpoint | 3,050.78 | 0.0042 | — / — / — | 3.33% | 0.00% | — |
+| 10 | 1000 | running at verified checkpoint | 3,829.09 | 0.0042 | — / — / — | 3.33% | 0.00% | — |
 | 54 | 20 | three-times-90% stop | 77.18 | 2.58 | 14.40 / 19.24 / 25.72 | 100.00% | 100.00% | 0 |
 | 54 | 50 | three-times-90% stop | 13.71 | 1.24 | 3.62 / 4.06 / 4.57 | 100.00% | 100.00% | 0 |
 | 54 | 100 | three-times-90% stop | 5.77 | 0.674 | 1.44 / 1.62 / 1.92 | 100.00% | 100.00% | 1 |
@@ -19,7 +19,7 @@ The interim table shows the native γ = 1,000 checkpoints copied into this archi
 
 | p | Saved τ | Saved accepted step | Rollbacks logged at capture |
 | --- | --- | --- | --- |
-| 10 | 3,050.78 | 65668000 | 5618 |
+| 10 | 3,829.09 | 82198000 | 141 |
 
 ![Training and held-out accuracy, score loss, and Fourier concentration for the two clock sizes](stress-curves.png)
 
@@ -42,13 +42,13 @@ Each clock uses a separate common window determined by its shortest included sav
 
 | p | γ | Shared cutoff τ | Last saved τ | Held out | Score loss | Fourier IPR |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10 | 4 | 3,050.78 | 2,900.10 | 0.00% | 0.7103 | 0.20001 |
-| 10 | 5 | 3,050.78 | 2,920.34 | 0.00% | 0.7405 | 0.20308 |
-| 10 | 10 | 3,050.78 | 2,913.52 | 0.00% | 0.7124 | 0.20152 |
-| 10 | 20 | 3,050.78 | 2,902.66 | 0.00% | 0.7545 | 0.20485 |
-| 10 | 50 | 3,050.78 | 2,914.58 | 0.00% | 0.7271 | 0.20875 |
-| 10 | 100 | 3,050.78 | 2,901.07 | 0.00% | 0.7605 | 0.20838 |
-| 10 | 1000 | 3,050.78 | 3,050.78 | 0.00% | 0.9721 | 0.20042 |
+| 10 | 4 | 3,829.09 | 3,651.35 | 0.00% | 0.7103 | 0.20001 |
+| 10 | 5 | 3,829.09 | 3,676.96 | 0.00% | 0.7405 | 0.20308 |
+| 10 | 10 | 3,829.09 | 3,668.00 | 0.00% | 0.7124 | 0.20152 |
+| 10 | 20 | 3,829.09 | 3,654.30 | 0.00% | 0.7545 | 0.20485 |
+| 10 | 50 | 3,829.09 | 3,669.24 | 0.00% | 0.7271 | 0.20875 |
+| 10 | 100 | 3,829.09 | 3,652.23 | 0.00% | 0.7605 | 0.20838 |
+| 10 | 1000 | 3,829.09 | 3,829.09 | 0.00% | 0.9721 | 0.20042 |
 | 54 | 4 | 0.2876 | 0.2 | 0.11% | 0.493 | 0.03648 |
 | 54 | 5 | 0.2876 | 0.24 | 0.06% | 0.493 | 0.03648 |
 | 54 | 10 | 0.2876 | 0.28 | 0.00% | 0.4931 | 0.03648 |
@@ -70,3 +70,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM
 python scripts/run_grokking_long.py --p 10 --frac 0.4 --gamma 1000 --N 512 --seed 0 --wd 0 \
   --tau_max 10000 --stop_factor 3 --save_every_s 120 --outdir /tmp/very-high-richness
 ```
+
+## Checkpoint recovery
+
+The modulo-10 γ = 1,000 process was interrupted by a disk-full error during a save. After storage recovered, the matching history and weights from the last successful uninterrupted save were accessible at τ ≈ 3,779.16, after 81,142,000 accepted updates. Training resumed from that pair with the existing τ = 10,000 cap and the same model, optimizer and stopping rules. The native resume routine began a new stability-check interval and logging schedule. The interim table's console rollback count covers the resumed process and can include attempts after its saved checkpoint. [Recovery checkpoints and console records](recovery/index.json)
