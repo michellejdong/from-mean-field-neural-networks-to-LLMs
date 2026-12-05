@@ -32,6 +32,7 @@ The [transformer extension](docs/TRANSFORMERS.md) analyzes 54 archived runs acro
 | [Interactive tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/) | Start with Outline, work through Content, and use Results to inspect individual training curves. |
 | [What does bigger or smaller mean?](https://michellejdong.github.io/grokking-mean-field-tutorial/important-notes/#measure-guide-title) | Look up how to interpret 18 quantities, with examples drawn from the project. |
 | [Interactive slides](https://michellejdong.github.io/grokking-mean-field-tutorial/slides/) | Walk through the 30-minute talk, choose the slides you want, and download a copy with your edits. |
+| [Offline tutorial](https://github.com/michellejdong/grokking-in-mean-field-tutorial-dec-2026) | Choose **Code → Download ZIP**, extract the six HTML pages together, and open `grokking-mean-field-tutorial.html`. The plots, lookup tables, and slides run locally. |
 | [Setup](docs/SETUP.md) and [key definitions](#key-definitions) | Read the two tasks, the model, and the measurements before looking at the curves. |
 | [Mean-field theory](docs/THEORY.md) and [core equations](#core-equations) | Follow the network, particle flow, tangent kernel, and lazy-limit prediction. |
 | [Results at a glance](#results-at-a-glance) | Compare the richness map, prime and composite clocks, depth, spillover, and transformer experiments. |
@@ -110,11 +111,11 @@ At $\tau=50{,}000$, the 30%-training models both got 23 of the 2,437 held-out pa
 
 Each model answered exactly the same set of held-out pairs correctly at $\tau=10{,}000$ and $\tau=50{,}000$. Eleven wrong predictions changed to other wrong answers at $\gamma=10$ and one did so at $\gamma=20$. These comparisons use the two endpoint weight files for each setting at seed 0. [Reproduce the comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/pair_predictions.py)
 
-The 35%-training $\gamma=10$ run had 490 of 2,263 held-out pairs correct at $\tau=10{,}000$ and 528 correct at $\tau=50{,}000$. It gained 45 correct answers and lost seven, a net gain of 38. [Gains and losses for each completed continuation](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/longer-pair-changes.csv)
+The 35%-training $\gamma=10$ run had 490 of 2,263 held-out pairs correct at $\tau=10{,}000$ and 528 correct at $\tau=50{,}000$. It gained 45 correct answers and lost seven, a net gain of 38. [Gains and losses for each completed continuation](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/longer-pair-changes.csv) · [Explore the table in the tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/results/#longer-pair-changes)
 
 ![Which ordered addition pairs each model solved, with counts for both models and for each model alone](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/pair-overlap.png)
 
-At the original $\tau=10{,}000$ cutoff, the same 2,437 test pairs let us compare four richness settings. The models at $\gamma=10,20,50,100$ got 39, 102, 1,214, and 1,621 right. Of the 1,621 correct at $\gamma=100$, 1,014 were also correct at $\gamma=50$. There were 607 correct only at $\gamma=100$ and 200 only at $\gamma=50$. For $(0,1)$, the two models predicted 1 and 46. For $(0,5)$, they predicted 11 and 5. [Predictions and overlap counts](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/REPORT.md#four-richness-settings-at-the-original-cutoff)
+At the original $\tau=10{,}000$ cutoff, the same 2,437 test pairs let us compare four richness settings. The models at $\gamma=10,20,50,100$ got 39, 102, 1,214, and 1,621 right. Of the 1,621 correct at $\gamma=100$, 1,014 were also correct at $\gamma=50$. There were 607 correct only at $\gamma=100$ and 200 only at $\gamma=50$. For $(0,1)$, the two models predicted 1 and 46. For $(0,5)$, they predicted 11 and 5. [Predictions and overlap counts](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/REPORT.md#four-richness-settings-at-the-original-cutoff) · [Look up an addition pair](https://michellejdong.github.io/grokking-mean-field-tutorial/results/#held-out-sums-four)
 
 ![Counts and percentages of held-out sums that each pair of richness settings solved at function time 10,000](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/original-pair-overlap.png)
 
@@ -359,12 +360,14 @@ Set `--workers` to the number of performance cores.
 
 ### Continue a saved run in a separate directory
 
-The 30%-training modulo-59 example at $\gamma=10$ uses the JSON and matching `_weights.npz` file from the original-window archive. Keep both files under `results/high-richness-wide-sweep/runs/` and run from the repository root. [Original checkpoint and trainer notes](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/REPORT.md#protocol-and-archived-states)
+To continue the 30%-training modulo-59 run at $\gamma=10$, start at the root of the phase-study checkout. The original JSON and matching weights are together in `results/high-richness-wide-sweep/runs/`. Apply the study’s measurement patch once in a clean checkout to record rollback events and the native stopping reason. [Original checkpoint and trainer notes](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3/results/high-richness-wide-sweep/REPORT.md#protocol-and-archived-states)
 
 ```bash
+git apply results/high-richness-wide-sweep/rollback-observations.patch
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 baseline=results/high-richness-wide-sweep/runs/grok_p59_f0.3_g10.0_wd0.0_N512_s0_long.json
 python scripts/run_grokking_long.py --resume "$baseline" --tau_max 50000 \
-  --no_stop --stop_factor 3 --outdir /tmp/grokking-continuation
+  --no_stop --stop_factor 3 --save_every_s 120 --outdir /tmp/grokking-continuation
 ```
 
 The separate output directory preserves the original checkpoint. In this recipe `--no_stop` disables the saturation-and-stable-IPR rule. The trainer can still stop at three times the first recorded 90% held-out time or at its numerical stability limit.
