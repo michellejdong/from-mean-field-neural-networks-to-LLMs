@@ -1,0 +1,72 @@
+/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:58: RuntimeWarning: overflow encountered in matmul
+  F = S @ m.A / (m.gamma * m.N)
+/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:60: RuntimeWarning: overflow encountered in matmul
+  gA = S.T @ R
+/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:61: RuntimeWarning: overflow encountered in matmul
+  G = (R @ m.A.T) * (2.0 * H)
+/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:61: RuntimeWarning: overflow encountered in multiply
+  G = (R @ m.A.T) * (2.0 * H)
+/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:65: RuntimeWarning: overflow encountered in multiply
+  m.W -= speed * (gW + wd * m.W)
+/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:66: RuntimeWarning: overflow encountered in square
+  return 0.5 * float(np.sum((F - D.Ytr) ** 2)) / P
+  blow-up: restored tau=1.01e+04, eta -> 0.015
+  blow-up: restored tau=1.02e+04, eta -> 0.009
+  blow-up: restored tau=1.02e+04, eta -> 0.009
+  blow-up: restored tau=1.03e+04, eta -> 0.009
+  blow-up: restored tau=1.04e+04, eta -> 0.008
+  blow-up: restored tau=1.04e+04, eta -> 0.008
+  blow-up: restored tau=1.05e+04, eta -> 0.008
+  blow-up: restored tau=1.06e+04, eta -> 0.008
+  blow-up: restored tau=1.06e+04, eta -> 0.010
+  blow-up: restored tau=1.07e+04, eta -> 0.009
+  blow-up: restored tau=1.08e+04, eta -> 0.009
+  blow-up: restored tau=1.09e+04, eta -> 0.009
+  blow-up: restored tau=1.09e+04, eta -> 0.009
+  blow-up: restored tau=1.1e+04, eta -> 0.009
+  blow-up: restored tau=1.11e+04, eta -> 0.008
+  blow-up: restored tau=1.11e+04, eta -> 0.008
+  blow-up: restored tau=1.12e+04, eta -> 0.008
+  blow-up: restored tau=1.13e+04, eta -> 0.010
+  blow-up: restored tau=1.14e+04, eta -> 0.010
+  blow-up: restored tau=1.14e+04, eta -> 0.009
+  blow-up: restored tau=1.15e+04, eta -> 0.009
+  blow-up: restored tau=1.16e+04, eta -> 0.009
+  blow-up: restored tau=1.16e+04, eta -> 0.009
+  blow-up: restored tau=1.17e+04, eta -> 0.008
+  blow-up: restored tau=1.18e+04, eta -> 0.008
+  blow-up: restored tau=1.19e+04, eta -> 0.010
+  blow-up: restored tau=1.19e+04, eta -> 0.010
+  blow-up: restored tau=1.2e+04, eta -> 0.010
+  blow-up: restored tau=1.21e+04, eta -> 0.009
+  blow-up: restored tau=1.22e+04, eta -> 0.009
+  blow-up: restored tau=1.22e+04, eta -> 0.009
+  blow-up: restored tau=1.23e+04, eta -> 0.009
+  blow-up: restored tau=1.24e+04, eta -> 0.009
+  blow-up: restored tau=1.25e+04, eta -> 0.010
+  blow-up: restored tau=1.25e+04, eta -> 0.010
+  blow-up: restored tau=1.26e+04, eta -> 0.010
+  blow-up: restored tau=1.27e+04, eta -> 0.010
+  blow-up: restored tau=1.28e+04, eta -> 0.009
+  blow-up: restored tau=1.28e+04, eta -> 0.009
+  blow-up: restored tau=1.29e+04, eta -> 0.009
+  blow-up: restored tau=1.3e+04, eta -> 0.009
+  blow-up: restored tau=1.31e+04, eta -> 0.011
+  blow-up: restored tau=1.32e+04, eta -> 0.011
+  blow-up: restored tau=1.32e+04, eta -> 0.010
+  blow-up: restored tau=1.33e+04, eta -> 0.010
+  blow-up: restored tau=1.34e+04, eta -> 0.010
+  blow-up: restored tau=1.35e+04, eta -> 0.010
+  blow-up: restored tau=1.35e+04, eta -> 0.009
+  blow-up: restored tau=1.36e+04, eta -> 0.009
+  blow-up: restored tau=1.37e+04, eta -> 0.009
+  blow-up: restored tau=1.38e+04, eta -> 0.011
+  blow-up: restored tau=1.39e+04, eta -> 0.011
+Traceback (most recent call last):
+  File "/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py", line 261, in <module>
+    run(a.p, a.frac, a.gamma, a.tau_max, a.seed, a.N, a.wd, resume=a.resume, outdir=a.outdir,
+object address  : 0x1093a6640
+object refcount : 3
+object type     : 0x104a24d70
+object type name: OSError
+object repr     : 

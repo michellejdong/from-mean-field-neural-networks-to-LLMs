@@ -1,6 +1,6 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 69/70 finished original-window records and 1 additional interim record. The longer window has 1 finished and 3 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 69/70 finished original-window records and 1 original-window interim record. The longer window has 2 finished and 2 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
@@ -10,7 +10,7 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 30% | 10 | original window | finished | time cutoff | 10,000.00 | — | 1.60% | 36 |
 | 30% | 20 | original window | finished | time cutoff | 10,000.00 | — | 4.19% | 69 |
 | 30% | 50 | original window | finished | time cutoff | 10,000.00 | — | 49.82% | 143 |
-| 30% | 100 | original window | interim | running checkpoint | 3,856.81 | — | 66.52% | 144 |
+| 30% | 100 | original window | interim | running checkpoint | 5,046.50 | — | 66.52% | 178 |
 | 30% | 1000 | original window | finished | three-times-90% stop | 1.38 | 0.4585 | 99.92% | 1 |
 | 35% | 10 | original window | finished | time cutoff | 10,000.00 | — | 21.65% | 39 |
 | 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
@@ -77,9 +77,9 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 100 | original window | finished | three-times-90% stop | 4.07 | 1.36 | 100.00% | 1 |
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
 | 30% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 1.60% | 133 |
-| 30% | 20 | continuation | interim | running checkpoint | 26,364.32 | — | 4.19% | 148 |
-| 30% | 50 | continuation | interim | running checkpoint | 10,314.89 | 10,314.89 | 100.00% | 147 |
-| 35% | 10 | continuation | interim | running checkpoint | 40,024.63 | — | 23.33% | 154 |
+| 30% | 20 | continuation | interim | running checkpoint | 35,727.40 | — | 4.19% | 184 |
+| 30% | 50 | continuation | interim | running checkpoint | 13,368.15 | 10,314.89 | 100.00% | 188 |
+| 35% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 23.33% | 189 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -89,7 +89,7 @@ The left panel shows the first saved post-update 90% crossing. The right panel s
 
 ![Held-out accuracy for the low-training-fraction runs and the exact longer continuations](longer-trajectories.png)
 
-Dashed curves continue from the archived baseline weights at τ = 10,000. Open endpoints mark running checkpoints. The axis ends at the planned continuation cutoff of τ = 50,000.
+Dashed curves continue from the archived baseline weights at τ = 10,000. Open endpoints mark interim checkpoints. The axis ends at the planned continuation cutoff of τ = 50,000.
 
 ## Matched comparisons
 
@@ -100,10 +100,10 @@ The matched table has 52 higher, 0 lower, and 6 equal held-out values relative t
 | Training | γ | Window | Shared τ | Held out at γ = 10 | Held out at higher γ | Change (points) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 30% | 20 | original | 10,000.00 | 1.60% | 4.19% | +2.59 |
-| 30% | 20 | longer | 26,364.32 | 1.60% | 4.19% | +2.59 |
+| 30% | 20 | longer | 35,727.40 | 1.60% | 4.19% | +2.59 |
 | 30% | 50 | original | 10,000.00 | 1.60% | 49.82% | +48.22 |
-| 30% | 50 | longer | 10,314.89 | 1.60% | 100.00% | +98.40 |
-| 30% | 100 | original | 3,856.81 | 1.60% | 66.52% | +64.92 |
+| 30% | 50 | longer | 13,368.15 | 1.60% | 100.00% | +98.40 |
+| 30% | 100 | original | 5,046.50 | 1.64% | 66.52% | +64.87 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
@@ -158,7 +158,6 @@ The matched table has 52 higher, 0 lower, and 6 equal held-out values relative t
 | 95% | 100 | original | 4.07 | 0.00% | 100.00% | +100.00 |
 | 95% | 1000 | original | 0.2876 | 0.00% | 100.00% | +100.00 |
 
-
 ![Held-out change at the same clock and training fraction](matched-richness.png)
 
 ## Protocol and archived states
@@ -168,3 +167,7 @@ The two-layer model uses the original seed-0 ordered-pair split for each fractio
 A periodic save can record a 90% crossing before the next scheduled accuracy check arms the native stopping rule. The manifest reports the first retained 90% observation. The raw history records the armed trigger under `config.stop_90_tau` when it is available.
 
 The modulo-59 40%-training γ = 10 record was reused from the clock study under its original pin. New states were checked against the seeded data and the exact saved weights. The raw log includes accepted function time, accepted steps, score loss, accuracy, and Fourier IPR. The structured rollback log includes attempted and restored times, step counts, and the next proposed step size. Immutable interim checkpoints are sourced from the JSON embedded in the native saved weights.
+
+## Storage interruption and recovery
+
+On December 4, a disk-full error interrupted the 30%-training γ = 100 original run and the γ = 50 continuation. The table archives the matching histories and weights used to resume them at τ ≈ 5,046.50 and 13,368.15. These are the latest matching pairs we could read when restarting. The resumed γ = 100 run retains its original τ = 10,000 cap. The resumed γ = 50 continuation restores the previously armed trigger at τ ≈ 10,592.54, so its three-times-90% stopping target stays at τ ≈ 31,777.62. The native resume routine starts a new stability-check interval and logging schedule. [Recovery checkpoints and console receipts](recovery/index.json) · [Trigger restoration patch](recovery/restore-armed-trigger.patch)
