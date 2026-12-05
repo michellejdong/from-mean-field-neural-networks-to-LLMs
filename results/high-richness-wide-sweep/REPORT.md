@@ -1,6 +1,6 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 67/70 finished original-window records and 3 additional interim records. The longer window has 0 finished and 2 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 68/70 finished original-window records and 2 additional interim records. The longer window has 0 finished and 3 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
@@ -8,9 +8,9 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 40% | 10 | original window | archived reference | three-times-90% stop | 308.91 | 102.95 | 100.00% | 0 |
 | 30% | 10 | original window | finished | time cutoff | 10,000.00 | — | 1.60% | 36 |
-| 30% | 20 | original window | interim | running checkpoint | 4,770.56 | — | 4.19% | 35 |
-| 30% | 50 | original window | interim | running checkpoint | 1,769.34 | — | 49.86% | 34 |
-| 30% | 100 | original window | interim | running checkpoint | 625.75 | — | 66.52% | 32 |
+| 30% | 20 | original window | finished | time cutoff | 10,000.00 | — | 4.19% | 69 |
+| 30% | 50 | original window | interim | running checkpoint | 3,916.81 | — | 49.82% | 70 |
+| 30% | 100 | original window | interim | running checkpoint | 1,450.31 | — | 66.52% | 69 |
 | 30% | 1000 | original window | finished | three-times-90% stop | 1.38 | 0.4585 | 99.92% | 1 |
 | 35% | 10 | original window | finished | time cutoff | 10,000.00 | — | 21.65% | 39 |
 | 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
@@ -76,24 +76,32 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 50 | original window | finished | three-times-90% stop | 8.58 | 2.86 | 100.00% | 0 |
 | 95% | 100 | original window | finished | three-times-90% stop | 4.07 | 1.36 | 100.00% | 1 |
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
-| 30% | 10 | continuation | interim | running checkpoint | 11,654.87 | — | 1.60% | 42 |
-| 35% | 10 | continuation | interim | running checkpoint | 10,704.03 | — | 23.46% | 42 |
+| 30% | 10 | continuation | interim | running checkpoint | 23,189.37 | — | 1.60% | 77 |
+| 30% | 20 | continuation | interim | running checkpoint | 10,414.06 | — | 4.19% | 71 |
+| 35% | 10 | continuation | interim | running checkpoint | 18,999.07 | — | 23.46% | 74 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
 The left panel shows the first saved post-update 90% crossing. The right panel shows each cell's most recent verified horizon. Pending cells are blank. The availability ledger distinguishes interim checkpoints, restored stability endpoints, early stops after crossing, and saves at the planned cutoff.
 
+## Low-training-fraction trajectories
+
+![Held-out accuracy for the low-training-fraction runs and the exact longer continuations](longer-trajectories.png)
+
+Dashed curves continue from the archived baseline weights at τ = 10,000. Open endpoints mark running checkpoints. The axis ends at the planned continuation cutoff of τ = 50,000.
+
 ## Matched comparisons
 
 At each training fraction the archive compares every available higher γ with γ = 10 through the smaller saved horizon, capped at τ = 10,000 for the original window. Both values come from their last observation at or before that shared cutoff. The table includes each time, held-out accuracy and loss, Fourier IPR, and whether 90% was recorded inside the comparison. A longer paired window is available when both settings have a saved continuation. [Matched measurements](matched-richness.csv)
 
-The matched table has 50 higher, 0 lower, and 6 equal held-out values relative to γ = 10. In 3 windows neither setting recorded a 90% crossing. The CSV marks a trailing below-90% plateau when the last three or more consecutive checkpoints span at least 100 τ, vary by at most five percentage points, and occur at or after twice the first 99% training checkpoint.
+The matched table has 51 higher, 0 lower, and 6 equal held-out values relative to γ = 10. In 4 windows neither setting recorded a 90% crossing. The CSV marks a trailing below-90% plateau when the last three or more consecutive checkpoints span at least 100 τ, vary by at most five percentage points, and occur at or after twice the first 99% training checkpoint.
 
 | Training | γ | Window | Shared τ | Held out at γ = 10 | Held out at higher γ | Change (points) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 30% | 20 | original | 4,770.56 | 1.64% | 4.19% | +2.54 |
-| 30% | 50 | original | 1,769.34 | 1.60% | 49.86% | +48.26 |
-| 30% | 100 | original | 625.75 | 1.64% | 66.52% | +64.87 |
+| 30% | 20 | original | 10,000.00 | 1.60% | 4.19% | +2.59 |
+| 30% | 20 | longer | 10,414.06 | 1.60% | 4.19% | +2.59 |
+| 30% | 50 | original | 3,916.81 | 1.64% | 49.82% | +48.17 |
+| 30% | 100 | original | 1,450.31 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
