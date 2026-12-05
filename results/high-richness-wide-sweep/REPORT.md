@@ -1,6 +1,6 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains all 70 finished original-window records, including one previously archived reference. The longer runs have 3 finished trajectories and 2 interim checkpoints. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains all 70 finished original-window records, including one previously archived reference. The longer runs have 4 finished trajectories and 1 interim checkpoint. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
@@ -78,9 +78,9 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
 | 30% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 1.60% | 133 |
 | 30% | 20 | continuation | finished | time cutoff | 50,000.00 | — | 4.19% | 236 |
-| 30% | 50 | continuation | interim | running checkpoint | 27,885.94 | 10,314.89 | 100.00% | 339 |
+| 30% | 50 | continuation | finished | three-times-90% stop | 31,777.62 | 10,314.89 | 100.00% | 370 |
 | 35% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 23.33% | 189 |
-| 30% | 100 | continuation | interim | running checkpoint | 10,130.26 | — | 66.52% | 306 |
+| 30% | 100 | continuation | interim | running checkpoint | 11,494.57 | — | 66.52% | 338 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -103,9 +103,9 @@ The matched table has 53 higher, 0 lower, and 6 equal held-out values relative t
 | 30% | 20 | original | 10,000.00 | 1.60% | 4.19% | +2.59 |
 | 30% | 20 | longer | 50,000.00 | 1.60% | 4.19% | +2.59 |
 | 30% | 50 | original | 10,000.00 | 1.60% | 49.82% | +48.22 |
-| 30% | 50 | longer | 27,885.94 | 1.60% | 100.00% | +98.40 |
+| 30% | 50 | longer | 31,777.62 | 1.60% | 100.00% | +98.40 |
 | 30% | 100 | original | 10,000.00 | 1.60% | 66.52% | +64.92 |
-| 30% | 100 | longer | 10,130.26 | 1.60% | 66.52% | +64.92 |
+| 30% | 100 | longer | 11,494.57 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
@@ -172,6 +172,8 @@ The modulo-59 40%-training γ = 10 record was reused from the clock study under 
 
 The last original window, 30% training at γ = 100, reached τ = 10,000 after 2,491,782 accepted updates. It fit all 1,044 training pairs and solved 1,621 of the 2,437 held-out pairs (66.52%). Its highest saved held-out accuracy during the original window was 71.89%. The longer run starts from those exact endpoint weights. [Final native console](recovery/original-gamma-100-final-console.txt) · [Original and longer run records](manifest.csv)
 
+The 30%-training γ = 50 trajectory ended at τ = 31,777.623699680626 after 2,737,095 accepted updates, at the original three-times-90% stopping rule. Its first saved perfect score was at τ = 10,314.890676003415. A scheduled check armed the stop at τ = 10,592.53903106591, giving a target of 31,777.61709319773. All 92 saved observations from the first perfect score through the endpoint classified all 2,437 held-out pairs correctly. The original cutoff at τ = 10,000 had 1,214 correct on the same split. Each native resume restarted the stability-check interval and the logging schedule, which limits what this trajectory alone can tell us about the timing of the gain. [Final native console](recovery/continuation-gamma-50-final-console.txt) · [Completed longer history and weights](manifest.csv)
+
 ## Which held-out sums did the models solve?
 
 At 30% training, γ = 10 and γ = 20 saw the same 1,044 training pairs, leaving 2,437 ordered pairs for evaluation. At τ = 50,000 the two models both solved 23 of those pairs. Another 16 were correct only at γ = 10 and 79 only at γ = 20. Both models missed the remaining 2,319. The net gain of 63 correct predictions accounts for the 2.59 percentage point difference in held-out accuracy.
@@ -185,6 +187,19 @@ The four archived weight files also let us check what happened to individual pre
 | (1, 47) | 48 | 48 | 48 |
 
 ![Ordered-pair map and counts of held-out problems answered correctly by each model at function time 50,000](pair-overlap.png)
+
+### Which answers changed during the longer runs?
+
+The original and longer weights make a prediction for every held-out pair on the same seeded split. A gain is a wrong answer at the original cutoff that was correct at the longer endpoint. A loss is a correct answer at the original cutoff that was wrong at the longer endpoint. The endpoint comparison counts changes in either direction. [Full counts and weight paths](longer-pair-changes.csv)
+
+| Training | γ | Longer endpoint τ | Held-out pairs | Correct at τ = 10,000 | Correct at longer endpoint | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30% | 10 | 50,000 | 2,437 | 39 | 39 | 0 | 0 |
+| 30% | 20 | 50,000 | 2,437 | 102 | 102 | 0 | 0 |
+| 30% | 50 | 31,777.62 | 2,437 | 1,214 | 2,437 | 1,223 | 0 |
+| 35% | 10 | 50,000 | 2,263 | 490 | 528 | 45 | 7 |
+
+At 35% training and γ = 10, the net gain of 38 comes from 45 newly correct pairs and seven formerly correct pairs. At 30% training, the γ = 10 and 20 models each retained exactly their original set of correct answers at τ = 50,000.
 
 ### Four richness settings at the original cutoff
 

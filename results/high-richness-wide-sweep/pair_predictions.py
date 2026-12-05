@@ -1,4 +1,4 @@
-"""Rebuild the modulo-59 pair comparison from the four original and two extended endpoints."""
+"""Replay the matched modulo-59 weights and compare held-out predictions."""
 
 import csv
 import hashlib
@@ -30,8 +30,8 @@ def endpoint_predictions(row, train, held):
         assert hashlib.sha256(raw).hexdigest() == row["history_sha256"]
         data = json.loads(raw)
         config, log = data["config"], data["log"]
-        assert config["finished"] and config["stop_reason"] == "time cutoff"
-        assert (config["p"], config["frac"], config["seed"]) == (MODULUS, 0.3, 0)
+        assert config["finished"] and config["stop_reason"] == row["stop_reason"]
+        assert (config["p"], config["frac"], config["seed"]) == (MODULUS, float(row["train_fraction"]), 0)
         assert log["tau"][-1] == float(row["tau_end"])
         embedding = np.ascontiguousarray(saved["W"].T)
         readout = saved["A"]
@@ -119,6 +119,41 @@ def draw_original_overlap(target, predictions):
     return shared
 
 
+def continuation_changes(rows):
+    """Count gains and losses on the same examples at the original and longer endpoints."""
+    originals = {(r["train_fraction"], r["gamma"]): r for r in rows if r["stage"] == "original window"}
+    changes = []
+    for final in sorted(rows, key=lambda r: (float(r["train_fraction"]), float(r["gamma"]))):
+        if final["stage"] != "continuation" or final["release_status"] != "finished":
+            continue
+        original = originals[final["train_fraction"], final["gamma"]]
+        assert final["baseline_checkpoint_sha256"] == original["checkpoint_sha256"]
+        assert final["baseline_history_sha256"] == original["history_sha256"]
+        order = np.random.default_rng(0).permutation(MODULUS ** 2)
+        split = round(len(order) * float(final["train_fraction"]))
+        train, held = order[:split], order[split:]
+        a, b = divmod(held, MODULUS)
+        target = (a + b) % MODULUS
+        before, after = (endpoint_predictions(row, train, held) for row in (original, final))
+        right_before, right_after = before == target, after == target
+        gained = np.count_nonzero(~right_before & right_after)
+        lost = np.count_nonzero(right_before & ~right_after)
+        assert right_after.sum() - right_before.sum() == gained - lost
+        changes.append(dict(train_fraction=final["train_fraction"], gamma=final["gamma"],
+                            held_out_pairs=len(held), original_tau=original["tau_end"], longer_tau=final["tau_end"],
+                            longer_stop=final["stop_reason"], original_correct=int(right_before.sum()),
+                            longer_correct=int(right_after.sum()), correct_at_both=np.count_nonzero(right_before & right_after),
+                            gained=gained, lost=lost, wrong_at_both=np.count_nonzero(~right_before & ~right_after),
+                            changed_between_wrong_labels=np.count_nonzero(~right_before & ~right_after & (before != after)),
+                            original_weights=original["checkpoint"], longer_weights=final["checkpoint"]))
+    with (ARCHIVE / "longer-pair-changes.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=changes[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(changes)
+    for change in changes:
+        print("Longer endpoint:", change["train_fraction"], change["gamma"], "gained", change["gained"], "lost", change["lost"])
+
+
 def main():
     order = np.random.default_rng(0).permutation(MODULUS ** 2)
     split = round(.30 * len(order))
@@ -130,12 +165,14 @@ def main():
     columns += [(10_000, gamma) for gamma in ORIGINAL_RICHNESSES if gamma not in LONG_RICHNESSES]
     predictions = {}
     with (ARCHIVE / "manifest.csv").open(newline="") as file:
-        for row in csv.DictReader(file):
-            gamma = float(row["gamma"])
-            time = float(row["tau_end"])
-            if float(row["train_fraction"]) == .3 and (time, gamma) in columns:
-                assert (time, gamma) not in predictions and float(row["final_train_accuracy"]) == 1.0
-                predictions[time, gamma] = endpoint_predictions(row, train, held)
+        rows = list(csv.DictReader(file))
+    for row in rows:
+        gamma = float(row["gamma"])
+        time = float(row["tau_end"])
+        if float(row["train_fraction"]) == .3 and (time, gamma) in columns:
+            assert (time, gamma) not in predictions and float(row["final_train_accuracy"]) == 1.0
+            assert row["stop_reason"] == "time cutoff"
+            predictions[time, gamma] = endpoint_predictions(row, train, held)
     assert set(predictions) == set(columns)
     with (ARCHIVE / "pair-predictions.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
@@ -153,6 +190,7 @@ def main():
               "gained a correct answer", np.sum((before != target) & (after == target)),
               "lost a correct answer", np.sum((before == target) & (after != target)))
     draw(held, target, predictions)
+    continuation_changes(rows)
     shared = draw_original_overlap(target, predictions)
     print("Correct on both at τ = 10,000 by richness", ORIGINAL_RICHNESSES, shared.tolist())
 
