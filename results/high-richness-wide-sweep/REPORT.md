@@ -1,6 +1,6 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 68/70 finished original-window records and 2 additional interim records. The longer window has 1 finished and 2 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 69/70 finished original-window records and 1 additional interim record. The longer window has 1 finished and 3 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
@@ -9,8 +9,8 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 40% | 10 | original window | archived reference | three-times-90% stop | 308.91 | 102.95 | 100.00% | 0 |
 | 30% | 10 | original window | finished | time cutoff | 10,000.00 | — | 1.60% | 36 |
 | 30% | 20 | original window | finished | time cutoff | 10,000.00 | — | 4.19% | 69 |
-| 30% | 50 | original window | interim | running checkpoint | 9,216.57 | — | 49.82% | 136 |
-| 30% | 100 | original window | interim | running checkpoint | 3,447.02 | — | 66.52% | 134 |
+| 30% | 50 | original window | finished | time cutoff | 10,000.00 | — | 49.82% | 143 |
+| 30% | 100 | original window | interim | running checkpoint | 3,856.81 | — | 66.52% | 144 |
 | 30% | 1000 | original window | finished | three-times-90% stop | 1.38 | 0.4585 | 99.92% | 1 |
 | 35% | 10 | original window | finished | time cutoff | 10,000.00 | — | 21.65% | 39 |
 | 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
@@ -77,8 +77,9 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 100 | original window | finished | three-times-90% stop | 4.07 | 1.36 | 100.00% | 1 |
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
 | 30% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 1.60% | 133 |
-| 30% | 20 | continuation | interim | running checkpoint | 23,560.21 | — | 4.19% | 134 |
-| 35% | 10 | continuation | interim | running checkpoint | 36,426.26 | — | 23.33% | 141 |
+| 30% | 20 | continuation | interim | running checkpoint | 26,364.32 | — | 4.19% | 148 |
+| 30% | 50 | continuation | interim | running checkpoint | 10,314.89 | 10,314.89 | 100.00% | 147 |
+| 35% | 10 | continuation | interim | running checkpoint | 40,024.63 | — | 23.33% | 154 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -94,14 +95,15 @@ Dashed curves continue from the archived baseline weights at τ = 10,000. Open e
 
 At each training fraction the archive compares every available higher γ with γ = 10 through the smaller saved horizon, capped at τ = 10,000 for the original window. Both values come from their last observation at or before that shared cutoff. The table includes each time, held-out accuracy and loss, Fourier IPR, and whether 90% was recorded inside the comparison. A longer paired window is available when both settings have a saved continuation. [Matched measurements](matched-richness.csv)
 
-The matched table has 51 higher, 0 lower, and 6 equal held-out values relative to γ = 10. In 4 windows neither setting recorded a 90% crossing. The CSV marks a trailing below-90% plateau when the last three or more consecutive checkpoints span at least 100 τ, vary by at most five percentage points, and occur at or after twice the first 99% training checkpoint.
+The matched table has 52 higher, 0 lower, and 6 equal held-out values relative to γ = 10. In 4 windows neither setting recorded a 90% crossing. The CSV marks a trailing below-90% plateau when the last three or more consecutive checkpoints span at least 100 τ, vary by at most five percentage points, and occur at or after twice the first 99% training checkpoint.
 
 | Training | γ | Window | Shared τ | Held out at γ = 10 | Held out at higher γ | Change (points) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 30% | 20 | original | 10,000.00 | 1.60% | 4.19% | +2.59 |
-| 30% | 20 | longer | 23,560.21 | 1.60% | 4.19% | +2.59 |
-| 30% | 50 | original | 9,216.57 | 1.60% | 49.82% | +48.22 |
-| 30% | 100 | original | 3,447.02 | 1.60% | 66.52% | +64.92 |
+| 30% | 20 | longer | 26,364.32 | 1.60% | 4.19% | +2.59 |
+| 30% | 50 | original | 10,000.00 | 1.60% | 49.82% | +48.22 |
+| 30% | 50 | longer | 10,314.89 | 1.60% | 100.00% | +98.40 |
+| 30% | 100 | original | 3,856.81 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
@@ -162,5 +164,7 @@ The matched table has 51 higher, 0 lower, and 6 equal held-out values relative t
 ## Protocol and archived states
 
 The two-layer model uses the original seed-0 ordered-pair split for each fraction, width 512, quadratic activation, paired initialization, and zero weight decay. The original wide-sweep queue uses the adaptive trainer through τ = 10,000, disables the saturation-and-stable-IPR rule, and stops at three times the recorded held-out 90% threshold when that comes sooner. The original-window file is preserved for any priority run that reached τ = 10,000 below 90%. Its continuation starts from those exact weights through a planned τ = 50,000 with the same stopping rule. The native resume routine starts a new stability-check interval and logging schedule. A stability-limit endpoint preserves the restored weights at the time the next attempted step cannot be taken. [Historical queue](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/scripts/night_queue.py#L32-L56) · [Measurement patch](rollback-observations.patch) · [Rollback measurements](rollbacks.csv)
+
+A periodic save can record a 90% crossing before the next scheduled accuracy check arms the native stopping rule. The manifest reports the first retained 90% observation. The raw history records the armed trigger under `config.stop_90_tau` when it is available.
 
 The modulo-59 40%-training γ = 10 record was reused from the clock study under its original pin. New states were checked against the seeded data and the exact saved weights. The raw log includes accepted function time, accepted steps, score loss, accuracy, and Fourier IPR. The structured rollback log includes attempted and restored times, step counts, and the next proposed step size. Immutable interim checkpoints are sourced from the JSON embedded in the native saved weights.
