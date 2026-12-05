@@ -18,7 +18,7 @@ The sweep schedules 13 richness values from 100 to 10,000,000,000. This archive 
 | 10,000,000 | finished | three-times-90% stop | 1.7192e-05 | 12,486 | 2,453 | 6 | 5.7305e-06 | 2,935 | 100.00% | 100.00% | 7.8125e-10–2.5e-09 |
 | 100,000,000 | finished | three-times-90% stop | 1.7168e-06 | 45,612 | 16,396 | 14 | 5.7227e-07 | 7,120 | 100.00% | 100.00% | 1.6941e-11–1.25e-10 |
 | 1,000,000,000 | finished | three-times-90% stop | 1.6206e-07 | 140,656 | 46,599 | 31 | 5.4019e-08 | 7,189 | 100.00% | 100.00% | 4.6365e-13–1.25e-11 |
-| 10,000,000,000 | interim | running checkpoint | 1.2058e-08 | 288,000 | 89,937 | 54 | 5.3994e-09 | 13,082 | 100.00% | 100.00% | 1.1479e-14–1.25e-12 |
+| 10,000,000,000 | finished | three-times-90% stop | 1.6198e-08 | 519,740 | 159,937 | 89 | 5.3994e-09 | 13,082 | 100.00% | 100.00% | 1.1479e-14–1.25e-12 |
 
 ![Held-out accuracy and loss over function time and accepted updates, with the retained step schedules](compute-and-accuracy.png)
 
@@ -30,7 +30,7 @@ The left panel multiplies each recorded crossing time by γ so a flat band would
 
 ## Matched time and update counts
 
-The common window for all included settings reaches τ = 1.2058e-08 on the function-time axis and 1,279 on the accepted-update axis. The following comparison keeps the original 1,279-update budget even when a setting has fewer saved updates. Each value comes from the last recorded point at or before the budget. The CSV also pairs each higher richness with the two historical runs and marks comparisons that use only an initialization sample. [Common, fixed-budget, and pairwise measurements](matched-windows.csv)
+The common window for all included settings reaches τ = 1.6198e-08 on the function-time axis and 1,279 on the accepted-update axis. The following comparison keeps the original 1,279-update budget even when a setting has fewer saved updates. Each value comes from the last recorded point at or before the budget. The CSV also pairs each higher richness with the two historical runs and marks comparisons that use only an initialization sample. [Common, fixed-budget, and pairwise measurements](matched-windows.csv)
 
 | γ | Saved update | Saved τ | Train | Held out | Covers 1,279 updates |
 | --- | --- | --- | --- | --- | --- |
