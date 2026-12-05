@@ -80,7 +80,7 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 30% | 20 | continuation | finished | time cutoff | 50,000.00 | — | 4.19% | 236 |
 | 30% | 50 | continuation | finished | three-times-90% stop | 31,777.62 | 10,314.89 | 100.00% | 370 |
 | 35% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 23.33% | 189 |
-| 30% | 100 | continuation | interim | running checkpoint | 11,494.57 | — | 66.52% | 338 |
+| 30% | 100 | continuation | interim | running checkpoint | 20,061.14 | — | 66.52% | 524 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -105,7 +105,7 @@ The matched table has 53 higher, 0 lower, and 6 equal held-out values relative t
 | 30% | 50 | original | 10,000.00 | 1.60% | 49.82% | +48.22 |
 | 30% | 50 | longer | 31,777.62 | 1.60% | 100.00% | +98.40 |
 | 30% | 100 | original | 10,000.00 | 1.60% | 66.52% | +64.92 |
-| 30% | 100 | longer | 11,494.57 | 1.60% | 66.52% | +64.92 |
+| 30% | 100 | longer | 20,061.14 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
@@ -173,6 +173,16 @@ The modulo-59 40%-training γ = 10 record was reused from the clock study under 
 The last original window, 30% training at γ = 100, reached τ = 10,000 after 2,491,782 accepted updates. It fit all 1,044 training pairs and solved 1,621 of the 2,437 held-out pairs (66.52%). Its highest saved held-out accuracy during the original window was 71.89%. The longer run starts from those exact endpoint weights. [Final native console](recovery/original-gamma-100-final-console.txt) · [Original and longer run records](manifest.csv)
 
 The 30%-training γ = 50 trajectory ended at τ = 31,777.623699680626 after 2,737,095 accepted updates, at the original three-times-90% stopping rule. Its first saved perfect score was at τ = 10,314.890676003415. A scheduled check armed the stop at τ = 10,592.53903106591, giving a target of 31,777.61709319773. All 92 saved observations from the first perfect score through the endpoint classified all 2,437 held-out pairs correctly. The original cutoff at τ = 10,000 had 1,214 correct on the same split. Each native resume restarted the stability-check interval and the logging schedule, which limits what this trajectory alone can tell us about the timing of the gain. [Final native console](recovery/continuation-gamma-50-final-console.txt) · [Completed longer history and weights](manifest.csv)
+
+### Replaying the first checkpoint past twice the original window
+
+The first archived continuation save beyond twice the original window is at τ ≈ 20,061.14, after 4,585,782 accepted updates. The γ = 100 model at 30% training got 1,621 of 2,437 held-out sums correct (66.52%). Every predicted label matched its value at τ = 10,000, including the 816 wrong answers. Held-out score loss moved from 0.53023690 to 0.53024322. The continuation has a planned cap of τ = 50,000. [Counts and paths to both sets of weights](interim/long/grok_p59_f0.3_g100.0_wd0.0_N512_s0_long-4585782/pair-changes.csv)
+
+From this study revision, run the following command to reproduce the comparison.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python results/high-richness-wide-sweep/pair_predictions.py --compare 0.30 100
+```
 
 ## Which held-out sums did the models solve?
 
