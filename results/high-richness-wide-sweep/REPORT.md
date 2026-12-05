@@ -1,18 +1,18 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 65/70 finished original-window records, 5 additional interim records, and 0 finished continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 67/70 finished original-window records and 3 additional interim records. The longer window has 0 finished and 2 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
 | Training | γ | Window | State | Native stop | Saved τ | First held τ90 | Held out | Rollbacks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 40% | 10 | original window | archived reference | three-times-90% stop | 308.91 | 102.95 | 100.00% | 0 |
-| 30% | 10 | original window | interim | running checkpoint | 5,030.71 | — | 1.64% | 17 |
-| 30% | 20 | original window | interim | running checkpoint | 1,126.66 | — | 4.23% | 7 |
-| 30% | 50 | original window | interim | running checkpoint | 395.38 | — | 50.10% | 7 |
-| 30% | 100 | original window | interim | running checkpoint | 108.39 | — | 67.17% | 6 |
+| 30% | 10 | original window | finished | time cutoff | 10,000.00 | — | 1.60% | 36 |
+| 30% | 20 | original window | interim | running checkpoint | 4,770.56 | — | 4.19% | 35 |
+| 30% | 50 | original window | interim | running checkpoint | 1,769.34 | — | 49.86% | 34 |
+| 30% | 100 | original window | interim | running checkpoint | 625.75 | — | 66.52% | 32 |
 | 30% | 1000 | original window | finished | three-times-90% stop | 1.38 | 0.4585 | 99.92% | 1 |
-| 35% | 10 | original window | interim | running checkpoint | 5,115.37 | — | 21.56% | 19 |
+| 35% | 10 | original window | finished | time cutoff | 10,000.00 | — | 21.65% | 39 |
 | 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
 | 35% | 50 | original window | finished | three-times-90% stop | 27.51 | 9.17 | 100.00% | 0 |
 | 35% | 100 | original window | finished | three-times-90% stop | 7.70 | 2.56 | 100.00% | 0 |
@@ -76,6 +76,8 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 50 | original window | finished | three-times-90% stop | 8.58 | 2.86 | 100.00% | 0 |
 | 95% | 100 | original window | finished | three-times-90% stop | 4.07 | 1.36 | 100.00% | 1 |
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
+| 30% | 10 | continuation | interim | running checkpoint | 11,654.87 | — | 1.60% | 42 |
+| 35% | 10 | continuation | interim | running checkpoint | 10,704.03 | — | 23.46% | 42 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -89,9 +91,9 @@ The matched table has 50 higher, 0 lower, and 6 equal held-out values relative t
 
 | Training | γ | Window | Shared τ | Held out at γ = 10 | Held out at higher γ | Change (points) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 30% | 20 | original | 1,126.66 | 1.60% | 4.23% | +2.63 |
-| 30% | 50 | original | 395.38 | 1.85% | 50.10% | +48.26 |
-| 30% | 100 | original | 108.39 | 1.35% | 67.17% | +65.82 |
+| 30% | 20 | original | 4,770.56 | 1.64% | 4.19% | +2.54 |
+| 30% | 50 | original | 1,769.34 | 1.60% | 49.86% | +48.26 |
+| 30% | 100 | original | 625.75 | 1.64% | 66.52% | +64.87 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
