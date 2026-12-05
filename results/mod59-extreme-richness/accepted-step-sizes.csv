@@ -3,8 +3,13 @@ gamma,history,first_step,last_step,count,eta
 1000.0,results/high-richness-wide-sweep/runs/grok_p59_f0.5_g1000.0_wd0.0_N512_s0_long.json,1,1525,1525,0.0002
 10000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000.0_wd0.0_N512_s0_long.json,1,2000,2000,1e-05
 10000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000.0_wd0.0_N512_s0_long.json,2001,2030,30,1.25e-05
+50000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g50000.0_wd0.0_N512_s0_long.json,1,2000,2000,1e-06
+50000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g50000.0_wd0.0_N512_s0_long.json,2001,3487,1487,1.2499999999999999e-06
 100000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g100000.0_wd0.0_N512_s0_long.json,1,2000,2000,5e-07
 100000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g100000.0_wd0.0_N512_s0_long.json,2001,3314,1314,6.249999999999999e-07
+250000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g250000.0_wd0.0_N512_s0_long.json,1,2000,2000,1.0000000000000001e-07
+250000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g250000.0_wd0.0_N512_s0_long.json,2001,4000,2000,1.2500000000000002e-07
+250000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g250000.0_wd0.0_N512_s0_long.json,4001,5784,1784,1.5625000000000004e-07
 1000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g1000000.0_wd0.0_N512_s0_long.json,1,2000,2000,2.5000000000000002e-08
 1000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g1000000.0_wd0.0_N512_s0_long.json,2001,4000,2000,1.5625000000000003e-08
 1000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g1000000.0_wd0.0_N512_s0_long.json,4001,8000,4000,1.9531250000000005e-08
@@ -14,3 +19,5 @@ gamma,history,first_step,last_step,count,eta
 10000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000000.0_wd0.0_N512_s0_long.json,4001,6000,2000,9.765625e-10
 10000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000000.0_wd0.0_N512_s0_long.json,6001,10000,4000,1.2207031249999999e-09
 10000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000000.0_wd0.0_N512_s0_long.json,10001,12486,2486,1.5258789062499999e-09
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,1,2000,2000,1.25e-10
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,2001,4000,2000,7.8125e-11

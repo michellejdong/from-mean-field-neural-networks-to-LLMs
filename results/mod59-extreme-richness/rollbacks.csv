@@ -2,9 +2,16 @@ gamma,history,rejected_updates,attempted_step,attempted_tau,attempted_dt,restore
 1000.0,results/high-richness-wide-sweep/runs/grok_p59_f0.5_g1000.0_wd0.0_N512_s0_long.json,205,205,0.08199999999999973,0.0004,0,0.0,0.0002,
 10000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000.0_wd0.0_N512_s0_long.json,154,154,0.0061600000000000136,4e-05,0,0.0,2e-05,nonfinite loss
 10000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000.0_wd0.0_N512_s0_long.json,310,310,0.0062000000000000145,2e-05,0,0.0,1e-05,nonfinite loss
+50000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g50000.0_wd0.0_N512_s0_long.json,133,133,0.0010639999999999979,8e-06,0,0.0,4e-06,nonfinite loss
+50000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g50000.0_wd0.0_N512_s0_long.json,258,258,0.001031999999999999,4e-06,0,0.0,2e-06,nonfinite loss
+50000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g50000.0_wd0.0_N512_s0_long.json,580,580,0.0011600000000000152,2e-06,0,0.0,1e-06,nonfinite loss
 100000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g100000.0_wd0.0_N512_s0_long.json,120,120,0.00047999999999999904,4e-06,0,0.0,2e-06,nonfinite loss
 100000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g100000.0_wd0.0_N512_s0_long.json,280,280,0.0005600000000000006,2e-06,0,0.0,1e-06,nonfinite loss
 100000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g100000.0_wd0.0_N512_s0_long.json,560,560,0.0005600000000000071,1e-06,0,0.0,5e-07,nonfinite loss
+250000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g250000.0_wd0.0_N512_s0_long.json,82,82,0.0001312,1.6000000000000001e-06,0,0.0,8.000000000000001e-07,nonfinite loss
+250000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g250000.0_wd0.0_N512_s0_long.json,251,251,0.00020079999999999965,8.000000000000001e-07,0,0.0,4.0000000000000003e-07,nonfinite loss
+250000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g250000.0_wd0.0_N512_s0_long.json,557,557,0.00022280000000000205,4.0000000000000003e-07,0,0.0,2.0000000000000002e-07,nonfinite loss
+250000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g250000.0_wd0.0_N512_s0_long.json,1288,1288,0.0002576000000000046,2.0000000000000002e-07,0,0.0,1.0000000000000001e-07,nonfinite loss
 1000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g1000000.0_wd0.0_N512_s0_long.json,80,80,3.199999999999999e-05,4.0000000000000003e-07,0,0.0,2.0000000000000002e-07,nonfinite loss
 1000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g1000000.0_wd0.0_N512_s0_long.json,164,164,3.280000000000008e-05,2.0000000000000002e-07,0,0.0,1.0000000000000001e-07,nonfinite loss
 1000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g1000000.0_wd0.0_N512_s0_long.json,505,505,5.050000000000039e-05,1.0000000000000001e-07,0,0.0,5.0000000000000004e-08,nonfinite loss
@@ -16,3 +23,9 @@ gamma,history,rejected_updates,attempted_step,attempted_tau,attempted_dt,restore
 10000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000000.0_wd0.0_N512_s0_long.json,974,974,4.8699999999999585e-06,5e-09,0,0.0,2.5e-09,nonfinite loss
 10000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000000.0_wd0.0_N512_s0_long.json,116,2116,5.362500000000164e-06,3.125e-09,2000,5.000000000000155e-06,1.5625e-09,nonfinite loss
 10000000.0,results/mod59-extreme-richness/runs/grok_p59_f0.5_g10000000.0_wd0.0_N512_s0_long.json,831,2831,6.298437500000187e-06,1.5625e-09,2000,5.000000000000155e-06,7.8125e-10,nonfinite loss
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,81,81,3.239999999999999e-07,4e-09,0,0.0,2e-09,nonfinite loss
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,153,153,3.059999999999993e-07,2e-09,0,0.0,1e-09,nonfinite loss
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,299,299,2.9900000000000065e-07,1e-09,0,0.0,5e-10,nonfinite loss
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,619,619,3.095000000000001e-07,5e-10,0,0.0,2.5e-10,nonfinite loss
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,1808,1808,4.520000000000135e-07,2.5e-10,0,0.0,1.25e-10,nonfinite loss
+100000000.0,results/mod59-extreme-richness/interim/original/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long-4000/grok_p59_f0.5_g100000000.0_wd0.0_N512_s0_long.json,1746,3746,5.228125000000521e-07,1.5625e-10,2000,2.5000000000000856e-07,7.8125e-11,nonfinite loss
