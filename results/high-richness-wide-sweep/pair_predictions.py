@@ -189,7 +189,7 @@ def main():
     train, held = order[:split], order[split:]
     a, b = divmod(held, MODULUS)
     target = (a + b) % MODULUS
-    # Keep the four original CSV columns in their published order.
+    # Preserve the column order used by the published tutorial lookup.
     columns = [(time, gamma) for time in TIMES for gamma in LONG_RICHNESSES]
     columns += [(10_000, gamma) for gamma in ORIGINAL_RICHNESSES if gamma not in LONG_RICHNESSES]
     predictions = {}
@@ -201,11 +201,18 @@ def main():
             assert row["stop_reason"] == "time cutoff"
             predictions[time, gamma] = endpoint_predictions(row, train, held)
     assert set(predictions) == set(columns)
+    endpoint_rows = {int(float(row["gamma"])): row for row in rows
+                     if row["stage"] == "continuation" and float(row["train_fraction"]) == .3
+                     and float(row["gamma"]) in (50, 100) and row["release_status"] == "finished"}
+    assert set(endpoint_rows) == {50, 100}
+    longer_predictions = {gamma: endpoint_predictions(endpoint_rows[gamma], train, held) for gamma in (50, 100)}
     with (ARCHIVE / "pair-predictions.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(["a", "b", "target"] + [f"prediction_gamma{gamma}_tau{time}" for time, gamma in columns])
+        writer.writerow(["a", "b", "target"] + [f"prediction_gamma{gamma}_tau{time}" for time, gamma in columns]
+                        + [f"prediction_gamma{gamma}_longer_endpoint" for gamma in longer_predictions])
         for i in np.argsort(held):
-            writer.writerow([a[i], b[i], target[i], *(predictions[key][i] for key in columns)])
+            writer.writerow([a[i], b[i], target[i], *(predictions[key][i] for key in columns),
+                             *(result[i] for result in longer_predictions.values())])
     for time in TIMES:
         first = predictions[time, 10] == target
         second = predictions[time, 20] == target

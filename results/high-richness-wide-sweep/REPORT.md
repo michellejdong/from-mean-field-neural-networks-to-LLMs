@@ -1,6 +1,6 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains all 70 finished original-window records, including one previously archived reference. The longer runs have 4 finished trajectories and 1 interim checkpoint. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains all 70 finished original-window records, including one previously archived reference. All 5 longer runs have finished. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
@@ -80,17 +80,17 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 30% | 20 | continuation | finished | time cutoff | 50,000.00 | — | 4.19% | 236 |
 | 30% | 50 | continuation | finished | three-times-90% stop | 31,777.62 | 10,314.89 | 100.00% | 370 |
 | 35% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 23.33% | 189 |
-| 30% | 100 | continuation | interim | running checkpoint | 20,061.14 | — | 66.52% | 524 |
+| 30% | 100 | continuation | finished | time cutoff | 50,000.00 | — | 66.52% | 1089 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
-The left panel shows the first saved post-update 90% crossing. The right panel shows each cell's most recent verified horizon. Pending cells are blank. The availability ledger distinguishes interim checkpoints, restored stability endpoints, early stops after crossing, and saves at the planned cutoff.
+The left panel shows the first saved post-update 90% crossing. The right panel shows each cell's most recent verified horizon. The availability ledger gives the stopping rule and saved horizon for each setting.
 
 ## Low-training-fraction trajectories
 
 ![Held-out accuracy for the low-training-fraction runs and the exact longer continuations](longer-trajectories.png)
 
-Dashed curves continue from the archived baseline weights at τ = 10,000. Open endpoints mark interim checkpoints. The axis ends at the planned continuation cutoff of τ = 50,000.
+Dashed curves continue from the archived baseline weights at τ = 10,000. The axis ends at the planned continuation cutoff of τ = 50,000.
 
 ## Matched comparisons
 
@@ -105,7 +105,7 @@ The matched table has 53 higher, 0 lower, and 6 equal held-out values relative t
 | 30% | 50 | original | 10,000.00 | 1.60% | 49.82% | +48.22 |
 | 30% | 50 | longer | 31,777.62 | 1.60% | 100.00% | +98.40 |
 | 30% | 100 | original | 10,000.00 | 1.60% | 66.52% | +64.92 |
-| 30% | 100 | longer | 20,061.14 | 1.60% | 66.52% | +64.92 |
+| 30% | 100 | longer | 50,000.00 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
@@ -178,10 +178,47 @@ The 30%-training γ = 50 trajectory ended at τ = 31,777.623699680626 after 2,73
 
 The first archived continuation save beyond twice the original window is at τ ≈ 20,061.14, after 4,585,782 accepted updates. The γ = 100 model at 30% training got 1,621 of 2,437 held-out sums correct (66.52%). Every predicted label matched its value at τ = 10,000, including the 816 wrong answers. Held-out score loss moved from 0.53023690 to 0.53024322. The continuation has a planned cap of τ = 50,000. [Counts and paths to both sets of weights](interim/long/grok_p59_f0.3_g100.0_wd0.0_N512_s0_long-4585782/pair-changes.csv)
 
-From this study revision, run the following command to reproduce the comparison.
+Use the [archived interim revision](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/tree/105e5e0f748eba059d24e324ed4c026928b51123) to reproduce that intermediate comparison with the following command.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python results/high-richness-wide-sweep/pair_predictions.py --compare 0.30 100
+```
+
+### The last longer run at 30% training
+
+At γ = 100 the 30%-training run went from 1,621 of 2,437 held-out pairs correct at τ = 10,000 to 1,621 correct (66.52%) at τ = 50,000.00. It finished after 10,118,240 accepted updates under the time cutoff. At the two endpoints, 0 previously wrong answers became correct and 0 formerly correct answers became wrong. Among pairs wrong at both endpoints, 3 changed their predicted class. [Native completion record](recovery/continuation-gamma-100-final-console.txt) · [Counts for all five longer runs](longer-pair-changes.csv)
+
+The final two columns of the ordered-pair table contain the longer γ = 50 and γ = 100 predictions at their respective stopping times. For (0 + 1) mod 59 their original predictions were 1 and 46. At their longer endpoints the predictions were 1 and 46. [Every held-out prediction](pair-predictions.csv)
+
+### How far did the held-out scores move?
+
+The two models trained on the same 1,044 pairs. We replayed 17 sets of saved weights and compared each γ with its own τ = 10,000 predictions on all 2,437 held-out sums. A changed label means that a different sum received the highest score. RMS score change is the square root of the mean squared difference across all 2,437 × 59 output scores. A top-two margin is the difference between the two highest scores for one input.
+
+| Richness | Final τ | Labels different from τ = 10,000 | RMS score change | Median top-two margin |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 31,777.62 | 1,223 / 2,437 | 0.126676 | 0.80482 |
+| 100 | 50,000.00 | 3 / 2,437 | 6.01784e-05 | 0.0729889 |
+
+At γ = 100, all 243 recorded evaluations from τ = 10,000 through the longer endpoint had exactly 1,621 correct held-out answers. The count at each evaluation comes from the retained accuracy history. The individual labels can be replayed at the times with archived weights.
+
+Using the γ = 50 stop at τ ≈ 31,777.62 as a common cutoff, that model answered all 2,437 held-out sums correctly. The closest archived γ = 100 weights at or below the cutoff were at τ ≈ 31,737.44 and solved 1,621 of 2,437. The next archived weights were at τ ≈ 31,950.42 and solved 1,621. Both measurements use actual weights on the same held-out split. [All saved weight times](score-checkpoints.csv)
+
+![Predicted labels and RMS output-score changes on the held-out modulo-59 pairs at each archived weight checkpoint](score-changes.png)
+
+The dots mark the times with saved weights. Accuracy and score loss appear at additional times in the native history. The CSV also follows (0 + 1) mod 59 through every replayed checkpoint, including its predicted sum and top-two margin. [Measured changes](score-changes.csv) · [Checkpoint hashes](score-checkpoints.csv) · [Rebuild the graph and table](replay_score_changes.py)
+
+For (58 + 0) mod 59, the correct answer is 58. At γ = 100 the original prediction was 49. At τ ≈ 31,737.44 it was 11. [Compare the mistaken predictions](wrong-label-switches.csv)
+
+For (36 + 28) mod 59, the correct sum is 5. At γ = 100 the model predicted 2 at the original cutoff and 47 at the saved τ ≈ 25,054.99. Both answers were wrong. Its top-two margin went from 2.14279e-05 to 5.72205e-06. [Input-level changes between wrong labels](wrong-label-switches.csv)
+
+The last saved positive gap between the scores for 2 and 47 was at τ ≈ 20,061.14 before the first saved negative gap at τ ≈ 25,054.99. A separate replay evaluated the same stored neuron weights in double precision and summed their contributions with Python’s fsum. It reproduced the highest-scoring residue at 9 of 9 archived γ = 100 checkpoints. [Scores, margins, and both replays](near-tie-replay.csv)
+
+![Difference between the model scores for residues 2 and 47 on the held-out sum 36 plus 28, in training precision and higher precision](near-tie-scores.png)
+
+Run the replay from the repository root. It reads the histories and weights listed in the checkpoint index and regenerates both the table and the graph.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 python results/high-richness-wide-sweep/replay_score_changes.py
 ```
 
 ## Which held-out sums did the models solve?
@@ -207,6 +244,7 @@ The original and longer weights make a prediction for every held-out pair on the
 | 30% | 10 | 50,000 | 2,437 | 39 | 39 | 0 | 0 |
 | 30% | 20 | 50,000 | 2,437 | 102 | 102 | 0 | 0 |
 | 30% | 50 | 31,777.62 | 2,437 | 1,214 | 2,437 | 1,223 | 0 |
+| 30% | 100 | 50,000 | 2,437 | 1,621 | 1,621 | 0 | 0 |
 | 35% | 10 | 50,000 | 2,263 | 490 | 528 | 45 | 7 |
 
 At 35% training and γ = 10, the net gain of 38 comes from 45 newly correct pairs and seven formerly correct pairs. At 30% training, the γ = 10 and 20 models each retained exactly their original set of correct answers at τ = 50,000.
