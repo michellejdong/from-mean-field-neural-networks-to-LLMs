@@ -17,8 +17,8 @@ The sweep schedules 13 richness values from 100 to 10,000,000,000. This archive 
 | 1,000,000 | finished | three-times-90% stop | 0.00017195 | 8,515 | 2,444 | 5 | 5.7313e-05 | 2,468 | 100.00% | 100.00% | 1.5625e-08–2.5e-08 |
 | 10,000,000 | finished | three-times-90% stop | 1.7192e-05 | 12,486 | 2,453 | 6 | 5.7305e-06 | 2,935 | 100.00% | 100.00% | 7.8125e-10–2.5e-09 |
 | 100,000,000 | finished | three-times-90% stop | 1.7168e-06 | 45,612 | 16,396 | 14 | 5.7227e-07 | 7,120 | 100.00% | 100.00% | 1.6941e-11–1.25e-10 |
-| 1,000,000,000 | interim | running checkpoint | 8.406e-08 | 26,000 | 10,599 | 13 | 5.4019e-08 | 7,189 | 100.00% | 100.00% | 7.1054e-13–1.25e-11 |
-| 10,000,000,000 | interim | running checkpoint | 7.1251e-09 | 30,000 | 7,937 | 13 | 5.3994e-09 | 13,082 | 100.00% | 100.00% | 7.1054e-14–1.25e-12 |
+| 1,000,000,000 | finished | three-times-90% stop | 1.6206e-07 | 140,656 | 46,599 | 31 | 5.4019e-08 | 7,189 | 100.00% | 100.00% | 4.6365e-13–1.25e-11 |
+| 10,000,000,000 | interim | running checkpoint | 9.531e-09 | 146,000 | 47,937 | 33 | 5.3994e-09 | 13,082 | 100.00% | 100.00% | 1.1479e-14–1.25e-12 |
 
 ![Held-out accuracy and loss over function time and accepted updates, with the retained step schedules](compute-and-accuracy.png)
 
@@ -26,11 +26,11 @@ Thresholds use the first saved post-update observation at or above 90%. The peak
 
 ![Richness times the first held-out 90% function time alongside the accepted updates used to get there](thresholds-by-richness.png)
 
-The left panel multiplies each recorded crossing time by γ so a flat band would correspond to crossing times that scale as 1/γ. The right panel shows the accepted updates required to reach the same checkpoint. A marker appears for each setting with a recorded crossing.
+The left panel multiplies each recorded crossing time by γ so a flat band would correspond to crossing times that scale as 1/γ. The right panel shows the accepted updates required to reach the same checkpoint. Open markers indicate runs with interim endpoints.
 
 ## Matched time and update counts
 
-The common window for all included settings reaches τ = 7.1251e-09 on the function-time axis and 1,279 on the accepted-update axis. The following comparison keeps the original 1,279-update budget even when a setting has fewer saved updates. Each value comes from the last recorded point at or before the budget. The CSV also pairs each higher richness with the two historical runs and marks comparisons that use only an initialization sample. [Common, fixed-budget, and pairwise measurements](matched-windows.csv)
+The common window for all included settings reaches τ = 9.531e-09 on the function-time axis and 1,279 on the accepted-update axis. The following comparison keeps the original 1,279-update budget even when a setting has fewer saved updates. Each value comes from the last recorded point at or before the budget. The CSV also pairs each higher richness with the two historical runs and marks comparisons that use only an initialization sample. [Common, fixed-budget, and pairwise measurements](matched-windows.csv)
 
 | γ | Saved update | Saved τ | Train | Held out | Covers 1,279 updates |
 | --- | --- | --- | --- | --- | --- |
