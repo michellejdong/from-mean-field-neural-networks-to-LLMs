@@ -75,9 +75,11 @@ The modulo-59 map varies training fraction and richness at width 512. The origin
 
 ![Expanded modulo-59 phase map by training fraction and richness](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/figures/B_map.png)
 
-The higher-richness extension follows the same 14 training fractions at $\gamma=10,20,50,100,1000$. At 35% training, the common window through $\tau\approx 436.50$ gives 23.77% held out at $\gamma=10$ and 99.96% at $\gamma=20$. At 30% training, the $\gamma=50$ curve stayed between 48.46% and 52.11% held out from $\tau\approx 77.64$ to its last archived checkpoint at $\tau\approx 395.38$. The $\gamma=1000$ run at the same fraction reached 90% at $\tau=0.4585$ and finished at 99.92%. The study records the original window through $\tau=10{,}000$ and preserves that checkpoint when a priority setting continues toward $\tau=50{,}000$. [Higher-richness report and availability](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aeff1fe06eccb3b5a547b519811ccaf600f2e7c8/results/high-richness-wide-sweep/REPORT.md)
+The higher-richness extension follows the same 14 training fractions at $\gamma=10,20,50,100,1000$. At 35% training, the common window through $\tau\approx 436.50$ gives 23.77% held out at $\gamma=10$ and 99.96% at $\gamma=20$. At 30% training, the $\gamma=50$ curve stayed between 48.46% and 52.11% held out from $\tau\approx 77.64$ to its archived running checkpoint at $\tau\approx 1{,}769.34$. The $\gamma=1000$ run at the same fraction reached 90% at $\tau=0.4585$ and finished at 99.92%. [Higher-richness report and availability](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f3a51b0727d3a5f4b983f594d3cd69930509f6fd/results/high-richness-wide-sweep/REPORT.md)
 
-![Verified held-out crossings and saved observation windows at higher richness](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/aeff1fe06eccb3b5a547b519811ccaf600f2e7c8/results/high-richness-wide-sweep/phase-coverage.png)
+At $\gamma=10$, the 30% and 35% training runs completed the $\tau=10{,}000$ window at 1.60% and 21.65% held out. Each continuation toward $\tau=50{,}000$ starts from the exact archived weights at $\tau=10{,}000$. The archive identifies the baseline and each interim continuation and gives their actual saved horizons. [Phase grid and continuation status](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f3a51b0727d3a5f4b983f594d3cd69930509f6fd/results/high-richness-wide-sweep/phase-grid.csv)
+
+![Verified held-out crossings and saved observation windows at higher richness](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/f3a51b0727d3a5f4b983f594d3cd69930509f6fd/results/high-richness-wide-sweep/phase-coverage.png)
 
 #### Counting updates at extreme richness
 
@@ -109,15 +111,17 @@ At $\gamma=4$ both odd clocks had 100% held-out accuracy at their last checkpoin
 
 #### Changing richness on a fixed clock
 
-On the 55-clock, the common window through $\tau\approx 582.81$ gives held-out accuracies of 27.99% at $\gamma=5$ and 99.94% at $\gamma=10$. The $\gamma=5$ run continued and first reached 90% at $\tau\approx 1{,}463.71$. On the 56-clock, the $\gamma=5$ run ended at 59.25% held out at the full cutoff, and the $\gamma=10$ run first reached 90% at $\tau\approx 205.81$. The archive records both the shared-window values and the actual endpoints. [Clock study and matched measurements](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/0b13e8085ccdf99a436723cb9f26ca5f80e23439/results/modulus-comparison/high-richness-coverage/REPORT.md#comparing-richness-within-one-clock)
+The completed study covers 41 clocks at both $\gamma=5$ and $\gamma=10$. The 82 records include 62 new runs and 20 historical references. The first saved 90% held-out checkpoint was recorded for 13 clocks at $\gamma=5$ and 15 at $\gamma=10$. At $\gamma=10$, moduli 41, 42, and 43 ended at 13.78%, 13.42%, and 11.36% held out after the full $\tau=10{,}000$ window. [Clock coverage and exact endpoints](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/cae2e18509824fff3e6490274c4da0ee129a379b/results/modulus-comparison/high-richness-coverage/REPORT.md)
 
-![Changes in accuracy, score loss, and Fourier IPR when richness increases from five to ten on the same clock](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/0b13e8085ccdf99a436723cb9f26ca5f80e23439/results/modulus-comparison/high-richness-coverage/matched-pairs.png)
+On the 55-clock, the common window through $\tau\approx 582.81$ gives held-out accuracies of 27.99% at $\gamma=5$ and 99.94% at $\gamma=10$. The $\gamma=5$ run continued and first reached 90% at $\tau\approx 1{,}463.71$. On the 56-clock, the $\gamma=5$ run ended at 59.25% held out at the full cutoff, and the $\gamma=10$ run first reached 90% at $\tau\approx 205.81$. [Matched measurements](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/cae2e18509824fff3e6490274c4da0ee129a379b/results/modulus-comparison/high-richness-coverage/REPORT.md#comparing-richness-within-one-clock)
+
+![Changes in accuracy, score loss, and Fourier IPR when richness increases from five to ten on the same clock](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/cae2e18509824fff3e6490274c4da0ee129a379b/results/modulus-comparison/high-richness-coverage/matched-pairs.png)
 
 #### Two composite clocks at very high richness
 
-At $\gamma=1{,}000$, modulo 54 first reached 90% held out at $\tau\approx 0.0958$ and ended at 100% under the planned early stop at $\tau=0.2876$. Modulo 10 had 100% training accuracy and 0% held-out accuracy at its archived running checkpoint at $\tau\approx 322.50$. Modulo 10 at $\gamma=20,50,100$ stayed below 90% and ended at 0% held out at the full $\tau=10{,}000$ cutoff. The two clocks used the same target training fraction of 40%, width 512, and seed 0. The comparison gives six earlier baselines and a separate matched observation window for each clock. [Verified high-richness comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/12d90401d493630086a4a63fad75c2fe88f5abc8/results/modulus-comparison/very-high-richness/REPORT.md)
+At $\gamma=1{,}000$, modulo 54 first reached 90% held out at $\tau\approx 0.0958$ and ended at 100% under the planned early stop at $\tau=0.2876$. Modulo 10 had 100% training accuracy and 0% held-out accuracy at its archived running checkpoint at $\tau\approx 1{,}024.40$, after 22,320,000 accepted updates. Modulo 10 at $\gamma=20,50,100$ stayed below 90% and ended at 0% held out at the full $\tau=10{,}000$ cutoff. The two clocks used the same target training fraction of 40%, width 512, and seed 0. The comparison gives six earlier baselines and a separate matched observation window for each clock. [Verified high-richness comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/8661c3bfd251c5d24b2726dc69a75254f4574382/results/modulus-comparison/very-high-richness/REPORT.md)
 
-![Training and held-out accuracy, score loss, and Fourier IPR for the high-richness clock comparison](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/12d90401d493630086a4a63fad75c2fe88f5abc8/results/modulus-comparison/very-high-richness/stress-curves.png)
+![Training and held-out accuracy, score loss, and Fourier IPR for the high-richness clock comparison](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/8661c3bfd251c5d24b2726dc69a75254f4574382/results/modulus-comparison/very-high-richness/stress-curves.png)
 
 ### Comparing learned-map depths
 
@@ -156,7 +160,7 @@ The four additional modulo-23 attention runs use 256 heads and the same 70% trai
 | Study | What to open |
 | --- | --- |
 | Wide modulo-59 richness grid | [Reproduction notes and summary](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) |
-| Higher richness across the 14 original training fractions | [Phase coverage and matched windows](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/aeff1fe06eccb3b5a547b519811ccaf600f2e7c8/results/high-richness-wide-sweep/REPORT.md) · [Review and later snapshots](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/26) |
+| Higher richness across the 14 original training fractions | [Phase coverage and matched windows](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f3a51b0727d3a5f4b983f594d3cd69930509f6fd/results/high-richness-wide-sweep/REPORT.md) · [Review and later snapshots](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/26) |
 | Extreme richness at 50% training | [Function time, accepted steps, and stability records](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/bc54271510775f1d21808f234cf77ec30e92dad6/results/mod59-extreme-richness/REPORT.md) · [Review](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/28) |
 | Fourier boundary through $\tau=50{,}000$ | [Continuations, comparisons, and source audit](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/c00196b0bbdbcdb745c99c9baa7b59d908a82b00/results/boundary-followups/REPORT.md) |
 | Moduli 5–15 and primes through 59 | [Sweep report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/db8c38f86829c894b9c786d86cdbf989d0f609d9/results/modulus-comparison/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/db8c38f86829c894b9c786d86cdbf989d0f609d9/results/modulus-comparison/manifest.csv) |
@@ -164,8 +168,8 @@ The four additional modulo-23 attention runs use 256 heads and the same 70% trai
 | Two richnesses on 59/60, 61/62, 71/72, and 83/84 | [Pair report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/957dff6569f699798b37e1d394b8eb9621d44e88/results/modulus-comparison/larger-neighbors/REPORT.md) |
 | Four richnesses on 47/48 and 53/54 | [Report and coverage](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/manifest.csv) |
 | Longer 71/72 runs and odd clocks 73/75 | [Report and curves](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f4e21423e8a34a568fe1ba271cfdcabc44c2cb46/results/modulus-comparison/clock-followups/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f4e21423e8a34a568fe1ba271cfdcabc44c2cb46/results/modulus-comparison/clock-followups/manifest.csv) |
-| Same-clock comparisons at $\gamma=5$ and $\gamma=10$ | [Matched measurements and curves](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/0b13e8085ccdf99a436723cb9f26ca5f80e23439/results/modulus-comparison/high-richness-coverage/REPORT.md) · [Review and later snapshots](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/23) |
-| Very high richness on clocks 10 and 54 | [Verified comparison and archived checkpoints](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/12d90401d493630086a4a63fad75c2fe88f5abc8/results/modulus-comparison/very-high-richness/REPORT.md) · [Review and later snapshots](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/25) |
+| Same-clock comparisons at $\gamma=5$ and $\gamma=10$ | [Matched measurements and curves](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/cae2e18509824fff3e6490274c4da0ee129a379b/results/modulus-comparison/high-richness-coverage/REPORT.md) · [Review](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/23) |
+| Very high richness on clocks 10 and 54 | [Verified comparison and archived checkpoints](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/8661c3bfd251c5d24b2726dc69a75254f4574382/results/modulus-comparison/very-high-richness/REPORT.md) · [Review and later snapshots](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/25) |
 | Two, three, and four learned maps at 40–70% training | [Matched-depth report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fd42bdc0b3ecc9438ccd597ee72ba7cae78bd73c/results/depth-pilot/matched-depth/REPORT.md) |
 | Depth at 80% and 90% training | [Report and reversed-pair check](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/REPORT.md) |
 | Longer depth comparison at 90% and $\gamma=5$ | [Report and continuation checks](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/manifest.csv) |
@@ -310,6 +314,18 @@ python scripts/build_site.py       # site/index.html (run `npm install katex` in
 
 Set `--workers` to the number of performance cores.
 
+### Continue a saved run in a separate directory
+
+The 30%-training modulo-59 example at $\gamma=10$ uses the JSON and matching `_weights.npz` file from the original-window archive. Keep both files under `results/high-richness-wide-sweep/runs/` and run from the repository root. [Original checkpoint and trainer notes](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f3a51b0727d3a5f4b983f594d3cd69930509f6fd/results/high-richness-wide-sweep/REPORT.md#protocol-and-archived-states)
+
+```bash
+baseline=results/high-richness-wide-sweep/runs/grok_p59_f0.3_g10.0_wd0.0_N512_s0_long.json
+python scripts/run_grokking_long.py --resume "$baseline" --tau_max 50000 \
+  --no_stop --stop_factor 3 --outdir /tmp/grokking-continuation
+```
+
+The separate output directory preserves the original checkpoint. In this recipe `--no_stop` disables the saturation-and-stable-IPR rule. The trainer can still stop at three times the first recorded 90% held-out time or at its numerical stability limit.
+
 ## Long-run recipes from the original project
 
 ```bash
@@ -361,9 +377,9 @@ The newer CSV manifests link the exact histories, checkpoint files, and hashes.
 - Time is [function-time](docs/DEFINITIONS.md#def-function-time) τ = Σ_t η_t. [Grokking](docs/DEFINITIONS.md#def-grokking) runs start at η = 0.4/γ for γ > 1; long runs then
   adapt η up to 0.4. Part A caps the step by the [kernel](docs/DEFINITIONS.md#def-tangent-kernel)'s top eigenvalue.
 - [Leakage](docs/DEFINITIONS.md#def-leakage) = mean drop of the [disposition score](docs/DEFINITIONS.md#def-disposition-score) on [domains](docs/DEFINITIONS.md#def-domain) 2..K ÷ drop on domain 1.
-- Sanity check: at γ = 0.01 the measured leakage equals the [frozen-kernel prediction](docs/DEFINITIONS.md#def-kernel-prediction) to 3 decimals.
+- At γ = 0.01, the measured mean leakage agrees with the frozen-kernel prediction at the displayed precision in the original distance grid. [Part A results](docs/results_A.md#leakage-vs-domain-distance-mean--sd-kernel-prediction)
 
-## Status
+## Original project log
 
 See `CHANGELOG.md`. Day 1: code and pilots. Night of Nov 26: ~310 runs (Part A error bars, conditions, [width](docs/DEFINITIONS.md#def-width),
 [readout-only](docs/DEFINITIONS.md#def-readout-only); Part B phase diagram, boundary runs). Nov 26 afternoon: the (α, γ) [grokking](docs/DEFINITIONS.md#def-grokking) map (128 runs) and
@@ -371,5 +387,4 @@ the α = 1 control; Part A at 14 [richness](docs/DEFINITIONS.md#def-richness) va
 explanatory figures, a website with clickable definitions. Nov 27: related work, the path to LLMs, references,
 outline. Nov 28: the transformer extension (three models, `docs/TRANSFORMERS.md`): the [kernel](docs/DEFINITIONS.md#def-tangent-kernel) rule for emergent
 misalignment carries over to attention and to an in-context learner, aligned examples in the prompt protect mainly in
-the [rich regime](docs/DEFINITIONS.md#def-rich-regime), and none of the ten plain-gradient-descent transformer runs reached 90% test accuracy at a logged evaluation. Still to do: slide deck; τ = 10⁶ runs on a
-laptop.
+the [rich regime](docs/DEFINITIONS.md#def-rich-regime), and none of the ten plain-gradient-descent transformer runs reached 90% test accuracy at a logged evaluation. The [experiment archives](#experiment-archives) include the later clock, depth, attention, spillover, and longer modular-addition studies.
