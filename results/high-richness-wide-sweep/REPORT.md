@@ -10,7 +10,7 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 30% | 10 | original window | finished | time cutoff | 10,000.00 | — | 1.60% | 36 |
 | 30% | 20 | original window | finished | time cutoff | 10,000.00 | — | 4.19% | 69 |
 | 30% | 50 | original window | finished | time cutoff | 10,000.00 | — | 49.82% | 143 |
-| 30% | 100 | original window | interim | running checkpoint | 6,788.58 | — | 66.52% | 224 |
+| 30% | 100 | original window | interim | running checkpoint | 8,755.02 | — | 66.52% | 272 |
 | 30% | 1000 | original window | finished | three-times-90% stop | 1.38 | 0.4585 | 99.92% | 1 |
 | 35% | 10 | original window | finished | time cutoff | 10,000.00 | — | 21.65% | 39 |
 | 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
@@ -78,7 +78,7 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
 | 30% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 1.60% | 133 |
 | 30% | 20 | continuation | finished | time cutoff | 50,000.00 | — | 4.19% | 236 |
-| 30% | 50 | continuation | interim | running checkpoint | 18,325.81 | 10,314.89 | 100.00% | 248 |
+| 30% | 50 | continuation | interim | running checkpoint | 23,918.46 | 10,314.89 | 100.00% | 303 |
 | 35% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 23.33% | 189 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
@@ -102,8 +102,8 @@ The matched table has 52 higher, 0 lower, and 6 equal held-out values relative t
 | 30% | 20 | original | 10,000.00 | 1.60% | 4.19% | +2.59 |
 | 30% | 20 | longer | 50,000.00 | 1.60% | 4.19% | +2.59 |
 | 30% | 50 | original | 10,000.00 | 1.60% | 49.82% | +48.22 |
-| 30% | 50 | longer | 18,325.81 | 1.60% | 100.00% | +98.40 |
-| 30% | 100 | original | 6,788.58 | 1.64% | 66.52% | +64.87 |
+| 30% | 50 | longer | 23,918.46 | 1.60% | 100.00% | +98.40 |
+| 30% | 100 | original | 8,755.02 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
@@ -168,8 +168,24 @@ A periodic save can record a 90% crossing before the next scheduled accuracy che
 
 The modulo-59 40%-training γ = 10 record was reused from the clock study under its original pin. New states were checked against the seeded data and the exact saved weights. The raw log includes accepted function time, accepted steps, score loss, accuracy, and Fourier IPR. The structured rollback log includes attempted and restored times, step counts, and the next proposed step size. Immutable interim checkpoints are sourced from the JSON embedded in the native saved weights.
 
+## Which held-out sums did the models solve?
+
+At 30% training, γ = 10 and γ = 20 saw the same 1,044 training pairs, leaving 2,437 ordered pairs for evaluation. At τ = 50,000 the two models both solved 23 of those pairs. Another 16 were correct only at γ = 10 and 79 only at γ = 20. Both models missed the remaining 2,319. The net gain of 63 correct predictions accounts for the 2.59 percentage point difference in held-out accuracy.
+
+The four archived weight files also let us check what happened to individual predictions between τ = 10,000 and τ = 50,000. Each model answered exactly the same set of held-out pairs correctly at the two endpoints. Some wrong predictions changed class during that interval, eleven at γ = 10 and one at γ = 20. These counts compare the two saved endpoints for seed 0. [Predicted sum for every held-out input at both cutoffs](pair-predictions.csv) · [Rebuild the comparison from the archived weights](pair_predictions.py)
+
+| Held-out pair | Correct sum modulo 59 | Prediction at γ = 10 | Prediction at γ = 20 |
+| --- | ---: | ---: | ---: |
+| (0, 25) | 25 | 36 | 25 |
+| (1, 38) | 39 | 39 | 52 |
+| (1, 47) | 48 | 48 | 48 |
+
+![Ordered-pair map and counts of held-out problems answered correctly by each model at function time 50,000](pair-overlap.png)
+
 ## Storage interruption and recovery
 
 On December 4, a disk-full error interrupted the 30%-training γ = 100 original run and the γ = 50 continuation. The table archives the matching histories and weights used to resume them at τ ≈ 5,046.50 and 13,368.15. These are the latest matching pairs we could read when restarting. The resumed γ = 100 run retains its original τ = 10,000 cap. The resumed γ = 50 continuation restores the previously armed trigger at τ ≈ 10,592.54, so its three-times-90% stopping target stays at τ ≈ 31,777.62. The native resume routine starts a new stability-check interval and logging schedule. [Recovery checkpoints and console receipts](recovery/index.json) · [Trigger restoration patch](recovery/restore-armed-trigger.patch)
 
 After storage recovered, the last native saves became readable at τ ≈ 5,142.64 for the γ = 100 original run and τ ≈ 13,636.90 for the γ = 50 continuation. Both matching pairs are archived in the recovery index. [Last native saves](recovery/index.json)
+
+The processes later stopped between sessions. The next resume used the exact matching pair at τ ≈ 8,541.93 for γ = 100 (2,162,000 accepted updates) and at τ ≈ 23,315.00 for γ = 50 (2,097,040 accepted updates). Both saves contain the entire retained history from the earlier recovery. The γ = 50 stopping trigger stayed at τ ≈ 10,592.54. [Subsequent resume inputs and commands](recovery/index.json)
