@@ -1,6 +1,6 @@
 # Higher richness across the modulo-59 phase map
 
-This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains 69/70 finished original-window records and 1 original-window interim record. The longer window has 3 finished and 1 interim continuations. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
+This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 training fractions from 30% through 95%. The archive contains all 70 finished original-window records, including one previously archived reference. The longer runs have 3 finished trajectories and 2 interim checkpoints. The first four richness values have priority. [Original phase map](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fa72967c8fbbb7a82ee14c274be80b7ffd994e99/docs/results_map.md) · [Availability](availability.json) · [Coverage by cell](phase-grid.csv) · [Manifest](manifest.csv) · [Raw histories for import](histories.json)
 
 ## Actual saved coverage
 
@@ -10,7 +10,7 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 30% | 10 | original window | finished | time cutoff | 10,000.00 | — | 1.60% | 36 |
 | 30% | 20 | original window | finished | time cutoff | 10,000.00 | — | 4.19% | 69 |
 | 30% | 50 | original window | finished | time cutoff | 10,000.00 | — | 49.82% | 143 |
-| 30% | 100 | original window | interim | running checkpoint | 8,755.02 | — | 66.52% | 272 |
+| 30% | 100 | original window | finished | time cutoff | 10,000.00 | — | 66.52% | 302 |
 | 30% | 1000 | original window | finished | three-times-90% stop | 1.38 | 0.4585 | 99.92% | 1 |
 | 35% | 10 | original window | finished | time cutoff | 10,000.00 | — | 21.65% | 39 |
 | 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
@@ -78,8 +78,9 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
 | 30% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 1.60% | 133 |
 | 30% | 20 | continuation | finished | time cutoff | 50,000.00 | — | 4.19% | 236 |
-| 30% | 50 | continuation | interim | running checkpoint | 23,918.46 | 10,314.89 | 100.00% | 303 |
+| 30% | 50 | continuation | interim | running checkpoint | 27,885.94 | 10,314.89 | 100.00% | 339 |
 | 35% | 10 | continuation | finished | time cutoff | 50,000.00 | — | 23.33% | 189 |
+| 30% | 100 | continuation | interim | running checkpoint | 10,130.26 | — | 66.52% | 306 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -95,15 +96,16 @@ Dashed curves continue from the archived baseline weights at τ = 10,000. Open e
 
 At each training fraction the archive compares every available higher γ with γ = 10 through the smaller saved horizon, capped at τ = 10,000 for the original window. Both values come from their last observation at or before that shared cutoff. The table includes each time, held-out accuracy and loss, Fourier IPR, and whether 90% was recorded inside the comparison. A longer paired window is available when both settings have a saved continuation. [Matched measurements](matched-richness.csv)
 
-The matched table has 52 higher, 0 lower, and 6 equal held-out values relative to γ = 10. In 4 windows neither setting recorded a 90% crossing. The CSV marks a trailing below-90% plateau when the last three or more consecutive checkpoints span at least 100 τ, vary by at most five percentage points, and occur at or after twice the first 99% training checkpoint.
+The matched table has 53 higher, 0 lower, and 6 equal held-out values relative to γ = 10. In 5 windows neither setting recorded a 90% crossing. The CSV marks a trailing below-90% plateau when the last three or more consecutive checkpoints span at least 100 τ, vary by at most five percentage points, and occur at or after twice the first 99% training checkpoint.
 
 | Training | γ | Window | Shared τ | Held out at γ = 10 | Held out at higher γ | Change (points) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 30% | 20 | original | 10,000.00 | 1.60% | 4.19% | +2.59 |
 | 30% | 20 | longer | 50,000.00 | 1.60% | 4.19% | +2.59 |
 | 30% | 50 | original | 10,000.00 | 1.60% | 49.82% | +48.22 |
-| 30% | 50 | longer | 23,918.46 | 1.60% | 100.00% | +98.40 |
-| 30% | 100 | original | 8,755.02 | 1.60% | 66.52% | +64.92 |
+| 30% | 50 | longer | 27,885.94 | 1.60% | 100.00% | +98.40 |
+| 30% | 100 | original | 10,000.00 | 1.60% | 66.52% | +64.92 |
+| 30% | 100 | longer | 10,130.26 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
@@ -168,6 +170,8 @@ A periodic save can record a 90% crossing before the next scheduled accuracy che
 
 The modulo-59 40%-training γ = 10 record was reused from the clock study under its original pin. New states were checked against the seeded data and the exact saved weights. The raw log includes accepted function time, accepted steps, score loss, accuracy, and Fourier IPR. The structured rollback log includes attempted and restored times, step counts, and the next proposed step size. Immutable interim checkpoints are sourced from the JSON embedded in the native saved weights.
 
+The last original window, 30% training at γ = 100, reached τ = 10,000 after 2,491,782 accepted updates. It fit all 1,044 training pairs and solved 1,621 of the 2,437 held-out pairs (66.52%). Its highest saved held-out accuracy during the original window was 71.89%. The longer run starts from those exact endpoint weights. [Final native console](recovery/original-gamma-100-final-console.txt) · [Original and longer run records](manifest.csv)
+
 ## Which held-out sums did the models solve?
 
 At 30% training, γ = 10 and γ = 20 saw the same 1,044 training pairs, leaving 2,437 ordered pairs for evaluation. At τ = 50,000 the two models both solved 23 of those pairs. Another 16 were correct only at γ = 10 and 79 only at γ = 20. Both models missed the remaining 2,319. The net gain of 63 correct predictions accounts for the 2.59 percentage point difference in held-out accuracy.
@@ -182,6 +186,14 @@ The four archived weight files also let us check what happened to individual pre
 
 ![Ordered-pair map and counts of held-out problems answered correctly by each model at function time 50,000](pair-overlap.png)
 
+### Four richness settings at the original cutoff
+
+With all four models at τ = 10,000, γ = 10 solved 39 of the 2,437 held-out additions, γ = 20 solved 102, γ = 50 solved 1,214, and γ = 100 solved 1,621. The last two models agreed on 1,014 correct answers. Another 200 were correct only at γ = 50 and 607 only at γ = 100. They both missed 616. The extra 407 correct answers at γ = 100 correspond to a 16.70 percentage point gain.
+
+For (0, 1), the γ = 50 model predicted 1 and the γ = 100 model predicted 46. For (0, 5), their predictions were 11 and 5. In the figure, each row starts with one model’s correct answers and shows how many the other models also solved. The 1,014 shared answers account for 83.5% of γ = 50’s correct set and 62.6% of γ = 100’s. [Predictions from all six weight files](pair-predictions.csv)
+
+![Number and share of each richness setting’s correct held-out additions that another setting also solved at function time 10,000](original-pair-overlap.png)
+
 ## Storage interruption and recovery
 
 On December 4, a disk-full error interrupted the 30%-training γ = 100 original run and the γ = 50 continuation. The table archives the matching histories and weights used to resume them at τ ≈ 5,046.50 and 13,368.15. These are the latest matching pairs we could read when restarting. The resumed γ = 100 run retains its original τ = 10,000 cap. The resumed γ = 50 continuation restores the previously armed trigger at τ ≈ 10,592.54, so its three-times-90% stopping target stays at τ ≈ 31,777.62. The native resume routine starts a new stability-check interval and logging schedule. [Recovery checkpoints and console receipts](recovery/index.json) · [Trigger restoration patch](recovery/restore-armed-trigger.patch)
@@ -189,3 +201,5 @@ On December 4, a disk-full error interrupted the 30%-training γ = 100 original 
 After storage recovered, the last native saves became readable at τ ≈ 5,142.64 for the γ = 100 original run and τ ≈ 13,636.90 for the γ = 50 continuation. Both matching pairs are archived in the recovery index. [Last native saves](recovery/index.json)
 
 The processes later stopped between sessions. The next resume used the exact matching pair at τ ≈ 8,541.93 for γ = 100 (2,162,000 accepted updates) and at τ ≈ 23,315.00 for γ = 50 (2,097,040 accepted updates). Both saves contain the entire retained history from the earlier recovery. The γ = 50 stopping trigger stayed at τ ≈ 10,592.54. [Subsequent resume inputs and commands](recovery/index.json)
+
+At a later save, the γ = 50 continuation still classified all 2,437 held-out pairs correctly at τ ≈ 27,139.96 after 2,385,040 accepted updates. [Saved history](interim/long/grok_p59_f0.3_g50.0_wd0.0_N512_s0_long-2385040/grok_p59_f0.3_g50.0_wd0.0_N512_s0_long.json) · [Matching weights](interim/long/grok_p59_f0.3_g50.0_wd0.0_N512_s0_long-2385040/grok_p59_f0.3_g50.0_wd0.0_N512_s0_long_weights.npz)

@@ -1,4 +1,4 @@
-"""Rebuild the modulo-59 pair comparison from the four matched archived endpoints."""
+"""Rebuild the modulo-59 pair comparison from the four original and two extended endpoints."""
 
 import csv
 import hashlib
@@ -15,7 +15,8 @@ ARCHIVE = Path(__file__).resolve().parent
 REPOSITORY = ARCHIVE.parents[1]
 MODULUS = 59
 TIMES = (10_000, 50_000)
-RICHNESSES = (10, 20)
+LONG_RICHNESSES = (10, 20)
+ORIGINAL_RICHNESSES = (10, 20, 50, 100)
 COLORS = ("#f5f2ea", "#d5dee2", "#28648f", "#b65227", "#57376e")
 LABELS = ("Training pair", "Neither correct", "Only γ = 10", "Only γ = 20", "Both correct")
 
@@ -84,22 +85,58 @@ def draw(held, target, predictions):
     plt.close(fig)
 
 
+def draw_original_overlap(target, predictions):
+    correct = np.stack([predictions[10_000, gamma] == target for gamma in ORIGINAL_RICHNESSES]).astype(int)
+    shared = correct @ correct.T
+    totals = np.diag(shared)
+    assert np.all(totals > 0)
+    fractions = shared / totals[:, None]
+    fig, ax = plt.subplots(figsize=(7.25, 6.5), facecolor="white")
+    fig.subplots_adjust(left=.22, bottom=.18, right=.91, top=.76)
+    fig.suptitle("Do the models solve the same additions?", x=.07, y=.97,
+                 ha="left", fontsize=18, fontweight="bold", color="#152e3b")
+    fig.text(.07,.891, "Shared correct answers among 2,437 held-out pairs at τ = 10,000",
+             fontsize=10.5, color="#39525e")
+    fig.text(.07,.846, "Each cell gives the count, followed by its share of the row model’s correct answers.",
+             fontsize=9.6, color="#39525e")
+    ax.imshow(fractions, cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
+    labels = [f"γ = {g}" for g in ORIGINAL_RICHNESSES]
+    ax.set(xticks=range(len(labels)), yticks=range(len(labels)), xticklabels=labels, yticklabels=labels,
+           xlabel="Compared with this model", ylabel="Start with this model’s correct answers")
+    ax.xaxis.labelpad = 10
+    ax.yaxis.labelpad = 10
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.tick_params(length=0, pad=7)
+    for i, j in np.ndindex(shared.shape):
+        ink = "white" if fractions[i,j] >= .65 else "#102d40"
+        ax.text(j,i-.105,f"{shared[i,j]:,}",ha="center",va="center",color=ink,fontsize=15,weight="bold")
+        ax.text(j,i+.18,f"{fractions[i,j]:.1%}",ha="center",va="center",color=ink,fontsize=10)
+    fig.text(.07,.048, "Modulo 59  ·  30% training  ·  seed 0  ·  all four models fit every training pair",
+             fontsize=9.4,color="#39525e")
+    fig.savefig(ARCHIVE / "original-pair-overlap.png",dpi=160,facecolor="white")
+    plt.close(fig)
+    return shared
+
+
 def main():
     order = np.random.default_rng(0).permutation(MODULUS ** 2)
     split = round(.30 * len(order))
     train, held = order[:split], order[split:]
     a, b = divmod(held, MODULUS)
     target = (a + b) % MODULUS
+    # Keep the four original CSV columns in their published order.
+    columns = [(time, gamma) for time in TIMES for gamma in LONG_RICHNESSES]
+    columns += [(10_000, gamma) for gamma in ORIGINAL_RICHNESSES if gamma not in LONG_RICHNESSES]
     predictions = {}
     with (ARCHIVE / "manifest.csv").open(newline="") as file:
         for row in csv.DictReader(file):
             gamma = float(row["gamma"])
             time = float(row["tau_end"])
-            if float(row["train_fraction"]) == .3 and gamma in RICHNESSES and time in TIMES:
-                assert (time, gamma) not in predictions
+            if float(row["train_fraction"]) == .3 and (time, gamma) in columns:
+                assert (time, gamma) not in predictions and float(row["final_train_accuracy"]) == 1.0
                 predictions[time, gamma] = endpoint_predictions(row, train, held)
-    assert set(predictions) == {(time, gamma) for time in TIMES for gamma in RICHNESSES}
-    columns = [(time, gamma) for time in TIMES for gamma in RICHNESSES]
+    assert set(predictions) == set(columns)
     with (ARCHIVE / "pair-predictions.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["a", "b", "target"] + [f"prediction_gamma{gamma}_tau{time}" for time, gamma in columns])
@@ -110,12 +147,14 @@ def main():
         second = predictions[time, 20] == target
         print(f"τ = {time:,}: neither, γ10 only, γ20 only, both =",
               np.bincount(first.astype(int) + 2 * second, minlength=4).tolist())
-    for gamma in RICHNESSES:
+    for gamma in LONG_RICHNESSES:
         before, after = (predictions[time, gamma] for time in TIMES)
         print(f"γ = {gamma}: changed predicted class", np.sum(before != after),
               "gained a correct answer", np.sum((before != target) & (after == target)),
               "lost a correct answer", np.sum((before == target) & (after != target)))
     draw(held, target, predictions)
+    shared = draw_original_overlap(target, predictions)
+    print("Correct on both at τ = 10,000 by richness", ORIGINAL_RICHNESSES, shared.tolist())
 
 
 if __name__ == "__main__":
