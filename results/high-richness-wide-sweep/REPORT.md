@@ -9,8 +9,8 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 40% | 10 | original window | archived reference | three-times-90% stop | 308.91 | 102.95 | 100.00% | 0 |
 | 30% | 10 | original window | finished | time cutoff | 10,000.00 | — | 1.60% | 36 |
 | 30% | 20 | original window | finished | time cutoff | 10,000.00 | — | 4.19% | 69 |
-| 30% | 50 | original window | interim | running checkpoint | 3,916.81 | — | 49.82% | 70 |
-| 30% | 100 | original window | interim | running checkpoint | 1,450.31 | — | 66.52% | 69 |
+| 30% | 50 | original window | interim | running checkpoint | 5,988.41 | — | 49.82% | 97 |
+| 30% | 100 | original window | interim | running checkpoint | 2,226.35 | — | 66.52% | 96 |
 | 30% | 1000 | original window | finished | three-times-90% stop | 1.38 | 0.4585 | 99.92% | 1 |
 | 35% | 10 | original window | finished | time cutoff | 10,000.00 | — | 21.65% | 39 |
 | 35% | 20 | original window | finished | three-times-90% stop | 436.50 | 145.50 | 99.96% | 1 |
@@ -76,9 +76,9 @@ This extension adds γ = 10, 20, 50, 100, and 1,000 across the original 14 train
 | 95% | 50 | original window | finished | three-times-90% stop | 8.58 | 2.86 | 100.00% | 0 |
 | 95% | 100 | original window | finished | three-times-90% stop | 4.07 | 1.36 | 100.00% | 1 |
 | 95% | 1000 | original window | finished | three-times-90% stop | 0.2876 | 0.0958 | 100.00% | 1 |
-| 30% | 10 | continuation | interim | running checkpoint | 23,189.37 | — | 1.60% | 77 |
-| 30% | 20 | continuation | interim | running checkpoint | 10,414.06 | — | 4.19% | 71 |
-| 35% | 10 | continuation | interim | running checkpoint | 18,999.07 | — | 23.46% | 74 |
+| 30% | 10 | continuation | interim | running checkpoint | 33,822.15 | — | 1.60% | 100 |
+| 30% | 20 | continuation | interim | running checkpoint | 15,701.42 | — | 4.19% | 98 |
+| 35% | 10 | continuation | interim | running checkpoint | 26,219.89 | — | 23.42% | 102 |
 
 ![First recorded 90% crossings and actual saved horizons by training fraction and richness](phase-coverage.png)
 
@@ -99,9 +99,9 @@ The matched table has 51 higher, 0 lower, and 6 equal held-out values relative t
 | Training | γ | Window | Shared τ | Held out at γ = 10 | Held out at higher γ | Change (points) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 30% | 20 | original | 10,000.00 | 1.60% | 4.19% | +2.59 |
-| 30% | 20 | longer | 10,414.06 | 1.60% | 4.19% | +2.59 |
-| 30% | 50 | original | 3,916.81 | 1.64% | 49.82% | +48.17 |
-| 30% | 100 | original | 1,450.31 | 1.60% | 66.52% | +64.92 |
+| 30% | 20 | longer | 15,701.42 | 1.60% | 4.19% | +2.59 |
+| 30% | 50 | original | 5,988.41 | 1.64% | 49.82% | +48.17 |
+| 30% | 100 | original | 2,226.35 | 1.60% | 66.52% | +64.92 |
 | 30% | 1000 | original | 1.38 | 0.00% | 99.92% | +99.92 |
 | 35% | 20 | original | 436.50 | 23.77% | 99.96% | +76.18 |
 | 35% | 50 | original | 27.51 | 2.25% | 100.00% | +97.75 |
