@@ -150,3 +150,44 @@ if all(r["status"] != "missing" for r in central):
         ax.grid(axis="y", alpha=.24)
         ax.spines[["top", "right"]].set_visible(False)
     fig.savefig(root/"clock-crossings.png", dpi=160, bbox_inches="tight", facecolor="white")
+
+# Compare training fit and generalization on a fixed richness across three splits.
+example_clocks = (58, 71, 72)
+gamma_two = {int(r["p"]): r for r in rows if float(r["gamma"]) == 2}
+if all(gamma_two[p]["status"] != "missing" for p in example_clocks):
+    fig, panels = plt.subplots(1, 3, figsize=(11, 3.7), sharex=True, sharey=True, layout="constrained")
+    train_color, held_color = "#775783", "#087565"
+    for ax, p in zip(panels, example_clocks):
+        row = gamma_two[p]
+        history = root / "runs" / Path(row["history_path"]).name
+        log = json.loads(history.read_bytes())["log"]
+        t = np.asarray(log["tau"])
+        observed = (t > 0) & (t <= 10000)
+        time = t[observed]
+        for key, color, style in [("acc_tr", train_color, "--"), ("acc_te", held_color, "-")]:
+            accuracy = 100 * np.asarray(log[key])[observed]
+            ax.plot(time, accuracy, color=color, linestyle=style, lw=2)
+            if key == "acc_te":
+                ax.plot(time[-1], accuracy[-1], "o", color=color, ms=4.5, clip_on=False)
+                reached = np.flatnonzero(accuracy >= 90)
+                if len(reached):
+                    i = reached[0]
+                    ax.scatter(time[i], accuracy[i], marker="D", color=held_color, edgecolors="white", s=35, zorder=4)
+        ax.axhline(90, color="#5f6667", linestyle=":", linewidth=1, zorder=0)
+        ax.set_title(f"Clock {p} · {int(row['held_pairs']):,} held out", loc="left", fontsize=11)
+        ax.set_xscale("log")
+        ax.set_xticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1k", "10k"])
+        ax.set_xlim(.15, 17000)
+        ax.set_xlabel("Function time τ")
+        ax.set_ylim(-3, 105)
+        ax.grid(axis="y", alpha=.22)
+        ax.spines[["top", "right"]].set_visible(False)
+    panels[0].set_ylabel("Accuracy (%)")
+    fig.suptitle("When does fitting the training sums carry over at γ = 2?", fontsize=15, fontweight="bold")
+    keys = [Line2D([], [], color=train_color, ls="--", lw=2, label="Training sums"),
+            Line2D([], [], color=held_color, lw=2, label="Held-out sums"),
+            Line2D([], [], color=held_color, marker="D", ls="", label="First held-out 90%"),
+            Line2D([], [], color=held_color, marker="o", ls="", label="Final observation")]
+    fig.legend(handles=keys, loc="lower center", bbox_to_anchor=(.5, -.12), ncol=4, frameon=False, fontsize=9)
+    fig.savefig(root / "clock-size-delayed-generalization.png", dpi=155, bbox_inches="tight", facecolor="white")
+    plt.close(fig)

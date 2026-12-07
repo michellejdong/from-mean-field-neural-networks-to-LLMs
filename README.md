@@ -36,10 +36,12 @@ The [47/48 and 53/54 study](results/modulus-comparison/midrange-neighbors/REPORT
 <!-- clock-grid:start -->
 ### Clock-size phase diagram at 40% training
 
-At seed 0 the diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 278/410 cells across the 41-clock diagram**. The goal is to see when fitting the observed sums also predicts the missing sums. Choose a clock and richness to inspect its learning curve, adjust the time or update cutoff, and compare its first 90% crossing with its actual end. [Results and definitions](results/modulus-comparison/phase-coverage/README.md) · [All 410 settings](results/modulus-comparison/phase-coverage/clock-grid.csv) · [Interactive tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock-range=53-to-62#clock-size-phase-diagram)
+At seed 0 the diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 282/410 cells across the 41-clock diagram**. The goal is to see when fitting the observed sums also predicts the missing sums. Choose a clock and richness to inspect its learning curve, adjust the time or update cutoff, and compare its first 90% crossing with its actual end. [Results and definitions](results/modulus-comparison/phase-coverage/README.md) · [All 410 settings](results/modulus-comparison/phase-coverage/clock-grid.csv) · [Interactive tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock-range=53-to-62#clock-size-phase-diagram)
 
 ![Clock size versus richness colored by best saved held-out accuracy](results/modulus-comparison/phase-coverage/clock-phase.png)
 Walk through all 1,109 held-out additions on clock 43. The γ = 50 model gained 518 correct answers over γ = 20 and missed one pair the lower-richness model solved. [Worked example and figure](results/modulus-comparison/phase-coverage/README.md#the-same-held-out-sum-on-clock-43) · [Try 0 + 40](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock43-pair=0-40#clock43-pair-example)
+
+At γ = 2, clock 58 peaked at 213 of 2,018 held-out sums through τ = 10,000. Clocks 71 and 72 first reached 90% on held-out sums after 5,269 and 4,413 accepted updates. Both eventually solved every held-out sum. [Training and held-out curves](results/modulus-comparison/phase-coverage/README.md#how-long-after-fitting-the-training-sums-did-the-model-generalize) · [Compare clocks 58 and 72](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=58&richness-right=72&richness-gamma=2#clock-richness-comparison)
 <!-- clock-grid:end -->
 
 ## Core equations
