@@ -225,3 +225,42 @@ if all(matched[p, g]["status"] in ("reached 90%", "below through cutoff") for p 
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, -.11), ncol=4, frameon=False)
     fig.savefig(root / "clock-42-43-update-counts.png", dpi=155, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+# Show the observation spacing and the individual updates inside the crossing interval.
+resolution = root / "clock-72-73-summary.json"
+if resolution.is_file():
+    metadata = json.loads(resolution.read_bytes())["models"]
+    with (root / "clock-72-73-updates.csv").open() as stream:
+        observations = list(csv.DictReader(stream))
+    fig, panels = plt.subplots(1, 2, figsize=(10, 3.9), layout="constrained")
+    start = min(min(m["previous_native_update"], m["first_update"] - 1) for m in metadata)
+    end = metadata[0]["first_native_update"]
+    for ax, left, title in zip(panels, [0, start], ["From initialization", "Between the saved observations"]):
+        for m, tone, style, marker in zip(metadata, ["#097a70", "#8b4d77"], ["-", "--"], ["o", "D"]):
+            chosen = [r for r in observations if int(r["p"]) == m["p"] and int(r["update"]) >= left]
+            x = [int(r["update"]) for r in chosen]
+            y = [100 * int(r["held_correct"]) / m["held_total"] for r in chosen]
+            ax.plot(x, y, color=tone, linestyle=style, lw=1.7, label=f"Clock {m['p']}")
+            ax.scatter(m["first_update"], 100*m["first_correct"]/m["held_total"], marker=marker,
+                       color=tone, edgecolor="white", lw=.7, s=50, zorder=4)
+            if left:
+                ax.annotate(f"{m['first_update']:,}", (m["first_update"], 100*m["first_correct"]/m["held_total"]),
+                            xytext=(-5, 9 if m["p"] == 72 else -14), textcoords="offset points",
+                            ha="right", color=tone, fontsize=9, fontweight="bold")
+        ax.axhline(90, color="#62696c", ls=":", lw=1.1)
+        ax.set_xlabel("Accepted training updates")
+        ax.set_title(title, loc="left", fontsize=11)
+        ax.grid(axis="y", alpha=.21)
+        ax.spines[["right", "top"]].set_visible(False)
+        if left:
+            ax.axvline(metadata[0]["previous_native_update"], color="#93999a", ls=":", lw=.85)
+            ax.axvline(end, color="#93999a", ls=":", lw=.85)
+            ax.margins(x=.04, y=.12)
+        else:
+            ax.set_ylim(-2, 102)
+    panels[0].set_ylabel("Held-out accuracy (%)")
+    handles, labels = panels[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, -.10), ncol=2, frameon=False)
+    fig.suptitle("First 90% crossings with a score after every update", fontsize=15, fontweight="bold")
+    fig.savefig(root / "clock-72-73-resolution.png", dpi=155, bbox_inches="tight", facecolor="white")
+    plt.close(fig)

@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 291/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 107 previously empty cells. This release pairs 101 freshly trained settings and 7 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 294/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 110 previously empty cells. This release pairs 104 freshly trained settings and 7 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -174,6 +174,21 @@ Of these four settings, γ = 1,000 ranked last on both clocks at update 479 and 
 
 [Inspect all eight curves through update 479](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=479#clock-richness-comparison) · [Advance to update 962](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=962#clock-richness-comparison) · [Replay these eight runs from their original initializations](replay_update_comparison.py) with `python replay_update_comparison.py --trainer-root /path/to/trainer`.
 
+### When did each model first reach 90% between saved checkpoints?
+
+The original clock-72 and clock-73 runs at γ = 2 both first recorded 90% held-out accuracy at update 4,413. Scoring every update from initialization puts the first crossing at 4,376 on clock 72 and 4,409 on clock 73.
+
+The ordinary schedules last recorded both models below the target at update 4,228. The next saved observation was 185 updates later. The two first crossings occurred 33 updates apart. The replay scores all 4,413 accepted updates and the initial state of each seeded model. The original runs and their stopping rules are still the basis of the 410-cell grid.
+
+![Every-update held-out accuracy and the first 90% crossings on clocks 72 and 73](clock-72-73-resolution.png)
+
+| Clock | Held-out sums | Last saved count before crossing | First crossing when scoring every update | Correct at that update | Originally recorded first crossing |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 72 | 3,110 | 2,692 at 4,228 | 4,376 | 2,801 | 2,816 at 4,413 |
+| 73 | 3,197 | 2,718 at 4,228 | 4,409 | 2,879 | 2,885 at 4,413 |
+
+Use the slider to move one update at a time. At each model’s first crossing, the replay also checked every predicted label using the original dense model. [Inspect clock 72’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4376#clock-crossing-resolution) · [Inspect clock 73’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4409#clock-crossing-resolution) · [All 8,828 update readings](clock-72-73-updates.csv) · [Replay from the original seeds](replay_crossing_resolution.py) with `python replay_crossing_resolution.py --trainer-root /path/to/trainer`.
+
 ## The same held-out sum on clock 43
 
 We can see where an accuracy difference comes from by comparing the same ordered additions. All these models saw the same 740 training pairs and held out the same 1,109. Each comparison uses the saved final weights. Models that passed the target often stopped earlier, so the rows have different training budgets.
@@ -227,7 +242,7 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 | 32 | 410 / 614 | 4/10 | — | 0 |
 | 37 | 548 / 821 | 4/10 | — | 0 |
 | 38 | 578 / 866 | 4/10 | — | 0 |
-| 41 | 672 / 1,009 | 4/10 | — | 0 |
+| 41 | 672 / 1,009 | 7/10 | 1000 | 0 |
 | 42 | 706 / 1,058 | 10/10 | 50, 1000 | 0 |
 | 43 | 740 / 1,109 | 10/10 | 50, 1000 | 0 |
 | 47 | 884 / 1,325 | 10/10 | 50, 100, 1000 | 0 |
