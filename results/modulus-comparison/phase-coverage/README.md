@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 260/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 76 previously empty cells. This release pairs 70 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 266/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 82 previously empty cells. This release pairs 76 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -125,6 +125,15 @@ These two richness levels crossed 90% on all ten clocks from 53 to 62. Each row 
 | ---: | --- | --- | --- |
 | 48 | First reached 90% at τ = 97.13 after 4,228 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 48 and 47](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=48&richness-right=47#clock-richness-comparison) |
 | 47 | Peaked at 1,065/1,325 (80.4%) through τ = 10,000 | First reached 90% at τ = 5.432 after 679 updates | [Clocks 47 and 48](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=47&richness-right=48#clock-richness-comparison) |
+| 71 | First reached 90% at τ = 19.24 after 962 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 71 and 62](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=71&richness-right=62#clock-richness-comparison) |
+
+### Crossings at γ ≤ 2
+
+None of the 30 settings at γ = 0.4, 1.25, or 2 reached 90% for clocks 53–62. These other clocks reached the same target at one or more of those levels on their own seed-0 split.
+
+| Clock | γ | First 90% τ | Accepted updates at first 90% |
+| ---: | ---: | ---: | ---: |
+| 71 | 2 | 1,296.6 | 5,269 |
 
 ## Reading across the 41 clocks
 
@@ -165,7 +174,7 @@ These two richness levels crossed 90% on all ten clocks from 53 to 62. Each row 
 | 60 | 1,440 / 2,160 | 10/10 | 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 61 | 1,488 / 2,233 | 10/10 | 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 62 | 1,538 / 2,306 | 10/10 | 4, 5, 10, 20, 50, 100, 1000 | 0 |
-| 71 | 2,016 / 3,025 | 4/10 | 4, 5, 10 | 0 |
+| 71 | 2,016 / 3,025 | 10/10 | 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 72 | 2,074 / 3,110 | 4/10 | 1.25, 4, 5, 10 | 0 |
 | 73 | 2,132 / 3,197 | 3/10 | 4, 5, 10 | 0 |
 | 75 | 2,250 / 3,375 | 3/10 | 4, 5, 10 | 0 |
