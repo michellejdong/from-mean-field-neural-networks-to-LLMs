@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **59/60 priority cells, 72/100 cells across all ten richness levels at p = 53–62, and 220/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 36 previously empty cells. This release pairs 33 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 73/100 cells across all ten richness levels at p = 53–62, and 221/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 37 previously empty cells. This release pairs 34 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -12,7 +12,7 @@ Gray marks a cell with no measurement after initialization. A hatched cell ended
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.4 | 10/10 | 0 | 10 | 0 | 0 |
 | 1.25 | 10/10 | 0 | 10 | 0 | 0 |
-| 2 | 9/10 | 0 | 9 | 0 | 0 |
+| 2 | 10/10 | 0 | 10 | 0 | 0 |
 | 4 | 10/10 | 4 | 6 | 0 | 0 |
 | 5 | 10/10 | 7 | 3 | 0 | 0 |
 | 10 | 10/10 | 9 | 1 | 0 | 0 |
@@ -79,6 +79,7 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 61 | 2 | 40/2233 | 918/2233 | 9,743 | — | 909/2233 | 1e+04 | 27,235 |
 | 61 | 20 | 40/2233 | 2233/2233 | 34.36 | 17.14 | 2233/2233 | 51.43 | 2,457 |
 | 62 | 0.4 | 39/2306 | 28/2306 | 2,446 | — | 20/2306 | 1e+04 | 25,001 |
+| 62 | 2 | 39/2306 | 596/2306 | 1e+04 | — | 596/2306 | 1e+04 | 27,282 |
 | 62 | 20 | 39/2306 | 2306/2306 | 27.26 | 17.14 | 2306/2306 | 51.43 | 2,457 |
 
 ## Reading across the 41 clocks
@@ -119,7 +120,7 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 59 | 1,392 / 2,089 | 7/10 | 4, 5, 10, 20 | 0 |
 | 60 | 1,440 / 2,160 | 7/10 | 4, 5, 10, 20 | 0 |
 | 61 | 1,488 / 2,233 | 7/10 | 4, 5, 10, 20 | 0 |
-| 62 | 1,538 / 2,306 | 6/10 | 4, 5, 10, 20 | 0 |
+| 62 | 1,538 / 2,306 | 7/10 | 4, 5, 10, 20 | 0 |
 | 71 | 2,016 / 3,025 | 4/10 | 4, 5, 10 | 0 |
 | 72 | 2,074 / 3,110 | 4/10 | 1.25, 4, 5, 10 | 0 |
 | 73 | 2,132 / 3,197 | 3/10 | 4, 5, 10 | 0 |
