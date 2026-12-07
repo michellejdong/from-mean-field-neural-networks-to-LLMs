@@ -1,10 +1,10 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 296/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 112 previously empty cells. This release pairs 106 freshly trained settings and 7 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 297/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 113 previously empty cells. This release pairs 107 freshly trained settings and 7 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
-Gray marks a cell with no measurement after initialization. A hatched cell ended early without reaching 90% after an update, or contains initialization alone. A colored cell shows the highest held-out accuracy among its saved post-update observations through the common cutoff.
+Each color shows the highest saved held-out accuracy after an update through τ = 10,000. A plain gray cell is missing. Gray with hatching means only initialization was recorded. Hatching over a color marks a run that ended before the cutoff with every saved post-update accuracy below 90%.
 
 ## What the ten neighboring clocks show
 
@@ -188,7 +188,7 @@ Each point below uses the last saved observation at or before the common deadlin
 | Clock | γ = 100 | γ = 1,000 |
 | ---: | --- | --- |
 | 10 | [0/60 correct after 5,959,015 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=10&clock-gamma=100&clock-update=5959015#modulus-run-panel) · below through cutoff | [0/60 correct after 213,898,640 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=10&clock-gamma=1000&clock-update=213898640#modulus-run-panel) · below through cutoff |
-| 41 | Awaiting a matched run | [1,006/1,009 correct after 2,030 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=41&clock-gamma=1000&clock-update=2030#modulus-run-panel) · reached 90% |
+| 41 | [791/1,009 correct after 2,096,179 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=41&clock-gamma=100&clock-update=2096179#modulus-run-panel) · below through cutoff | [1,006/1,009 correct after 2,030 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=41&clock-gamma=1000&clock-update=2030#modulus-run-panel) · reached 90% |
 | 42 | [799/1,058 correct after 2,779,060 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=42&clock-gamma=100&clock-update=2779060#modulus-run-panel) · below through cutoff | [1,055/1,058 correct after 2,030 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=42&clock-gamma=1000&clock-update=2030#modulus-run-panel) · reached 90% |
 | 43 | [894/1,109 correct after 2,492,312 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=43&clock-gamma=100&clock-update=2492312#modulus-run-panel) · below through cutoff | [1,109/1,109 correct after 2,129 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=43&clock-gamma=1000&clock-update=2129#modulus-run-panel) · reached 90% |
 | 47 | [1,316/1,325 correct after 5,522 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=47&clock-gamma=100&clock-update=5522#modulus-run-panel) · reached 90% | [1,325/1,325 correct after 2,232 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=47&clock-gamma=1000&clock-update=2232#modulus-run-panel) · reached 90% |
@@ -227,6 +227,32 @@ The ordinary schedules last recorded both models below the target at update 4,22
 Both models dipped below 90% one update after their first crossing. Clock 72 went from 2,801 correct to 2,795, and clock 73 went from 2,879 to 2,868.
 
 Use the slider to move one update at a time. At each model’s first crossing, the replay also checked every predicted label using the original dense model. [Inspect clock 72’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4376#clock-crossing-resolution) · [Inspect clock 73’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4409#clock-crossing-resolution) · [All 8,828 update readings](clock-72-73-updates.csv) · [Replay from the original seeds](replay_crossing_resolution.py) with `python replay_crossing_resolution.py --trainer-root /path/to/trainer`.
+
+### What changes when the operands switch places?
+
+At γ = 50, clock 41 predicted 3 for 0 + 3 and 27 for 3 + 0. Both additions were held out, and both have target 3. It got exactly one direction right on 138 of 293 distinct operand pairs with both orders held out.
+
+The task assigns the same target to both orders. Each model has separate input weights for the first and second operand, so swapping them changes which weights produce the prediction. I split the held-out sums into three disjoint groups, then checked both predictions for every pair of unequal operands that was unseen in both orders.
+
+| Clock | Reversed order in training | Both orders held out | Equal operands held out | Endpoint τ | Accepted updates |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 41 | 194/399 (48.6%) | 296/586 (50.5%) | 9/24 (37.5%) | 10,000 | 886,743 |
+| 42 | 405/414 (97.8%) | 587/612 (95.9%) | 30/32 (93.8%) | 55.03 | 5,903 |
+| 43 | 429/436 (98.4%) | 627/646 (97.1%) | 26/27 (96.3%) | 55.03 | 5,903 |
+
+Each denominator above counts ordered test examples. The next table counts each unordered pair of unequal operands once, provided both directions were held out. The equal-operand examples appear only in the first table.
+
+| Clock | Pairs with both orders held out | Both correct | Exactly one correct | Neither correct |
+| ---: | ---: | ---: | ---: | ---: |
+| 41 | 293 | 79 | 138 | 76 |
+| 42 | 306 | 281 | 25 | 0 |
+| 43 | 323 | 304 | 19 | 0 |
+
+![Ordered accuracy by reversed-pair exposure and number of correct directions per pair](clock-reversed-additions.png)
+
+At clock 41, 79 pairs had two correct orders, 138 had one, and 76 had neither. At clocks 42 and 43 every pair in this comparison had at least one correct order. The clocks have different training sets and their native stopping times differ. These counts describe the three saved models on their seed-0 splits.
+
+[Try 0 + 3 and 3 + 0 on clock 41](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?reverse-clock=41&reverse-pair=0-3#clock-reversed-additions) · [All 3,176 held-out rows](clock-reversed-additions.csv) · [Counts and weight-file hashes](clock-reversed-additions.json) · [Recompute from the checkpoints](reverse_additions.py).
 
 ## The same held-out sum on clock 43
 
@@ -281,7 +307,7 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 | 32 | 410 / 614 | 4/10 | — | 0 |
 | 37 | 548 / 821 | 4/10 | — | 0 |
 | 38 | 578 / 866 | 4/10 | — | 0 |
-| 41 | 672 / 1,009 | 9/10 | 1000 | 0 |
+| 41 | 672 / 1,009 | 10/10 | 1000 | 0 |
 | 42 | 706 / 1,058 | 10/10 | 50, 1000 | 0 |
 | 43 | 740 / 1,109 | 10/10 | 50, 1000 | 0 |
 | 47 | 884 / 1,325 | 10/10 | 50, 100, 1000 | 0 |
