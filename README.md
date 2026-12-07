@@ -262,6 +262,22 @@ At γ = 2, clocks 72 and 73 first recorded 90% held-out accuracy at the same sav
 
 [Step through clock 72’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4376#clock-crossing-resolution) · [Step through clock 73’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4409#clock-crossing-resolution) · [Every reading](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/c735ecd66089abdf1b159c5557c1fa3262a5770b/results/modulus-comparison/phase-coverage/clock-72-73-updates.csv) · [Reproduction](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/c735ecd66089abdf1b159c5557c1fa3262a5770b/results/modulus-comparison/phase-coverage/replay_crossing_resolution.py)
 
+##### Does reversing a held-out addition change the answer?
+
+On clock 41 at γ = 50, the model answered 3 for 0 + 3 and 27 for 3 + 0. Both orders were held out. Addition has the same target in both directions, while the model learns a separate input weight for each position. I counted each pair of unequal operands once whenever both orders were held out.
+
+| Clock | Both correct | Exactly one correct | Neither correct | Pairs |
+| ---: | ---: | ---: | ---: | ---: |
+| 41 | 79 | 138 | 76 | 293 |
+| 42 | 281 | 25 | 0 | 306 |
+| 43 | 304 | 19 | 0 | 323 |
+
+The three models use the same richness and training fraction. Clock 41 ran for 886,743 accepted updates. Clocks 42 and 43 each ran for 5,903. The figures describe each model’s native endpoint on its own test set.
+
+![Correctness for the two directions of a held-out addition on three clocks](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/5e1d2af1a6a1f2f6e67d902aedd4ed903a0ae9ab/results/modulus-comparison/phase-coverage/clock-reversed-additions.png)
+
+[Try both operand orders](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?reverse-clock=41&reverse-pair=0-3#clock-reversed-additions) · [All 3,176 ordered test predictions](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/5e1d2af1a6a1f2f6e67d902aedd4ed903a0ae9ab/results/modulus-comparison/phase-coverage/clock-reversed-additions.csv) · [Recompute from the weights](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/5e1d2af1a6a1f2f6e67d902aedd4ed903a0ae9ab/results/modulus-comparison/phase-coverage/reverse_additions.py)
+
 #### Two composite clocks at very high richness
 
 All eight runs finished. Both clocks used a 40% training split, width 512, and seed 0. On modulo 10, γ = 20, 50, 100, and 1,000 each fit all 40 training pairs and missed all 60 held-out pairs at τ = 10,000. Reaching that cutoff took 470,705 accepted updates at γ = 20 and 213,898,640 at γ = 1,000, a factor of 454.4. The corresponding held-out score losses were 0.7545 and 0.9720. [Update counts and score losses](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/09859dcf75d58058a2712f4d45844fdf3577c043/results/modulus-comparison/very-high-richness/manifest.csv)
