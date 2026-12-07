@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 283/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 99 previously empty cells. This release pairs 93 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 284/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 100 previously empty cells. This release pairs 94 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -152,6 +152,25 @@ Read each panel from left to right. The dashed curve tracks training sums and th
 
 On clock 72 the model solved all 2,074 training sums at update 452, then 1,591 at update 479, and all 2,074 again at update 508. [Open this checkpoint](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=72&clock-gamma=2&clock-update=479#modulus-run-panel) and move the slider one saved observation in either direction. [Replay the first 508 updates](replay_clock72.py) from the original seed with `python replay_clock72.py --trainer-root /path/to/trainer`. The replay checks the training and held-out counts and score losses at all three checkpoints.
 
+### How does the ranking change at the same update count?
+
+At γ = 1,000, clock 42 went from 86/1,058 correct held-out sums at update 479 to 1,054/1,058 at update 962. Clock 43 went from 64/1,109 to 1,103/1,109 over those same updates.
+
+![Held-out accuracy on clocks 42 and 43 through their shared first 1,928 accepted updates](clock-42-43-update-counts.png)
+
+Each column counts correct predictions on the same ordered held-out pairs for that clock. Clock 42 has 1,058 such pairs and clock 43 has 1,109. Every model saved a measurement at both highlighted updates. The last two columns use each model’s own stopping point.
+
+| γ | Clock 42 at 479 | Clock 43 at 479 | Clock 42 at 962 | Clock 43 at 962 | Clock 42 at end | Clock 43 at end |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 131 | 118 | 288 | 266 | 530 | 565 |
+| 50 | 242 | 506 | 893 | 892 | 1,022 | 1,082 |
+| 100 | 214 | 188 | 522 | 564 | 799 | 894 |
+| 1,000 | 86 | 64 | 1,054 | 1,103 | 1,055 | 1,109 |
+
+Of these four settings, γ = 1,000 ranked last on both clocks at update 479 and first at update 962. At their own endpoints γ = 50 exceeded γ = 100 on both clocks. These rankings describe the saved trajectories at seed 0.
+
+[Inspect all eight curves through update 479](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=479#clock-richness-comparison) · [Advance to update 962](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=962#clock-richness-comparison) · [Replay these eight runs from their original initializations](replay_update_comparison.py) with `python replay_update_comparison.py --trainer-root /path/to/trainer`.
+
 ## The same held-out sum on clock 43
 
 We can see where an accuracy difference comes from by comparing the same ordered additions. All these models saw the same 740 training pairs and held out the same 1,109. Each comparison uses the saved final weights. Models that passed the target often stopped earlier, so the rows have different training budgets.
@@ -206,7 +225,7 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 | 37 | 548 / 821 | 4/10 | — | 0 |
 | 38 | 578 / 866 | 4/10 | — | 0 |
 | 41 | 672 / 1,009 | 4/10 | — | 0 |
-| 42 | 706 / 1,058 | 9/10 | 50, 1000 | 0 |
+| 42 | 706 / 1,058 | 10/10 | 50, 1000 | 0 |
 | 43 | 740 / 1,109 | 10/10 | 50, 1000 | 0 |
 | 47 | 884 / 1,325 | 10/10 | 50, 100, 1000 | 0 |
 | 48 | 922 / 1,382 | 10/10 | 20, 50, 100, 1000 | 0 |

@@ -191,3 +191,37 @@ if all(gamma_two[p]["status"] != "missing" for p in example_clocks):
     fig.legend(handles=keys, loc="lower center", bbox_to_anchor=(.5, -.12), ncol=4, frameon=False, fontsize=9)
     fig.savefig(root / "clock-size-delayed-generalization.png", dpi=155, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+# Compare all eight models at the same accepted updates on the two neighboring clocks.
+nearby = (42, 43)
+richness = {20: "#39785c", 50: "#366aab", 100: "#a14845", 1000: "#724c85"}
+matched = {(int(r["p"]), int(float(r["gamma"]))): r for r in rows
+           if int(r["p"]) in nearby and float(r["gamma"]) in richness}
+if all(matched[p, g]["status"] in ("reached 90%", "below through cutoff") for p in nearby for g in richness):
+    fig, panels = plt.subplots(1, 2, figsize=(9.6, 3.8), sharex=True, sharey=True, layout="constrained")
+    for ax, p in zip(panels, nearby):
+        for g, color in richness.items():
+            row = matched[p, g]
+            path = root / "runs" / Path(row["history_path"]).name
+            log = json.loads(path.read_bytes())["log"]
+            steps = np.asarray(log["step"])
+            accuracy = 100 * np.asarray(log["acc_te"])
+            window = steps <= 1928
+            selected = (steps == 479) | (steps == 962)
+            if int(selected.sum()) != 2:
+                raise ValueError(f"Missing comparison observation for clock {p}, γ = {g}")
+            ax.plot(steps[window], accuracy[window], color=color, lw=2.1, label=f"γ = {g:,}")
+            ax.scatter(steps[selected], accuracy[selected], color=color, edgecolor="white", lw=.6, s=34, zorder=4)
+        for step in (479, 962):
+            ax.axvline(step, color="#62696d", lw=.9, ls=":", zorder=0)
+        ax.set(xlabel="Accepted training updates", xlim=(-25, 1965), ylim=(-2, 104))
+        ax.set_xticks([0, 479, 962, 1500, 1928], ["0", "479", "962", "1,500", "1,928"])
+        ax.set_title(f"Clock {p} · {int(matched[p, 20]['held_pairs']):,} held-out sums", loc="left", fontsize=11)
+        ax.grid(axis="y", alpha=.23)
+        ax.spines[["right", "top"]].set_visible(False)
+    panels[0].set_ylabel("Held-out accuracy (%)")
+    fig.suptitle("How the ranking changes between updates 479 and 962", fontweight="bold", fontsize=15)
+    handles, labels = panels[-1].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, -.11), ncol=4, frameon=False)
+    fig.savefig(root / "clock-42-43-update-counts.png", dpi=155, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
