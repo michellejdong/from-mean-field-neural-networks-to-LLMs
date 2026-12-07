@@ -320,3 +320,8 @@ if budget_rows:
     fig.legend(handles=keys, loc="lower center", bbox_to_anchor=(.5,-.055), ncol=len(keys), frameon=False)
     fig.savefig(root / "clock-high-richness-updates.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+
+if (root / "clock75-matched-updates.csv").is_file():
+    from replay_clock75 import plot_clock75
+    plot_clock75(root / "runs", root)
