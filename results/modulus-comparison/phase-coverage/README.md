@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 284/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 100 previously empty cells. This release pairs 94 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 289/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 105 previously empty cells. This release pairs 99 freshly trained settings and 7 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -129,6 +129,7 @@ These two richness levels crossed 90% on all ten clocks from 53 to 62. Each row 
 | 43 | Peaked at 569/1,109 (51.3%) through τ = 10,000 | First reached 90% at τ = 18.34 after 2,234 updates | [Clocks 43 and 42](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=43&richness-right=42#clock-richness-comparison) |
 | 72 | First reached 90% at τ = 16.18 after 809 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 72 and 71](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=72&richness-right=71#clock-richness-comparison) |
 | 42 | Peaked at 540/1,058 (51.0%) through τ = 10,000 | First reached 90% at τ = 18.34 after 2,234 updates | [Clocks 42 and 43](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43#clock-richness-comparison) |
+| 73 | First reached 90% at τ = 18.16 after 908 updates | First reached 90% at τ = 5.128 after 641 updates | [Clocks 73 and 72](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=73&richness-right=72#clock-richness-comparison) |
 
 ### Crossings at γ ≤ 2
 
@@ -139,6 +140,7 @@ None of the 30 settings at γ = 0.4, 1.25, or 2 reached 90% for clocks 53–62. 
 | 71 | 2 | 1,296.6 | 5,269 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=71&clock-gamma=2#modulus-run-panel) |
 | 72 | 1.25 | 5,523.6 | 14,209 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=72&clock-gamma=1.25#modulus-run-panel) |
 | 72 | 2 | 1,029.1 | 4,413 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=72&clock-gamma=2#modulus-run-panel) |
+| 73 | 2 | 1,029.1 | 4,413 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=73&clock-gamma=2#modulus-run-panel) |
 
 ### How long after fitting the training sums did the model generalize?
 
@@ -241,7 +243,7 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 | 62 | 1,538 / 2,306 | 10/10 | 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 71 | 2,016 / 3,025 | 10/10 | 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 72 | 2,074 / 3,110 | 10/10 | 1.25, 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
-| 73 | 2,132 / 3,197 | 3/10 | 4, 5, 10 | 0 |
+| 73 | 2,132 / 3,197 | 8/10 | 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 75 | 2,250 / 3,375 | 3/10 | 4, 5, 10 | 0 |
 | 83 | 2,756 / 4,133 | 4/10 | 1.25, 4, 5, 10 | 0 |
 | 84 | 2,822 / 4,234 | 4/10 | 1.25, 4, 5, 10 | 0 |
