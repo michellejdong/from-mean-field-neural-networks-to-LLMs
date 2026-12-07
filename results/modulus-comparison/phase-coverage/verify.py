@@ -42,6 +42,7 @@ def verify(history_bytes, weights_bytes, trainer_root):
     assert cfg["frac"] == .4 and cfg["seed"] == 0 and cfg["N"] == 512 and cfg["wd"] == 0
     assert cfg["finished"] and cfg["resumed_from"] is None and cfg["tau_max"] == 10000 and cfg["eta_max"] == .4
     ticks, times = log["step"], log["tau"]
+    assert len(ticks) == len(times) and all(type(t) is int for t in ticks)
     assert ticks[0] == 0 and times[0] == 0 and times[-1] <= 10000 + 1e-8
     assert all(b > a for a, b in zip(ticks, ticks[1:]))
     assert all(b > a for a, b in zip(times, times[1:]))
@@ -95,11 +96,20 @@ def verify(history_bytes, weights_bytes, trainer_root):
             reason = "three-times-90% stop"
         else:
             raise ValueError("Archived run has no verifiable terminal condition")
+    assert reason in {"time cutoff", "three-times-90% stop", "stability limit"}, reason
+    if reason == "stability limit":
+        endpoint = cfg["stability_endpoint"]
+        event = record["rollback_events"][-1]
+        assert endpoint["step"] == event["restored_step"] == ticks[-1]
+        assert endpoint["tau"] == event["restored_tau"] == times[-1]
+        failed_eta = endpoint["failed_next_eta"]
+        assert failed_eta == event["next_eta"] and (failed_eta < 1e-14 or times[-1] + failed_eta == times[-1])
     if reason == "time cutoff":
         assert abs(times[-1] - 10000) <= 1e-8
     if reason == "three-times-90% stop":
         trigger = cfg.get("stop_90_tau", times[held] if held is not None else None)
         assert trigger is not None and 0 <= times[-1] - 3 * trigger <= .4000001
+        assert any(t == trigger and log["acc_te"][i] >= .9 for i, t in enumerate(times))
     return dict(p=p, gamma=gamma, seed=0, fraction=.4, width=512, train_pairs=n, held_pairs=p*p-n,
                 split_sha256=digest, observations=len(times), requested_tau=10000, end_tau=times[-1], accepted_updates=ticks[-1],
                 stop_reason=reason, scheduled_held90_tau=cfg.get("stop_90_tau", times[held] if reason == "three-times-90% stop" else None),

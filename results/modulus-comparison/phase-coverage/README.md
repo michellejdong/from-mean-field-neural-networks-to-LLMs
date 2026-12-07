@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 259/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 75 previously empty cells. This release pairs 69 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 260/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 76 previously empty cells. This release pairs 70 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -115,6 +115,17 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 62 | 100 | 39/2306 | 2306/2306 | 2.156 | 1.916 | 2306/2306 | 5.752 | 1,438 |
 | 62 | 1000 | 39/2306 | 2306/2306 | 0.1282 | 0.1078 | 2306/2306 | 0.3236 | 1,618 |
 
+## What happens at γ = 20 and 50 on the other clocks?
+
+These two richness levels crossed 90% on all ten clocks from 53 to 62. Each row below compares them on the same seed-0 split of another clock. A reported crossing is its first saved post-update observation at or above 90%. A peak covers the stated observation window.
+
+![Held-out crossings and observation windows for richness 20 and 50 on all 41 clocks](clock-crossings.png)
+
+| Clock | γ = 20 | γ = 50 | Compare curves |
+| ---: | --- | --- | --- |
+| 48 | First reached 90% at τ = 97.13 after 4,228 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 48 and 47](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=48&richness-right=47#clock-richness-comparison) |
+| 47 | Peaked at 1,065/1,325 (80.4%) through τ = 10,000 | First reached 90% at τ = 5.432 after 679 updates | [Clocks 47 and 48](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=47&richness-right=48#clock-richness-comparison) |
+
 ## Reading across the 41 clocks
 
 | Clock p | Training / held-out pairs | Saved / 10 richness levels | Richness levels reaching 90% | Short or initialization-only without a crossing |
@@ -142,7 +153,7 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 41 | 672 / 1,009 | 4/10 | — | 0 |
 | 42 | 706 / 1,058 | 4/10 | — | 0 |
 | 43 | 740 / 1,109 | 4/10 | — | 0 |
-| 47 | 884 / 1,325 | 9/10 | 50, 100, 1000 | 0 |
+| 47 | 884 / 1,325 | 10/10 | 50, 100, 1000 | 0 |
 | 48 | 922 / 1,382 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 53 | 1,124 / 1,685 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 54 | 1,166 / 1,750 | 10/10 | 10, 20, 50, 100, 1000 | 0 |

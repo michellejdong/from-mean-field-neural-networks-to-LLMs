@@ -41,6 +41,8 @@ def check_run(row):
         reported = row[column]
         if value is None:
             matches = reported == ""
+        elif column.endswith(("_pairs", "_update")):
+            matches = reported.isdecimal() and int(reported) == value
         else:
             matches = reported != "" and math.isclose(float(reported), value, rel_tol=5e-9, abs_tol=1e-10)
         if not matches:
@@ -60,11 +62,12 @@ def check_run(row):
 def main():
     with (folder / "clock-grid.csv").open() as stream:
         rows = list(csv.DictReader(stream))
-    clocks = {int(r["p"]) for r in rows}
+    clocks = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 23, 24, 29, 31, 32,
+              37, 38, 41, 42, 43, 47, 48, *range(53, 63), 71, 72, 73, 75, 83, 84}
     levels = {.4, 1.25, 2., 4., 5., 10., 20., 50., 100., 1000.}
     expected = {(p, g, 0) for p in clocks for g in levels}
     keys = {(int(r["p"]), float(r["gamma"]), int(r["seed"])) for r in rows}
-    if len(clocks) != 41 or len(rows) != 410 or keys != expected:
+    if len(rows) != len(expected) or keys != expected:
         raise ValueError("Expected exactly one row for every seed-0 clock and richness setting")
     missing = 0
     for r in rows:

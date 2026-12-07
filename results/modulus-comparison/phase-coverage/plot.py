@@ -109,3 +109,44 @@ if all(r["status"] != "missing" for r in central):
     fig.suptitle("Function time and update count at 90% held-out accuracy", fontsize=16, fontweight="bold")
     fig.text(.012, -.05, "Each dot is one modulus from 53 to 62 at seed 0. The bars show medians among crossings. Levels with zero crossings are omitted.", fontsize=9)
     fig.savefig(root/"crossing-budgets.png",dpi=150,bbox_inches="tight",facecolor="white")
+
+# For each clock, distinguish the time of a measured crossing from four reasons
+# a curve can provide no crossing time. Each column is one observed modulus.
+if all(r["status"] != "missing" for r in central):
+    by_cell = {(int(r["p"]), float(r["gamma"])): r for r in rows}
+    tones = {20: "#177783", 50: "#a45523"}
+    fig, (times_ax, states_ax) = plt.subplots(
+        2, 1, figsize=(12, 5), sharex=True,
+        gridspec_kw={"height_ratios": [3, 1.35]}, layout="constrained")
+    status_y = {"below through cutoff": 3, "short without crossing": 2,
+                "initialization only": 1, "missing": 0}
+    handles = []
+    for gamma, offset, marker in [(20, -.17, "o"), (50, .17, "D")]:
+        tone = tones[gamma]
+        xs, times, other_x, other_y = [], [], [], []
+        for i, p in enumerate(sizes):
+            result = by_cell[p, gamma]
+            if result["status"] == "reached 90%":
+                xs.append(i + offset)
+                times.append(float(result["first_held90_tau"]))
+            else:
+                other_x.append(i + offset)
+                other_y.append(status_y[result["status"]])
+        handles.append(times_ax.scatter(xs, times, color=tone, s=28, marker=marker,
+                                        label=f"γ = {gamma}", zorder=3))
+        states_ax.scatter(other_x, other_y, color=tone, s=18, marker=marker, zorder=3)
+    times_ax.set_yscale("log")
+    times_ax.set_ylabel("First 90% · function time τ")
+    times_ax.margins(y=.17)
+    times_ax.set_title("When do clocks reach 90% on unseen sums?", loc="left",
+                       fontweight="bold", fontsize=16)
+    times_ax.legend(handles=handles, frameon=False, ncol=2, loc="upper right")
+    states_ax.set_yticks([0, 1, 2, 3], ["Missing", "Initialization only", "Short window", "Below through cutoff"])
+    states_ax.set_ylim(-.55, 3.55)
+    states_ax.set_xlabel("Clock size p  ·  each column uses its own 40% split at seed 0")
+    states_ax.set_xticks(range(len(sizes)), sizes, fontsize=8)
+    for ax in [times_ax, states_ax]:
+        ax.set_xlim(-.65, len(sizes)-.35)
+        ax.grid(axis="y", alpha=.24)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(root/"clock-crossings.png", dpi=160, bbox_inches="tight", facecolor="white")
