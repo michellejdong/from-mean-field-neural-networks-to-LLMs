@@ -1,0 +1,55 @@
+# Which clocks generalize at 40% training?
+
+The diagram has **31/60 priority cells, 44/100 cells across all ten richness levels at p = 53–62, and 192/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 8 previously empty cells. This release pairs 5 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+
+![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
+
+Gray marks a cell with no measurement after initialization. A hatched cell ended early without reaching 90% after an update, or contains initialization alone. A colored cell shows the highest held-out accuracy among its saved post-update observations through the common cutoff.
+
+## What the ten neighboring clocks show
+
+| γ | Saved / 10 | Reached 90% | Below through τ = 10,000 | Short, no crossing | Initialization only |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.4 | 1/10 | 0 | 1 | 0 | 0 |
+| 1.25 | 10/10 | 0 | 10 | 0 | 0 |
+| 2 | 1/10 | 0 | 1 | 0 | 0 |
+| 4 | 6/10 | 4 | 2 | 0 | 0 |
+| 5 | 10/10 | 7 | 3 | 0 | 0 |
+| 10 | 10/10 | 9 | 1 | 0 | 0 |
+| 20 | 3/10 | 3 | 0 | 0 | 0 |
+| 50 | 1/10 | 1 | 0 | 0 | 0 |
+| 100 | 1/10 | 1 | 0 | 0 | 0 |
+| 1000 | 1/10 | 1 | 0 | 0 | 0 |
+
+For γ = 1.25, clocks 55, 56, 57, and 58 fit every training sum. At τ = 10,000 they solved 33/1,815, 56/1,882, 33/1,949, and 36/2,018 held-out additions, respectively. Modulo 53 at γ = 20 solved all 1,685 held-out sums by its native endpoint τ ≈ 97.28.
+
+A crossing means the first saved post-update observation with at least 90% correct on sums excluded from training. A model can cross early and stop well before the common comparison time. A short window without a crossing leaves later behavior open. Training fit and held-out accuracy are measured separately.
+
+## From one run to the diagram
+
+1. Draw the ordered pairs `(a, b)` from the seed-0 permutation of the integers from 0 through p² − 1. Use the first round(0.4 p²) pairs for training and the remainder for testing. The label is (a + b) mod p. Different clocks have different numbers of pairs.
+2. Train a width-512 model with a square activation, symmetric paired initialization, and zero weight decay. The hidden weights and readout both learn. Richness γ scales their movement. The initial nominal step is min(0.4, 0.4/γ). An unstable attempt can reduce the first accepted step.
+3. Function time τ adds the step sizes of accepted updates. The comparison deadline is τ = 10,000. A run can also stop after three times the first scheduled 90% crossing or at the trainer's numerical stability limit. Raw records retain the actual ending time and number of accepted updates. A periodic save can observe a crossing earlier than the scheduled stopping check.
+4. Replay initialization, the first accepted update when present, and the final checkpoint. Recompute integer counts, held-out and training score losses, and Fourier concentration on the ordered split. The manifest fingerprints the split, full history, and weights.
+
+The paired initialization cancels exactly in real arithmetic. Ties and rounding can yield correct guesses at update zero. The peak and crossing columns use strictly positive function times. Fourier IPR measures concentration of the learned input weights over clock frequencies. A rising IPR alone does not establish that the network solves unseen additions. Conclusions here describe one seed.
+
+## New and reconciled measurements at p = 53–62
+
+| p | γ | Initial correct | Best after an update | First τ at best | First 90% τ | Final correct | End τ | Accepted updates |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 53 | 20 | 29/1685 | 1685/1685 | 97.13 | 32.42 | 1685/1685 | 97.28 | 4,233 |
+| 55 | 1.25 | 36/1815 | 33/1815 | 1,100 | — | 33/1815 | 1e+04 | 25,401 |
+| 56 | 1.25 | 32/1882 | 57/1882 | 5,214 | — | 56/1882 | 1e+04 | 25,401 |
+| 57 | 1.25 | 29/1949 | 37/1949 | 1,165 | — | 33/1949 | 1e+04 | 25,401 |
+| 58 | 1.25 | 40/2018 | 42/2018 | 1,744 | — | 36/2018 | 1e+04 | 25,401 |
+| 59 | 0.4 | 36/2089 | 25/2089 | 3,662 | — | 19/2089 | 1e+04 | 25,001 |
+| 59 | 2 | 36/2089 | 240/2089 | 9,198 | — | 233/2089 | 1e+04 | 27,235 |
+| 59 | 20 | 36/2089 | 2089/2089 | 40.85 | 20.4 | 2089/2089 | 61.2 | 2,848 |
+
+## Data and reproduction
+
+- [All 410 settings](clock-grid.csv) lists measured and missing cells, comparable peaks and crossing times, accepted updates, and the native endpoint. Old follow-up curves extending beyond τ = 10,000 are clipped for this comparison only.
+- [Verified pairs](manifest.csv) records per-file SHA-256 hashes and source paths. A blank source revision for a fresh run means the file lives in this results commit. Archived rows pin the exact source revision. [Fresh histories and final weights](runs/)
+- [Rebuild the figure](plot.py) with `python plot.py` in this directory. [Check an individual pair](verify.py) with `python verify.py HISTORY.json WEIGHTS.npz --trainer-root /path/to/trainer`.
+- [Trainer revision](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/tree/fa72967c8fbbb7a82ee14c274be80b7ffd994e99) and [observation patch](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/c3de24c5a85acba42cf1f5054c47afc25c13a17a/results/high-richness-wide-sweep/rollback-observations.patch). Apply the patch to that checkout. A fresh example uses `python scripts/run_grokking_long.py --p 55 --frac 0.4 --gamma 4 --seed 0 --N 512 --wd 0 --tau_max 10000 --no_stop --stop_factor 3 --save_every_s 120`. The modulo-59 γ = 2 comparison uses the independent [boundary-map reproduction](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/tree/aca46491cc25962343b3705c0733fe212ed9e371/reproductions/pr3), which used the same training arithmetic and stopping rule.

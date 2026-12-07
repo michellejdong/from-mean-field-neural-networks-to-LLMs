@@ -1,0 +1,411 @@
+p,gamma,seed,status,source_revision,history_path,train_pairs,held_pairs,initial_held_accuracy,peak_held_accuracy,peak_tau,peak_update,first_train90_tau,first_held90_tau,first_held90_update,last_comparable_tau,last_comparable_update,last_comparable_held_accuracy,native_end_tau,native_end_update,native_stop_reason
+5,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p5_f0.4_g0.4_wd0.0_N512_s0_long.json,10,15,0.3333333333333333,0.3333333333333333,0.8,2,2.0,,,10000.0,34594,0.0,10000.0,34594,
+5,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p5_f0.4_g1.25_wd0.0_N512_s0_long.json,10,15,0.3333333333333333,0.3333333333333333,0.64,2,0.96,,,10000.0,29135,0.0,10000.0,29135,
+5,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p5_f0.4_g2.0_wd0.0_N512_s0_long.json,10,15,0.3333333333333333,0.0,0.2,1,0.4,,,10000.0,56277,0.0,10000.0,56277,
+5,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p5_f0.4_g4.0_wd0.0_N512_s0_long.json,10,15,0.3333333333333333,0.0,0.1,1,0.2,,,10000.0,191108,0.0,10000.0,191108,
+5,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p5_f0.4_g5.0_wd0.0_N512_s0_long.json,10,15,0.3333333333333333,0.0,0.08,1,0.16,,,10000.0,111962,0.0,10000.0,111962,time cutoff
+5,10.0,0,short without crossing,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p5_f0.4_g10.0_wd0.0_N512_s0_long.json,10,15,0.3333333333333333,0.0,0.04,1,0.12,,,2025.1780151149271,198000,0.0,2025.1780151149271,198000,stability limit
+5,20.0,0,missing,,,,,,,,,,,,,,,,,
+5,50.0,0,missing,,,,,,,,,,,,,,,,,
+5,100.0,0,missing,,,,,,,,,,,,,,,,,
+5,1000.0,0,missing,,,,,,,,,,,,,,,,,
+6,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p6_f0.4_g0.4_wd0.0_N512_s0_long.json,14,22,0.09090909090909091,0.18181818181818182,1.6,4,0.4,,,10000.0,60762,0.0,10000.0,60762,
+6,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p6_f0.4_g1.25_wd0.0_N512_s0_long.json,14,22,0.09090909090909091,0.0,0.32,1,0.32,,,10000.0,25401,0.0,10000.0,25401,
+6,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p6_f0.4_g2.0_wd0.0_N512_s0_long.json,14,22,0.09090909090909091,0.0,0.2,1,0.2,,,10000.0,52900,0.0,10000.0,52900,
+6,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p6_f0.4_g4.0_wd0.0_N512_s0_long.json,14,22,0.09090909090909091,0.045454545454545456,1.6000000000000003,16,0.1,,,10000.0,73287,0.0,10000.0,73287,
+6,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p6_f0.4_g5.0_wd0.0_N512_s0_long.json,14,22,0.09090909090909091,0.09090909090909091,1.2,15,0.08,,,10000.0,132825,0.0,10000.0,132825,time cutoff
+6,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p6_f0.4_g10.0_wd0.0_N512_s0_long.json,14,22,0.09090909090909091,0.0,0.02,1,0.02,,,10000.0,420561,0.0,10000.0,420561,time cutoff
+6,20.0,0,missing,,,,,,,,,,,,,,,,,
+6,50.0,0,missing,,,,,,,,,,,,,,,,,
+6,100.0,0,missing,,,,,,,,,,,,,,,,,
+6,1000.0,0,missing,,,,,,,,,,,,,,,,,
+7,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p7_f0.4_g0.4_wd0.0_N512_s0_long.json,20,29,0.1724137931034483,0.0,0.4,1,0.4,,,10000.0,32321,0.0,10000.0,32321,
+7,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p7_f0.4_g1.25_wd0.0_N512_s0_long.json,20,29,0.1724137931034483,0.0,0.32,1,0.32,,,10000.0,56039,0.0,10000.0,56039,
+7,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p7_f0.4_g2.0_wd0.0_N512_s0_long.json,20,29,0.1724137931034483,0.0,0.2,1,0.2,,,10000.0,29172,0.0,10000.0,29172,
+7,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p7_f0.4_g4.0_wd0.0_N512_s0_long.json,20,29,0.1724137931034483,0.0,0.1,1,0.1,,,10000.0,76199,0.0,10000.0,76199,
+7,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p7_f0.4_g5.0_wd0.0_N512_s0_long.json,20,29,0.1724137931034483,0.0,0.08,1,0.08,,,10000.0,101225,0.0,10000.0,101225,time cutoff
+7,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p7_f0.4_g10.0_wd0.0_N512_s0_long.json,20,29,0.1724137931034483,0.0,0.04,1,0.04,,,10000.0,252298,0.0,10000.0,252298,time cutoff
+7,20.0,0,missing,,,,,,,,,,,,,,,,,
+7,50.0,0,missing,,,,,,,,,,,,,,,,,
+7,100.0,0,missing,,,,,,,,,,,,,,,,,
+7,1000.0,0,missing,,,,,,,,,,,,,,,,,
+8,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p8_f0.4_g0.4_wd0.0_N512_s0_long.json,26,38,0.13157894736842105,0.13157894736842105,2.4,6,2.8,,,10000.0,25001,0.0,10000.0,25001,
+8,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p8_f0.4_g1.25_wd0.0_N512_s0_long.json,26,38,0.13157894736842105,0.02631578947368421,1.9200000000000002,6,0.64,,,10000.0,25401,0.0,10000.0,25401,
+8,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p8_f0.4_g2.0_wd0.0_N512_s0_long.json,26,38,0.13157894736842105,0.07894736842105263,3.2000000000000006,16,0.4,,,10000.0,35461,0.0,10000.0,35461,
+8,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p8_f0.4_g4.0_wd0.0_N512_s0_long.json,26,38,0.13157894736842105,0.0,0.1,1,0.30000000000000004,,,10000.0,66454,0.0,10000.0,66454,
+8,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p8_f0.4_g5.0_wd0.0_N512_s0_long.json,26,38,0.13157894736842105,0.02631578947368421,1.6800000000000004,21,0.32,,,10000.0,98745,0.0,10000.0,98745,time cutoff
+8,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p8_f0.4_g10.0_wd0.0_N512_s0_long.json,26,38,0.13157894736842105,0.0,0.02,1,0.18,,,10000.0,216429,0.0,10000.0,216429,time cutoff
+8,20.0,0,missing,,,,,,,,,,,,,,,,,
+8,50.0,0,missing,,,,,,,,,,,,,,,,,
+8,100.0,0,missing,,,,,,,,,,,,,,,,,
+8,1000.0,0,missing,,,,,,,,,,,,,,,,,
+9,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p9_f0.4_g0.4_wd0.0_N512_s0_long.json,32,49,0.16326530612244897,0.12244897959183673,1.6,4,0.8,,,10000.0,25001,0.0,10000.0,25001,
+9,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p9_f0.4_g1.25_wd0.0_N512_s0_long.json,32,49,0.16326530612244897,0.04081632653061224,0.32,1,0.64,,,10000.0,30970,0.0,10000.0,30970,
+9,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p9_f0.4_g2.0_wd0.0_N512_s0_long.json,32,49,0.16326530612244897,0.04081632653061224,0.2,1,0.4,,,10000.0,30079,0.0,10000.0,30079,
+9,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p9_f0.4_g4.0_wd0.0_N512_s0_long.json,32,49,0.16326530612244897,0.04081632653061224,0.1,1,0.2,,,10000.0,71472,0.0,10000.0,71472,
+9,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p9_f0.4_g5.0_wd0.0_N512_s0_long.json,32,49,0.16326530612244897,0.04081632653061224,0.08,1,0.24,,,10000.0,69738,0.0,10000.0,69738,time cutoff
+9,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p9_f0.4_g10.0_wd0.0_N512_s0_long.json,32,49,0.16326530612244897,0.04081632653061224,0.04,1,0.16,,,10000.0,198680,0.0,10000.0,198680,time cutoff
+9,20.0,0,missing,,,,,,,,,,,,,,,,,
+9,50.0,0,missing,,,,,,,,,,,,,,,,,
+9,100.0,0,missing,,,,,,,,,,,,,,,,,
+9,1000.0,0,missing,,,,,,,,,,,,,,,,,
+10,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p10_f0.4_g0.4_wd0.0_N512_s0_long.json,40,60,0.1,0.11666666666666667,2.4,6,0.8,,,10000.0,25001,0.0,10000.0,25001,
+10,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p10_f0.4_g1.25_wd0.0_N512_s0_long.json,40,60,0.1,0.016666666666666666,2.56,8,0.64,,,10000.0,25401,0.0,10000.0,25401,
+10,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p10_f0.4_g2.0_wd0.0_N512_s0_long.json,40,60,0.1,0.05,6.600000000000003,33,0.4,,,10000.0,30601,0.0,10000.0,30601,
+10,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p10_f0.4_g4.0_wd0.0_N512_s0_long.json,40,60,0.1,0.05,4.699999999999999,47,0.2,,,10000.0,58685,0.0,10000.0,58685,time cutoff
+10,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p10_f0.4_g5.0_wd0.0_N512_s0_long.json,40,60,0.1,0.05,3.520000000000002,44,0.16,,,10000.0,73716,0.0,10000.0,73716,time cutoff
+10,10.0,0,below through cutoff,773086bcb0f0a486b87d38f0fc756ee09161a5af,results/modulus-comparison/high-richness-coverage/runs/grok_p10_f0.4_g10.0_wd0.0_N512_s0_long.json,40,60,0.1,0.05,1.2400000000000004,31,0.16,,,10000.0,211658,0.0,10000.0,211658,time cutoff
+10,20.0,0,below through cutoff,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p10_f0.4_g20.0_wd0.0_N512_s0_long.json,40,60,0.1,0.0,0.01,1,0.10999999999999999,,,10000.0,470705,0.0,10000.0,470705,time cutoff
+10,50.0,0,below through cutoff,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p10_f0.4_g50.0_wd0.0_N512_s0_long.json,40,60,0.1,0.03333333333333333,0.1520000000000001,38,0.06800000000000003,,,10000.0,2108968,0.0,10000.0,2108968,time cutoff
+10,100.0,0,below through cutoff,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p10_f0.4_g100.0_wd0.0_N512_s0_long.json,40,60,0.1,0.0,0.001,1,0.03800000000000003,,,10000.0,5959015,0.0,10000.0,5959015,time cutoff
+10,1000.0,0,below through cutoff,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p10_f0.4_g1000.0_wd0.0_N512_s0_long.json,40,60,0.1,0.03333333333333333,0.0030500000000000015,61,0.003950000000000004,,,10000.0,213898640,0.0,10000.0,213898640,time cutoff
+11,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p11_f0.4_g0.4_wd0.0_N512_s0_long.json,48,73,0.136986301369863,0.0136986301369863,1.2000000000000002,3,0.8,,,10000.0,25001,0.0,10000.0,25001,
+11,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p11_f0.4_g1.25_wd0.0_N512_s0_long.json,48,73,0.136986301369863,0.0,0.32,1,0.64,,,10000.0,25401,0.0,10000.0,25401,
+11,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p11_f0.4_g2.0_wd0.0_N512_s0_long.json,48,73,0.136986301369863,0.0136986301369863,7.0000000000000036,35,0.4,,,10000.0,27719,0.0,10000.0,27719,
+11,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p11_f0.4_g4.0_wd0.0_N512_s0_long.json,48,73,0.136986301369863,0.0136986301369863,4.699999999999999,47,0.2,,,10000.0,64966,0.0,10000.0,64966,
+11,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p11_f0.4_g5.0_wd0.0_N512_s0_long.json,48,73,0.136986301369863,0.0,0.08,1,0.24,,,10000.0,95011,0.0,10000.0,95011,time cutoff
+11,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p11_f0.4_g10.0_wd0.0_N512_s0_long.json,48,73,0.136986301369863,0.0410958904109589,1.3200000000000005,33,0.16,,,10000.0,183954,0.0,10000.0,183954,time cutoff
+11,20.0,0,missing,,,,,,,,,,,,,,,,,
+11,50.0,0,missing,,,,,,,,,,,,,,,,,
+11,100.0,0,missing,,,,,,,,,,,,,,,,,
+11,1000.0,0,missing,,,,,,,,,,,,,,,,,
+12,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p12_f0.4_g0.4_wd0.0_N512_s0_long.json,58,86,0.08139534883720931,0.0,0.4,1,0.8,,,10000.0,25001,0.0,10000.0,25001,
+12,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p12_f0.4_g1.25_wd0.0_N512_s0_long.json,58,86,0.08139534883720931,0.0,0.32,1,0.64,,,10000.0,25401,0.0,10000.0,25401,
+12,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p12_f0.4_g2.0_wd0.0_N512_s0_long.json,58,86,0.08139534883720931,0.011627906976744186,9.399999999999999,47,0.4,,,10000.0,27235,0.0,10000.0,27235,
+12,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p12_f0.4_g4.0_wd0.0_N512_s0_long.json,58,86,0.08139534883720931,0.05813953488372093,5.299999999999997,53,0.2,,,10000.0,60260,0.0,10000.0,60260,
+12,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p12_f0.4_g5.0_wd0.0_N512_s0_long.json,58,86,0.08139534883720931,0.0,0.08,1,0.16,,,10000.0,82352,0.0,10000.0,82352,time cutoff
+12,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p12_f0.4_g10.0_wd0.0_N512_s0_long.json,58,86,0.08139534883720931,0.0,0.04,1,0.08,,,10000.0,204169,0.0,10000.0,204169,time cutoff
+12,20.0,0,missing,,,,,,,,,,,,,,,,,
+12,50.0,0,missing,,,,,,,,,,,,,,,,,
+12,100.0,0,missing,,,,,,,,,,,,,,,,,
+12,1000.0,0,missing,,,,,,,,,,,,,,,,,
+13,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p13_f0.4_g0.4_wd0.0_N512_s0_long.json,68,101,0.09900990099009901,0.0594059405940594,3.5999999999999996,9,0.8,,,10000.0,25001,0.0,10000.0,25001,
+13,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p13_f0.4_g1.25_wd0.0_N512_s0_long.json,68,101,0.09900990099009901,0.039603960396039604,5.44,17,0.64,,,10000.0,25401,0.0,10000.0,25401,
+13,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p13_f0.4_g2.0_wd0.0_N512_s0_long.json,68,101,0.09900990099009901,0.0594059405940594,9.399999999999999,47,0.4,,,10000.0,27235,0.0,10000.0,27235,
+13,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p13_f0.4_g4.0_wd0.0_N512_s0_long.json,68,101,0.09900990099009901,0.019801980198019802,4.999999999999998,50,0.2,,,10000.0,58634,0.0,10000.0,58634,
+13,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p13_f0.4_g5.0_wd0.0_N512_s0_long.json,68,101,0.09900990099009901,0.0594059405940594,4.000000000000002,50,0.16,,,10000.0,72546,0.0,10000.0,72546,time cutoff
+13,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p13_f0.4_g10.0_wd0.0_N512_s0_long.json,68,101,0.09900990099009901,0.019801980198019802,1.6400000000000008,41,0.08,,,10000.0,174519,0.0,10000.0,174519,time cutoff
+13,20.0,0,missing,,,,,,,,,,,,,,,,,
+13,50.0,0,missing,,,,,,,,,,,,,,,,,
+13,100.0,0,missing,,,,,,,,,,,,,,,,,
+13,1000.0,0,missing,,,,,,,,,,,,,,,,,
+14,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p14_f0.4_g0.4_wd0.0_N512_s0_long.json,78,118,0.059322033898305086,0.00847457627118644,0.4,1,0.8,,,10000.0,25001,0.0,10000.0,25001,
+14,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p14_f0.4_g1.25_wd0.0_N512_s0_long.json,78,118,0.059322033898305086,0.03389830508474576,8.000000000000002,25,0.64,,,10000.0,25401,0.0,10000.0,25401,
+14,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p14_f0.4_g2.0_wd0.0_N512_s0_long.json,78,118,0.059322033898305086,0.00847457627118644,0.2,1,0.4,,,10000.0,27235,0.0,10000.0,27235,
+14,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p14_f0.4_g4.0_wd0.0_N512_s0_long.json,78,118,0.059322033898305086,0.01694915254237288,6.099999999999994,61,0.30000000000000004,,,10000.0,56692,0.0,10000.0,56692,
+14,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p14_f0.4_g5.0_wd0.0_N512_s0_long.json,78,118,0.059322033898305086,0.00847457627118644,0.08,1,0.32,,,10000.0,68999,0.0,10000.0,68999,time cutoff
+14,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p14_f0.4_g10.0_wd0.0_N512_s0_long.json,78,118,0.059322033898305086,0.05084745762711865,2.000000000000001,50,0.24000000000000002,,,10000.0,142733,0.0,10000.0,142733,time cutoff
+14,20.0,0,missing,,,,,,,,,,,,,,,,,
+14,50.0,0,missing,,,,,,,,,,,,,,,,,
+14,100.0,0,missing,,,,,,,,,,,,,,,,,
+14,1000.0,0,missing,,,,,,,,,,,,,,,,,
+15,0.4,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p15_f0.4_g0.4_wd0.0_N512_s0_long.json,90,135,0.05925925925925926,0.05185185185185185,4.3999999999999995,11,0.8,,,10000.0,25001,0.0,10000.0,25001,
+15,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p15_f0.4_g1.25_wd0.0_N512_s0_long.json,90,135,0.05925925925925926,0.05925925925925926,7.360000000000002,23,0.64,,,10000.0,25401,0.0,10000.0,25401,
+15,2.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p15_f0.4_g2.0_wd0.0_N512_s0_long.json,90,135,0.05925925925925926,0.022222222222222223,11.399999999999991,57,0.4,,,10000.0,27235,0.0,10000.0,27235,
+15,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p15_f0.4_g4.0_wd0.0_N512_s0_long.json,90,135,0.05925925925925926,0.022222222222222223,6.099999999999994,61,0.2,,,10000.0,55071,0.0,10000.0,55071,
+15,5.0,0,below through cutoff,eb7ed83de71d42187d094a3c27c5e81faa52f305,results/small-clock-extension/runs/grok_p15_f0.4_g5.0_wd0.0_N512_s0_long.json,90,135,0.05925925925925926,0.02962962962962963,4.560000000000002,57,0.16,,,10000.0,74699,0.0,10000.0,74699,time cutoff
+15,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p15_f0.4_g10.0_wd0.0_N512_s0_long.json,90,135,0.05925925925925926,0.05925925925925926,2.120000000000001,53,0.08,,,10000.0,143239,0.0,10000.0,143239,time cutoff
+15,20.0,0,missing,,,,,,,,,,,,,,,,,
+15,50.0,0,missing,,,,,,,,,,,,,,,,,
+15,100.0,0,missing,,,,,,,,,,,,,,,,,
+15,1000.0,0,missing,,,,,,,,,,,,,,,,,
+17,0.4,0,missing,,,,,,,,,,,,,,,,,
+17,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p17_f0.4_g1.25_wd0.0_N512_s0_long.json,116,173,0.06358381502890173,0.04046242774566474,9.920000000000003,31,0.64,,,10000.0,25401,0.0,10000.0,25401,
+17,2.0,0,missing,,,,,,,,,,,,,,,,,
+17,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p17_f0.4_g4.0_wd0.0_N512_s0_long.json,116,173,0.06358381502890173,0.017341040462427744,0.1,1,0.5,,,10000.0,49751,0.0,10000.0,49751,
+17,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p17_f0.4_g5.0_wd0.0_N512_s0_long.json,116,173,0.06358381502890173,0.028901734104046242,5.520000000000003,69,0.48000000000000004,,,10000.0,64190,0.0,10000.0,64190,time cutoff
+17,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p17_f0.4_g10.0_wd0.0_N512_s0_long.json,116,173,0.06358381502890173,0.017341040462427744,0.04,1,0.39999999999999997,,,10000.0,134734,0.0,10000.0,134734,time cutoff
+17,20.0,0,missing,,,,,,,,,,,,,,,,,
+17,50.0,0,missing,,,,,,,,,,,,,,,,,
+17,100.0,0,missing,,,,,,,,,,,,,,,,,
+17,1000.0,0,missing,,,,,,,,,,,,,,,,,
+19,0.4,0,missing,,,,,,,,,,,,,,,,,
+19,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p19_f0.4_g1.25_wd0.0_N512_s0_long.json,144,217,0.041474654377880185,0.013824884792626729,43.84000000000003,137,0.64,,,10000.0,25401,0.0,10000.0,25401,
+19,2.0,0,missing,,,,,,,,,,,,,,,,,
+19,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p19_f0.4_g4.0_wd0.0_N512_s0_long.json,144,217,0.041474654377880185,0.03225806451612903,6.8999999999999915,69,0.4,,,10000.0,39978,0.004608294930875576,10000.0,39978,
+19,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p19_f0.4_g5.0_wd0.0_N512_s0_long.json,144,217,0.041474654377880185,0.02304147465437788,5.520000000000003,69,0.4,,,10000.0,46323,0.0,10000.0,46323,time cutoff
+19,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p19_f0.4_g10.0_wd0.0_N512_s0_long.json,144,217,0.041474654377880185,0.03686635944700461,2.6000000000000014,65,0.32,,,10000.0,114129,0.0,10000.0,114129,time cutoff
+19,20.0,0,missing,,,,,,,,,,,,,,,,,
+19,50.0,0,missing,,,,,,,,,,,,,,,,,
+19,100.0,0,missing,,,,,,,,,,,,,,,,,
+19,1000.0,0,missing,,,,,,,,,,,,,,,,,
+23,0.4,0,missing,,,,,,,,,,,,,,,,,
+23,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p23_f0.4_g1.25_wd0.0_N512_s0_long.json,212,317,0.04100946372239748,0.031545741324921134,16.960000000000008,53,0.64,,,10000.0,27635,0.0,10000.0,27635,
+23,2.0,0,missing,,,,,,,,,,,,,,,,,
+23,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p23_f0.4_g4.0_wd0.0_N512_s0_long.json,212,317,0.04100946372239748,0.015772870662460567,0.1,1,0.5,,,10000.0,37448,0.0,10000.0,37448,
+23,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p23_f0.4_g5.0_wd0.0_N512_s0_long.json,212,317,0.04100946372239748,0.015772870662460567,0.08,1,0.48000000000000004,,,10000.0,51037,0.0,10000.0,51037,time cutoff
+23,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p23_f0.4_g10.0_wd0.0_N512_s0_long.json,212,317,0.04100946372239748,0.01892744479495268,3.360000000000002,84,0.43999999999999995,,,10000.0,119212,0.0,10000.0,119212,time cutoff
+23,20.0,0,missing,,,,,,,,,,,,,,,,,
+23,50.0,0,missing,,,,,,,,,,,,,,,,,
+23,100.0,0,missing,,,,,,,,,,,,,,,,,
+23,1000.0,0,missing,,,,,,,,,,,,,,,,,
+24,0.4,0,missing,,,,,,,,,,,,,,,,,
+24,1.25,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p24_f0.4_g1.25_wd0.0_N512_s0_long.json,230,346,0.03757225433526012,0.008670520231213872,18.24000000000001,57,0.64,,,10000.0,25401,0.0,10000.0,25401,
+24,2.0,0,missing,,,,,,,,,,,,,,,,,
+24,4.0,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p24_f0.4_g4.0_wd0.0_N512_s0_long.json,230,346,0.03757225433526012,0.02601156069364162,9.499999999999982,95,0.6,,,10000.0,46733,0.0,10000.0,46733,
+24,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p24_f0.4_g5.0_wd0.0_N512_s0_long.json,230,346,0.03757225433526012,0.014450867052023121,7.600000000000005,95,0.56,,,10000.0,63235,0.0,10000.0,63235,time cutoff
+24,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p24_f0.4_g10.0_wd0.0_N512_s0_long.json,230,346,0.03757225433526012,0.028901734104046242,3.5600000000000023,89,0.4799999999999999,,,10000.0,118566,0.002890173410404624,10000.0,118566,time cutoff
+24,20.0,0,missing,,,,,,,,,,,,,,,,,
+24,50.0,0,missing,,,,,,,,,,,,,,,,,
+24,100.0,0,missing,,,,,,,,,,,,,,,,,
+24,1000.0,0,missing,,,,,,,,,,,,,,,,,
+29,0.4,0,missing,,,,,,,,,,,,,,,,,
+29,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p29_f0.4_g1.25_wd0.0_N512_s0_long.json,336,505,0.033663366336633666,0.005940594059405941,0.32,1,0.64,,,10000.0,27635,0.0039603960396039604,10000.0,27635,
+29,2.0,0,missing,,,,,,,,,,,,,,,,,
+29,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p29_f0.4_g4.0_wd0.0_N512_s0_long.json,336,505,0.033663366336633666,0.005940594059405941,0.1,1,0.7,,,10000.0,51129,0.0019801980198019802,10000.0,51129,
+29,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p29_f0.4_g5.0_wd0.0_N512_s0_long.json,336,505,0.033663366336633666,0.005940594059405941,0.08,1,0.72,,,10000.0,59637,0.0,10000.0,59637,time cutoff
+29,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p29_f0.4_g10.0_wd0.0_N512_s0_long.json,336,505,0.033663366336633666,0.031683168316831684,4.560000000000003,114,0.64,,,10000.0,98000,0.005940594059405941,10000.0,98000,time cutoff
+29,20.0,0,missing,,,,,,,,,,,,,,,,,
+29,50.0,0,missing,,,,,,,,,,,,,,,,,
+29,100.0,0,missing,,,,,,,,,,,,,,,,,
+29,1000.0,0,missing,,,,,,,,,,,,,,,,,
+31,0.4,0,missing,,,,,,,,,,,,,,,,,
+31,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p31_f0.4_g1.25_wd0.0_N512_s0_long.json,384,577,0.036395147313691506,0.019064124783362217,28.480000000000018,89,0.64,,,10000.0,25401,0.005199306759098787,10000.0,25401,
+31,2.0,0,missing,,,,,,,,,,,,,,,,,
+31,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p31_f0.4_g4.0_wd0.0_N512_s0_long.json,384,577,0.036395147313691506,0.024263431542461005,12.89999999999997,129,0.7,,,10000.0,35734,0.005199306759098787,10000.0,35734,
+31,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p31_f0.4_g5.0_wd0.0_N512_s0_long.json,384,577,0.036395147313691506,0.02772963604852686,10.320000000000007,129,0.72,,,10000.0,47333,0.0034662045060658577,10000.0,47333,time cutoff
+31,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p31_f0.4_g10.0_wd0.0_N512_s0_long.json,384,577,0.036395147313691506,0.01733102253032929,86.55000000000094,2131,0.64,,,10000.0,91653,0.01386481802426343,10000.0,91653,time cutoff
+31,20.0,0,missing,,,,,,,,,,,,,,,,,
+31,50.0,0,missing,,,,,,,,,,,,,,,,,
+31,100.0,0,missing,,,,,,,,,,,,,,,,,
+31,1000.0,0,missing,,,,,,,,,,,,,,,,,
+32,0.4,0,missing,,,,,,,,,,,,,,,,,
+32,1.25,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p32_f0.4_g1.25_wd0.0_N512_s0_long.json,410,614,0.03908794788273615,0.026058631921824105,30.40000000000002,95,0.96,,,10000.0,25401,0.004885993485342019,10000.0,25401,
+32,2.0,0,missing,,,,,,,,,,,,,,,,,
+32,4.0,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p32_f0.4_g4.0_wd0.0_N512_s0_long.json,410,614,0.03908794788273615,0.009771986970684038,13.699999999999967,137,0.7999999999999999,,,10000.0,41824,0.009771986970684038,10000.0,41824,
+32,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p32_f0.4_g5.0_wd0.0_N512_s0_long.json,410,614,0.03908794788273615,0.016286644951140065,20.159999999999922,252,0.7999999999999999,,,10000.0,52025,0.009771986970684038,10000.0,52025,time cutoff
+32,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p32_f0.4_g10.0_wd0.0_N512_s0_long.json,410,614,0.03908794788273615,0.02768729641693811,5.160000000000004,129,0.7600000000000001,,,10000.0,95314,0.016286644951140065,10000.0,95314,time cutoff
+32,20.0,0,missing,,,,,,,,,,,,,,,,,
+32,50.0,0,missing,,,,,,,,,,,,,,,,,
+32,100.0,0,missing,,,,,,,,,,,,,,,,,
+32,1000.0,0,missing,,,,,,,,,,,,,,,,,
+37,0.4,0,missing,,,,,,,,,,,,,,,,,
+37,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p37_f0.4_g1.25_wd0.0_N512_s0_long.json,548,821,0.029232643118148598,0.023142509135200974,90.55999999999948,283,0.96,,,10000.0,25401,0.008526187576126675,10000.0,25401,
+37,2.0,0,missing,,,,,,,,,,,,,,,,,
+37,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p37_f0.4_g4.0_wd0.0_N512_s0_long.json,548,821,0.029232643118148598,0.025578562728380026,16.499999999999964,165,0.7999999999999999,,,10000.0,66058,0.012180267965895249,10000.0,66058,
+37,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p37_f0.4_g5.0_wd0.0_N512_s0_long.json,548,821,0.029232643118148598,0.025578562728380026,13.20000000000001,165,0.7999999999999999,,,10000.0,45720,0.018270401948842874,10000.0,45720,time cutoff
+37,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p37_f0.4_g10.0_wd0.0_N512_s0_long.json,548,821,0.029232643118148598,0.031668696711327646,102.95,2459,0.7600000000000001,,,10000.0,108112,0.028014616321559074,10000.0,108112,time cutoff
+37,20.0,0,missing,,,,,,,,,,,,,,,,,
+37,50.0,0,missing,,,,,,,,,,,,,,,,,
+37,100.0,0,missing,,,,,,,,,,,,,,,,,
+37,1000.0,0,missing,,,,,,,,,,,,,,,,,
+38,0.4,0,missing,,,,,,,,,,,,,,,,,
+38,1.25,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p38_f0.4_g1.25_wd0.0_N512_s0_long.json,578,866,0.023094688221709007,0.015011547344110854,38.72000000000003,121,0.96,,,10000.0,25401,0.008083140877598153,10000.0,25401,
+38,2.0,0,missing,,,,,,,,,,,,,,,,,
+38,4.0,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p38_f0.4_g4.0_wd0.0_N512_s0_long.json,578,866,0.023094688221709007,0.018475750577367205,648.281249999993,5269,0.8999999999999999,,,10000.0,53911,0.017321016166281754,10000.0,53911,
+38,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p38_f0.4_g5.0_wd0.0_N512_s0_long.json,578,866,0.023094688221709007,0.02424942263279446,616.5625000000208,6084,0.8799999999999999,,,10000.0,61072,0.02424942263279446,10000.0,61072,time cutoff
+38,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p38_f0.4_g10.0_wd0.0_N512_s0_long.json,578,866,0.023094688221709007,0.10739030023094688,388.1875000000104,7331,0.8400000000000002,,,10000.0,122793,0.10508083140877598,10000.0,122793,time cutoff
+38,20.0,0,missing,,,,,,,,,,,,,,,,,
+38,50.0,0,missing,,,,,,,,,,,,,,,,,
+38,100.0,0,missing,,,,,,,,,,,,,,,,,
+38,1000.0,0,missing,,,,,,,,,,,,,,,,,
+41,0.4,0,missing,,,,,,,,,,,,,,,,,
+41,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p41_f0.4_g1.25_wd0.0_N512_s0_long.json,672,1009,0.023785926660059464,0.009910802775024777,230.3999999999965,720,1.28,,,10000.0,25401,0.005946481665014866,10000.0,25401,
+41,2.0,0,missing,,,,,,,,,,,,,,,,,
+41,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p41_f0.4_g4.0_wd0.0_N512_s0_long.json,672,1009,0.023785926660059464,0.04658077304261645,648.281249999993,5269,1.0999999999999999,,,10000.0,71369,0.04261645193260654,10000.0,71369,
+41,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p41_f0.4_g5.0_wd0.0_N512_s0_long.json,672,1009,0.023785926660059464,0.06442021803766106,582.0000000000208,5776,1.1199999999999999,,,10000.0,86223,0.062438057482656094,10000.0,86223,time cutoff
+41,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p41_f0.4_g10.0_wd0.0_N512_s0_long.json,672,1009,0.023785926660059464,0.1377601585728444,137.45000000000073,3149,1.0800000000000003,,,10000.0,179025,0.1377601585728444,10000.0,179025,time cutoff
+41,20.0,0,missing,,,,,,,,,,,,,,,,,
+41,50.0,0,missing,,,,,,,,,,,,,,,,,
+41,100.0,0,missing,,,,,,,,,,,,,,,,,
+41,1000.0,0,missing,,,,,,,,,,,,,,,,,
+42,0.4,0,missing,,,,,,,,,,,,,,,,,
+42,1.25,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p42_f0.4_g1.25_wd0.0_N512_s0_long.json,706,1058,0.024574669187145556,0.01890359168241966,95.99999999999936,300,1.28,,,10000.0,25401,0.001890359168241966,10000.0,25401,
+42,2.0,0,missing,,,,,,,,,,,,,,,,,
+42,4.0,0,below through cutoff,287082a08c9b07008be4c1c571c54f60bbffcd80,results/modulus-comparison/adjacent-pairs/runs/grok_p42_f0.4_g4.0_wd0.0_N512_s0_long.json,706,1058,0.024574669187145556,0.036862003780718335,727.499999999993,5776,1.2,,,10000.0,75282,0.03213610586011342,10000.0,75282,
+42,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p42_f0.4_g5.0_wd0.0_N512_s0_long.json,706,1058,0.024574669187145556,0.0500945179584121,518.6250000000208,5269,1.1199999999999999,,,10000.0,90368,0.04725897920604915,10000.0,90368,time cutoff
+42,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p42_f0.4_g10.0_wd0.0_N512_s0_long.json,706,1058,0.024574669187145556,0.13516068052930058,205.7812500000104,4825,1.0800000000000003,,,10000.0,197824,0.1342155009451796,10000.0,197824,time cutoff
+42,20.0,0,missing,,,,,,,,,,,,,,,,,
+42,50.0,0,missing,,,,,,,,,,,,,,,,,
+42,100.0,0,missing,,,,,,,,,,,,,,,,,
+42,1000.0,0,missing,,,,,,,,,,,,,,,,,
+43,0.4,0,missing,,,,,,,,,,,,,,,,,
+43,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p43_f0.4_g1.25_wd0.0_N512_s0_long.json,740,1109,0.020739404869251576,0.011722272317403066,162.55999999999796,508,1.6,,,10000.0,25401,0.010820559062218215,10000.0,25401,
+43,2.0,0,missing,,,,,,,,,,,,,,,,,
+43,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p43_f0.4_g4.0_wd0.0_N512_s0_long.json,740,1109,0.020739404869251576,0.031559963931469794,727.499999999993,5776,1.3,,,10000.0,82495,0.028854824165915238,10000.0,82495,
+43,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p43_f0.4_g5.0_wd0.0_N512_s0_long.json,740,1109,0.020739404869251576,0.04238052299368801,1162.246093750021,11644,1.28,,,10000.0,99953,0.0405770964833183,10000.0,99953,time cutoff
+43,10.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p43_f0.4_g10.0_wd0.0_N512_s0_long.json,740,1109,0.020739404869251576,0.11541929666366095,154.25000000000455,3485,1.2400000000000004,,,10000.0,217072,0.11361587015329125,10000.0,217072,time cutoff
+43,20.0,0,missing,,,,,,,,,,,,,,,,,
+43,50.0,0,missing,,,,,,,,,,,,,,,,,
+43,100.0,0,missing,,,,,,,,,,,,,,,,,
+43,1000.0,0,missing,,,,,,,,,,,,,,,,,
+47,0.4,0,missing,,,,,,,,,,,,,,,,,
+47,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p47_f0.4_g1.25_wd0.0_N512_s0_long.json,884,1325,0.02188679245283019,0.013584905660377358,52.80000000000004,165,1.9200000000000002,,,10000.0,25401,0.010566037735849057,10000.0,25401,
+47,2.0,0,missing,,,,,,,,,,,,,,,,,
+47,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p47_f0.4_g4.0_wd0.0_N512_s0_long.json,884,1325,0.02188679245283019,0.10867924528301887,8660.465175812547,60408,1.9000000000000006,,,10000.0,70370,0.10867924528301887,10000.0,70370,
+47,5.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p47_f0.4_g5.0_wd0.0_N512_s0_long.json,884,1325,0.02188679245283019,0.08377358490566038,616.5625000000208,6084,1.8400000000000005,,,10000.0,111020,0.08150943396226415,10000.0,111020,time cutoff
+47,10.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p47_f0.4_g10.0_wd0.0_N512_s0_long.json,884,1325,0.02188679245283019,0.4520754716981132,366.4375000000104,6983,1.6400000000000008,,,10000.0,199179,0.4483018867924528,10000.0,199179,time cutoff
+47,20.0,0,missing,,,,,,,,,,,,,,,,,
+47,50.0,0,missing,,,,,,,,,,,,,,,,,
+47,100.0,0,missing,,,,,,,,,,,,,,,,,
+47,1000.0,0,missing,,,,,,,,,,,,,,,,,
+48,0.4,0,missing,,,,,,,,,,,,,,,,,
+48,1.25,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p48_f0.4_g1.25_wd0.0_N512_s0_long.json,922,1382,0.023154848046309694,0.01447178002894356,1164.8000000000206,3312,1.6,,,10000.0,29016,0.013748191027496382,10000.0,29016,
+48,2.0,0,missing,,,,,,,,,,,,,,,,,
+48,4.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p48_f0.4_g4.0_wd0.0_N512_s0_long.json,922,1382,0.023154848046309694,0.08393632416787265,8659.70918160282,76959,1.6000000000000003,,,10000.0,88397,0.08393632416787265,10000.0,88397,
+48,5.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p48_f0.4_g5.0_wd0.0_N512_s0_long.json,922,1382,0.023154848046309694,0.2865412445730825,1231.250000000021,9976,1.5200000000000002,,,10000.0,88267,0.2793053545586107,10000.0,88267,time cutoff
+48,10.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p48_f0.4_g10.0_wd0.0_N512_s0_long.json,922,1382,0.023154848046309694,0.5969609261939218,5814.269406405222,129165,1.4000000000000006,,,10000.0,221217,0.5969609261939218,10000.0,221217,time cutoff
+48,20.0,0,missing,,,,,,,,,,,,,,,,,
+48,50.0,0,missing,,,,,,,,,,,,,,,,,
+48,100.0,0,missing,,,,,,,,,,,,,,,,,
+48,1000.0,0,missing,,,,,,,,,,,,,,,,,
+53,0.4,0,missing,,,,,,,,,,,,,,,,,
+53,1.25,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p53_f0.4_g1.25_wd0.0_N512_s0_long.json,1124,1685,0.017210682492581602,0.019584569732937686,63.36000000000005,198,1.9200000000000002,,,10000.0,25401,0.00830860534124629,10000.0,25401,
+53,2.0,0,missing,,,,,,,,,,,,,,,,,
+53,4.0,0,below through cutoff,db8c38f86829c894b9c786d86cdbf989d0f609d9,results/modulus-comparison/runs/grok_p53_f0.4_g4.0_wd0.0_N512_s0_long.json,1124,1685,0.017210682492581602,0.18456973293768547,1539.062499999993,9976,1.7000000000000004,,,10000.0,74099,0.17210682492581603,10000.0,74099,
+53,5.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p53_f0.4_g5.0_wd0.0_N512_s0_long.json,1124,1685,0.017210682492581602,0.36379821958456976,1235.000000000021,10000,1.6800000000000004,,,10000.0,93525,0.3335311572700297,10000.0,93525,time cutoff
+53,10.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p53_f0.4_g10.0_wd0.0_N512_s0_long.json,1124,1685,0.017210682492581602,0.8391691394658753,411.2500000000104,7700,1.5200000000000007,,,10000.0,230430,0.8183976261127597,10000.0,230430,time cutoff
+53,20.0,0,reached 90%,,results/modulus-comparison/phase-coverage/runs/grok_p53_f0.4_g20.0_wd0.0_N512_s0_long.json,1124,1685,0.017210682492581602,1.0,97.1250000000052,4228,1.3000000000000007,32.41999999999947,1621,97.2812500000052,4233,1.0,97.2812500000052,4233,three-times-90% stop
+53,50.0,0,missing,,,,,,,,,,,,,,,,,
+53,100.0,0,missing,,,,,,,,,,,,,,,,,
+53,1000.0,0,missing,,,,,,,,,,,,,,,,,
+54,0.4,0,missing,,,,,,,,,,,,,,,,,
+54,1.25,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p54_f0.4_g1.25_wd0.0_N512_s0_long.json,1166,1750,0.02,0.013142857142857144,1037.9999999999918,2995,1.9200000000000002,,,10000.0,25401,0.008571428571428572,10000.0,25401,
+54,2.0,0,missing,,,,,,,,,,,,,,,,,
+54,4.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p54_f0.4_g4.0_wd0.0_N512_s0_long.json,1166,1750,0.02,0.25542857142857145,1371.484374999993,9118,1.9000000000000006,,,10000.0,75308,0.2337142857142857,10000.0,75308,time cutoff
+54,5.0,0,below through cutoff,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p54_f0.4_g5.0_wd0.0_N512_s0_long.json,1166,1750,0.02,0.48114285714285715,1235.000000000021,10000,1.8400000000000005,,,10000.0,95683,0.444,10000.0,95683,time cutoff
+54,10.0,0,reached 90%,1301ec48b19aad6bba27c5d5f6d64d727137e52a,results/modulus-comparison/midrange-neighbors/runs/grok_p54_f0.4_g10.0_wd0.0_N512_s0_long.json,1166,1750,0.02,1.0,652.1679687500105,10355,1.6400000000000008,244.7500000000104,5036,734.2968750000105,11196,1.0,734.2968750000105,11196,three-times-90% stop
+54,20.0,0,reached 90%,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p54_f0.4_g20.0_wd0.0_N512_s0_long.json,1166,1750,0.02,1.0,68.72500000000036,3149,1.3800000000000008,25.71999999999954,1286,77.17500000000229,3487,1.0,77.17500000000229,3487,three-times-90% stop
+54,50.0,0,reached 90%,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p54_f0.4_g50.0_wd0.0_N512_s0_long.json,1166,1750,0.02,1.0,7.264000000000006,908,0.9120000000000007,4.568000000000003,571,13.711999999999376,1714,1.0,13.711999999999376,1714,three-times-90% stop
+54,100.0,0,reached 90%,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p54_f0.4_g100.0_wd0.0_N512_s0_long.json,1166,1750,0.02,1.0,4.857499999999915,2343,0.5660000000000004,1.9240000000000015,962,5.772500000000058,2709,1.0,5.772500000000058,2709,three-times-90% stop
+54,1000.0,0,reached 90%,09859dcf75d58058a2712f4d45844fdf3577c043,results/modulus-comparison/very-high-richness/runs/grok_p54_f0.4_g1000.0_wd0.0_N512_s0_long.json,1166,1750,0.02,1.0,0.10780000000000103,539,0.05659999999999977,0.09580000000000069,479,0.28760000000000097,1438,1.0,0.28760000000000097,1438,three-times-90% stop
+55,0.4,0,missing,,,,,,,,,,,,,,,,,
+55,1.25,0,below through cutoff,,results/modulus-comparison/phase-coverage/runs/grok_p55_f0.4_g1.25_wd0.0_N512_s0_long.json,1210,1815,0.019834710743801654,0.01818181818181818,1099.6000000000058,3149,2.24,,,10000.0,25401,0.01818181818181818,10000.0,25401,time cutoff
+55,2.0,0,missing,,,,,,,,,,,,,,,,,
+55,4.0,0,missing,,,,,,,,,,,,,,,,,
+55,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p55_f0.4_g5.0_wd0.0_N512_s0_long.json,1210,1815,0.019834710743801654,0.9674931129476584,1952.578125000021,13674,2.0000000000000004,1463.710937500021,11171,4391.230773311129,33816,0.9432506887052342,4391.230773311129,33816,three-times-90% stop
+55,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p55_f0.4_g10.0_wd0.0_N512_s0_long.json,1210,1815,0.019834710743801654,0.9994490358126722,488.9062500000104,8754,1.880000000000001,194.2500000000104,4228,582.8125000000105,9956,0.9994490358126722,582.8125000000105,9956,three-times-90% stop
+55,20.0,0,missing,,,,,,,,,,,,,,,,,
+55,50.0,0,missing,,,,,,,,,,,,,,,,,
+55,100.0,0,missing,,,,,,,,,,,,,,,,,
+55,1000.0,0,missing,,,,,,,,,,,,,,,,,
+56,0.4,0,missing,,,,,,,,,,,,,,,,,
+56,1.25,0,below through cutoff,,results/modulus-comparison/phase-coverage/runs/grok_p56_f0.4_g1.25_wd0.0_N512_s0_long.json,1254,1882,0.01700318809776833,0.03028692879914984,5214.3999999996695,13436,1.9200000000000002,,,10000.0,25401,0.02975557917109458,10000.0,25401,time cutoff
+56,2.0,0,missing,,,,,,,,,,,,,,,,,
+56,4.0,0,missing,,,,,,,,,,,,,,,,,
+56,5.0,0,below through cutoff,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p56_f0.4_g5.0_wd0.0_N512_s0_long.json,1254,1882,0.01700318809776833,0.6641870350690755,1231.250000000021,9976,1.8400000000000005,,,10000.0,98572,0.5924548352816154,10000.0,98572,time cutoff
+56,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p56_f0.4_g10.0_wd0.0_N512_s0_long.json,1254,1882,0.01700318809776833,0.9994686503719448,435.6250000000104,7672,1.760000000000001,205.8125000000104,4413,617.5000000000105,10000,0.9994686503719448,617.5000000000105,10000,three-times-90% stop
+56,20.0,0,missing,,,,,,,,,,,,,,,,,
+56,50.0,0,missing,,,,,,,,,,,,,,,,,
+56,100.0,0,missing,,,,,,,,,,,,,,,,,
+56,1000.0,0,missing,,,,,,,,,,,,,,,,,
+57,0.4,0,missing,,,,,,,,,,,,,,,,,
+57,1.25,0,below through cutoff,,results/modulus-comparison/phase-coverage/runs/grok_p57_f0.4_g1.25_wd0.0_N512_s0_long.json,1300,1949,0.014879425346331451,0.018984094407388404,1164.8000000000206,3312,2.88,,,10000.0,25401,0.01693175987685993,10000.0,25401,time cutoff
+57,2.0,0,missing,,,,,,,,,,,,,,,,,
+57,4.0,0,missing,,,,,,,,,,,,,,,,,
+57,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p57_f0.4_g5.0_wd0.0_N512_s0_long.json,1300,1949,0.014879425346331451,0.9722934838378656,1952.578125000021,13674,2.480000000000001,1381.679687500021,10751,4145.121507011375,30782,0.9645972293483838,4145.121507011375,30782,three-times-90% stop
+57,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p57_f0.4_g10.0_wd0.0_N512_s0_long.json,1300,1949,0.014879425346331451,1.0,411.2500000000104,7360,2.280000000000001,194.2500000000104,4228,582.8125000000105,9556,1.0,582.8125000000105,9556,three-times-90% stop
+57,20.0,0,missing,,,,,,,,,,,,,,,,,
+57,50.0,0,missing,,,,,,,,,,,,,,,,,
+57,100.0,0,missing,,,,,,,,,,,,,,,,,
+57,1000.0,0,missing,,,,,,,,,,,,,,,,,
+58,0.4,0,missing,,,,,,,,,,,,,,,,,
+58,1.25,0,below through cutoff,,results/modulus-comparison/phase-coverage/runs/grok_p58_f0.4_g1.25_wd0.0_N512_s0_long.json,1346,2018,0.019821605550049554,0.02081268582755203,1744.4000000001524,4761,2.56,,,10000.0,25401,0.017839444995044598,10000.0,25401,time cutoff
+58,2.0,0,missing,,,,,,,,,,,,,,,,,
+58,4.0,0,missing,,,,,,,,,,,,,,,,,
+58,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p58_f0.4_g5.0_wd0.0_N512_s0_long.json,1346,2018,0.019821605550049554,1.0,1381.484375000021,10280,2.480000000000001,977.5781250000208,8282,2932.845458984396,17772,1.0,2932.845458984396,17772,three-times-90% stop
+58,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p58_f0.4_g10.0_wd0.0_N512_s0_long.json,1346,2018,0.019821605550049554,1.0,308.2812500000104,6042,2.280000000000001,115.59999999999928,2712,346.8750000000104,6536,1.0,346.8750000000104,6536,three-times-90% stop
+58,20.0,0,missing,,,,,,,,,,,,,,,,,
+58,50.0,0,missing,,,,,,,,,,,,,,,,,
+58,100.0,0,missing,,,,,,,,,,,,,,,,,
+58,1000.0,0,missing,,,,,,,,,,,,,,,,,
+59,0.4,0,below through cutoff,fa72967c8fbbb7a82ee14c274be80b7ffd994e99,results/B_map/grok_p59_f0.4_g0.4_wd0.0_N512_s0_long.json,1392,2089,0.01723312589755864,0.011967448539971278,3662.0000000005584,9155,2.8,,,10000.0,25001,0.009095260890378171,10000.0,25001,time cutoff
+59,1.25,0,below through cutoff,fa72967c8fbbb7a82ee14c274be80b7ffd994e99,results/B_map/grok_p59_f0.4_g1.25_wd0.0_N512_s0_long.json,1392,2089,0.01723312589755864,0.023456199138343705,2465.2000000003163,6563,2.88,,,10000.0,25401,0.02202010531354715,10000.0,25401,
+59,2.0,0,below through cutoff,aca46491cc25962343b3705c0733fe212ed9e371,reproductions/pr3/results/B_map/grok_p59_f0.4_g2.0_wd0.0_N512_s0_long.json,1392,2089,0.01723312589755864,0.11488750598372427,9197.849999995753,25229,2.6,,,10000.0,27235,0.11153662039253232,10000.0,27235,time cutoff
+59,4.0,0,reached 90%,fa72967c8fbbb7a82ee14c274be80b7ffd994e99,results/B_map/grok_p59_f0.4_g4.0_wd0.0_N512_s0_long.json,1392,2089,0.01723312589755864,1.0,2585.3149414062427,13493,2.500000000000001,1371.386718749993,8894,4114.283752441399,19604,1.0,4114.283752441399,19604,
+59,5.0,0,reached 90%,fa72967c8fbbb7a82ee14c274be80b7ffd994e99,results/B_map/grok_p59_f0.4_g5.0_wd0.0_N512_s0_long.json,1392,2089,0.01723312589755864,1.0,1739.882812500021,12148,2.480000000000001,977.5781250000208,8282,2932.998046875021,16828,1.0,2932.998046875021,16828,wide-sweep post-crossing stop
+59,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p59_f0.4_g10.0_wd0.0_N512_s0_long.json,1392,2089,0.01723312589755864,1.0,244.7500000000104,5036,2.280000000000001,102.95,2459,308.9062500000104,6050,1.0,308.9062500000104,6050,three-times-90% stop
+59,20.0,0,reached 90%,c3de24c5a85acba42cf1f5054c47afc25c13a17a,results/high-richness-wide-sweep/runs/grok_p59_f0.4_g20.0_wd0.0_N512_s0_long.json,1392,2089,0.01723312589755864,1.0,40.850000000000605,2034,1.7800000000000011,20.399999999999654,1020,61.19999999999945,2848,1.0,61.19999999999945,2848,three-times-90% stop
+59,50.0,0,missing,,,,,,,,,,,,,,,,,
+59,100.0,0,missing,,,,,,,,,,,,,,,,,
+59,1000.0,0,missing,,,,,,,,,,,,,,,,,
+60,0.4,0,missing,,,,,,,,,,,,,,,,,
+60,1.25,0,below through cutoff,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p60_f0.4_g1.25_wd0.0_N512_s0_long.json,1440,2160,0.017592592592592594,0.032407407407407406,2073.6000000002273,5584,3.1999999999999997,,,10000.0,25401,0.029166666666666667,10000.0,25401,
+60,2.0,0,missing,,,,,,,,,,,,,,,,,
+60,4.0,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p60_f0.4_g4.0_wd0.0_N512_s0_long.json,1440,2160,0.017592592592592594,1.0,1726.855468749993,10280,2.9000000000000012,1221.972656249993,8282,3666.0568237304615,17772,1.0,3666.0568237304615,17772,
+60,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p60_f0.4_g5.0_wd0.0_N512_s0_long.json,1440,2160,0.017592592592592594,1.0,1231.093750000021,9580,2.800000000000001,653.1250000000208,6276,1959.609375000021,13048,1.0,1959.609375000021,13048,three-times-90% stop
+60,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p60_f0.4_g10.0_wd0.0_N512_s0_long.json,1440,2160,0.017592592592592594,1.0,231.0000000000104,4816,2.4400000000000013,81.70000000000121,2034,245.1250000000104,5042,1.0,245.1250000000104,5042,three-times-90% stop
+60,20.0,0,missing,,,,,,,,,,,,,,,,,
+60,50.0,0,missing,,,,,,,,,,,,,,,,,
+60,100.0,0,missing,,,,,,,,,,,,,,,,,
+60,1000.0,0,missing,,,,,,,,,,,,,,,,,
+61,0.4,0,missing,,,,,,,,,,,,,,,,,
+61,1.25,0,below through cutoff,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p61_f0.4_g1.25_wd0.0_N512_s0_long.json,1488,2233,0.017913121361397222,0.0438871473354232,10000.0,25401,3.1999999999999997,,,10000.0,25401,0.0438871473354232,10000.0,25401,
+61,2.0,0,missing,,,,,,,,,,,,,,,,,
+61,4.0,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p61_f0.4_g4.0_wd0.0_N512_s0_long.json,1488,2233,0.017913121361397222,1.0,1452.685546874993,9227,2.9000000000000012,816.406249999993,6276,2449.5117187499927,12648,1.0,2449.5117187499927,12648,
+61,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p61_f0.4_g5.0_wd0.0_N512_s0_long.json,1488,2233,0.017913121361397222,1.0,977.5781250000208,8282,2.800000000000001,436.1250000000208,4609,1308.437500000021,9976,1.0,1308.437500000021,9976,three-times-90% stop
+61,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p61_f0.4_g10.0_wd0.0_N512_s0_long.json,1488,2233,0.017913121361397222,1.0,194.2500000000104,4228,2.4400000000000013,72.80000000000018,1820,218.4375000000104,4615,1.0,218.4375000000104,4615,three-times-90% stop
+61,20.0,0,missing,,,,,,,,,,,,,,,,,
+61,50.0,0,missing,,,,,,,,,,,,,,,,,
+61,100.0,0,missing,,,,,,,,,,,,,,,,,
+61,1000.0,0,missing,,,,,,,,,,,,,,,,,
+62,0.4,0,missing,,,,,,,,,,,,,,,,,
+62,1.25,0,below through cutoff,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p62_f0.4_g1.25_wd0.0_N512_s0_long.json,1538,2306,0.016912402428447527,0.032090199479618386,9825.999999995476,24965,3.5199999999999996,,,10000.0,25401,0.029488291413703384,10000.0,25401,
+62,2.0,0,missing,,,,,,,,,,,,,,,,,
+62,4.0,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p62_f0.4_g4.0_wd0.0_N512_s0_long.json,1538,2306,0.016912402428447527,1.0,1726.855468749993,10280,3.1000000000000014,916.210937499993,6787,2748.8891601562427,13629,1.0,2748.8891601562427,13629,
+62,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p62_f0.4_g5.0_wd0.0_N512_s0_long.json,1538,2306,0.016912402428447527,1.0,977.5781250000208,8282,3.0400000000000014,518.6250000000208,5269,1556.044921875021,10995,1.0,1556.044921875021,10995,three-times-90% stop
+62,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p62_f0.4_g10.0_wd0.0_N512_s0_long.json,1538,2306,0.016912402428447527,1.0,173.10000000000883,3862,2.6000000000000014,77.12000000000086,1928,231.3750000000104,4822,1.0,231.3750000000104,4822,three-times-90% stop
+62,20.0,0,missing,,,,,,,,,,,,,,,,,
+62,50.0,0,missing,,,,,,,,,,,,,,,,,
+62,100.0,0,missing,,,,,,,,,,,,,,,,,
+62,1000.0,0,missing,,,,,,,,,,,,,,,,,
+71,0.4,0,missing,,,,,,,,,,,,,,,,,
+71,1.25,0,below through cutoff,f4e21423e8a34a568fe1ba271cfdcabc44c2cb46,results/modulus-comparison/clock-followups/runs/grok_p71_f0.4_g1.25_wd0.0_N512_s0_long.json,2016,3025,0.01487603305785124,0.8545454545454545,9825.999999995476,24965,4.4799999999999995,,,9825.999999995476,24965,0.8545454545454545,20000.0,50400,
+71,2.0,0,missing,,,,,,,,,,,,,,,,,
+71,4.0,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p71_f0.4_g4.0_wd0.0_N512_s0_long.json,2016,3025,0.01487603305785124,1.0,458.43749999999295,4054,4.4,288.99999999999295,2712,867.187499999993,6536,1.0,867.187499999993,6536,
+71,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p71_f0.4_g5.0_wd0.0_N512_s0_long.json,2016,3025,0.01487603305785124,1.0,274.90000000000146,3149,4.240000000000002,183.40000000000128,2234,550.2500000000208,5522,1.0,550.2500000000208,5522,three-times-90% stop
+71,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p71_f0.4_g10.0_wd0.0_N512_s0_long.json,2016,3025,0.01487603305785124,1.0,77.12000000000086,1928,3.360000000000002,54.519999999999015,1363,163.60000000000667,3672,1.0,163.60000000000667,3672,three-times-90% stop
+71,20.0,0,missing,,,,,,,,,,,,,,,,,
+71,50.0,0,missing,,,,,,,,,,,,,,,,,
+71,100.0,0,missing,,,,,,,,,,,,,,,,,
+71,1000.0,0,missing,,,,,,,,,,,,,,,,,
+72,0.4,0,missing,,,,,,,,,,,,,,,,,
+72,1.25,0,reached 90%,f4e21423e8a34a568fe1ba271cfdcabc44c2cb46,results/modulus-comparison/clock-followups/runs/grok_p72_f0.4_g1.25_wd0.0_N512_s0_long.json,2074,3110,0.01382636655948553,0.9877813504823151,9825.999999995476,24965,5.12,5523.599999999388,14209,9825.999999995476,24965,0.9877813504823151,20000.0,50400,
+72,2.0,0,missing,,,,,,,,,,,,,,,,,
+72,4.0,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p72_f0.4_g4.0_wd0.0_N512_s0_long.json,2074,3110,0.01382636655948553,1.0,408.49999999999295,3668,4.699999999999999,257.37499999999295,2459,772.265624999993,6050,1.0,772.265624999993,6050,
+72,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p72_f0.4_g5.0_wd0.0_N512_s0_long.json,2074,3110,0.01382636655948553,1.0,244.8999999999978,2849,4.560000000000002,163.40000000000242,2034,490.2500000000208,5042,1.0,490.2500000000208,5042,three-times-90% stop
+72,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p72_f0.4_g10.0_wd0.0_N512_s0_long.json,2074,3110,0.01382636655948553,1.0,68.71999999999954,1718,3.5600000000000023,48.55999999999914,1214,145.7000000000026,3314,1.0,145.7000000000026,3314,three-times-90% stop
+72,20.0,0,missing,,,,,,,,,,,,,,,,,
+72,50.0,0,missing,,,,,,,,,,,,,,,,,
+72,100.0,0,missing,,,,,,,,,,,,,,,,,
+72,1000.0,0,missing,,,,,,,,,,,,,,,,,
+73,0.4,0,missing,,,,,,,,,,,,,,,,,
+73,1.25,0,missing,,,,,,,,,,,,,,,,,
+73,2.0,0,missing,,,,,,,,,,,,,,,,,
+73,4.0,0,reached 90%,f4e21423e8a34a568fe1ba271cfdcabc44c2cb46,results/modulus-comparison/clock-followups/runs/grok_p73_f0.4_g4.0_wd0.0_N512_s0_long.json,2132,3197,0.013450109477635284,1.0,385.62499999999295,3485,4.999999999999998,257.37499999999295,2459,772.265624999993,6050,1.0,772.265624999993,6050,
+73,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p73_f0.4_g5.0_wd0.0_N512_s0_long.json,2132,3197,0.013450109477635284,1.0,244.8999999999978,2849,4.880000000000003,173.10000000000187,2131,519.3750000000208,5275,1.0,519.3750000000208,5275,three-times-90% stop
+73,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p73_f0.4_g10.0_wd0.0_N512_s0_long.json,2132,3197,0.013450109477635284,1.0,68.71999999999954,1718,3.8000000000000025,54.519999999999015,1363,163.60000000000667,3672,1.0,163.60000000000667,3672,three-times-90% stop
+73,20.0,0,missing,,,,,,,,,,,,,,,,,
+73,50.0,0,missing,,,,,,,,,,,,,,,,,
+73,100.0,0,missing,,,,,,,,,,,,,,,,,
+73,1000.0,0,missing,,,,,,,,,,,,,,,,,
+75,0.4,0,missing,,,,,,,,,,,,,,,,,
+75,1.25,0,missing,,,,,,,,,,,,,,,,,
+75,2.0,0,missing,,,,,,,,,,,,,,,,,
+75,4.0,0,reached 90%,f4e21423e8a34a568fe1ba271cfdcabc44c2cb46,results/modulus-comparison/clock-followups/runs/grok_p75_f0.4_g4.0_wd0.0_N512_s0_long.json,2250,3375,0.011259259259259259,1.0,324.37499999999295,2995,4.999999999999998,242.87499999999292,2343,728.749999999993,5784,1.0,728.749999999993,5784,
+75,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p75_f0.4_g5.0_wd0.0_N512_s0_long.json,2250,3375,0.011259259259259259,1.0,218.1999999999993,2582,4.880000000000003,163.40000000000242,2034,490.2500000000208,5042,1.0,490.2500000000208,5042,three-times-90% stop
+75,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p75_f0.4_g10.0_wd0.0_N512_s0_long.json,2250,3375,0.011259259259259259,1.0,64.83999999999894,1621,3.8000000000000025,51.43999999999908,1286,154.35000000000457,3487,1.0,154.35000000000457,3487,three-times-90% stop
+75,20.0,0,missing,,,,,,,,,,,,,,,,,
+75,50.0,0,missing,,,,,,,,,,,,,,,,,
+75,100.0,0,missing,,,,,,,,,,,,,,,,,
+75,1000.0,0,missing,,,,,,,,,,,,,,,,,
+83,0.4,0,missing,,,,,,,,,,,,,,,,,
+83,1.25,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p83_f0.4_g1.25_wd0.0_N512_s0_long.json,2756,4133,0.013791434793128478,1.0,1957.600000000201,5294,8.640000000000002,1554.4000000001092,4286,4663.60000000017,12059,1.0,4663.60000000017,12059,
+83,2.0,0,missing,,,,,,,,,,,,,,,,,
+83,4.0,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p83_f0.4_g4.0_wd0.0_N512_s0_long.json,2756,4133,0.013791434793128478,1.0,272.74999999999295,2582,7.899999999999988,216.37499999999292,2131,649.218749999993,5275,1.0,649.218749999993,5275,
+83,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p83_f0.4_g5.0_wd0.0_N512_s0_long.json,2756,4133,0.013791434793128478,1.0,194.30000000000067,2343,7.1200000000000045,154.24000000000171,1928,462.7500000000208,4822,1.0,462.7500000000208,4822,three-times-90% stop
+83,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p83_f0.4_g10.0_wd0.0_N512_s0_long.json,2756,4133,0.013791434793128478,1.0,64.83999999999894,1621,5.840000000000004,54.519999999999015,1363,163.60000000000667,3672,1.0,163.60000000000667,3672,three-times-90% stop
+83,20.0,0,missing,,,,,,,,,,,,,,,,,
+83,50.0,0,missing,,,,,,,,,,,,,,,,,
+83,100.0,0,missing,,,,,,,,,,,,,,,,,
+83,1000.0,0,missing,,,,,,,,,,,,,,,,,
+84,0.4,0,missing,,,,,,,,,,,,,,,,,
+84,1.25,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p84_f0.4_g1.25_wd0.0_N512_s0_long.json,2822,4234,0.0136986301369863,1.0,1744.4000000001524,4761,9.920000000000003,1307.200000000053,3668,3921.6000000006475,10204,1.0,3921.6000000006475,10204,
+84,2.0,0,missing,,,,,,,,,,,,,,,,,
+84,4.0,0,reached 90%,957dff6569f699798b37e1d394b8eb9621d44e88,results/modulus-comparison/larger-neighbors/runs/grok_p84_f0.4_g4.0_wd0.0_N512_s0_long.json,2822,4234,0.0136986301369863,1.0,242.87499999999292,2343,8.399999999999986,192.79999999999333,1928,578.437499999993,4822,1.0,578.437499999993,4822,
+84,5.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p84_f0.4_g5.0_wd0.0_N512_s0_long.json,2822,4234,0.0136986301369863,1.0,163.40000000000242,2034,8.080000000000005,137.4399999999991,1718,412.3750000000208,4419,1.0,412.3750000000208,4419,three-times-90% stop
+84,10.0,0,reached 90%,cae2e18509824fff3e6490274c4da0ee129a379b,results/modulus-comparison/high-richness-coverage/runs/grok_p84_f0.4_g10.0_wd0.0_N512_s0_long.json,2822,4234,0.0136986301369863,1.0,57.759999999998946,1444,6.200000000000005,48.55999999999914,1214,145.7000000000026,3314,1.0,145.7000000000026,3314,three-times-90% stop
+84,20.0,0,missing,,,,,,,,,,,,,,,,,
+84,50.0,0,missing,,,,,,,,,,,,,,,,,
+84,100.0,0,missing,,,,,,,,,,,,,,,,,
+84,1000.0,0,missing,,,,,,,,,,,,,,,,,

@@ -33,6 +33,14 @@ The [larger-neighbor comparison](results/modulus-comparison/larger-neighbors/REP
 
 The [47/48 and 53/54 study](results/modulus-comparison/midrange-neighbors/REPORT.md) compares the two pairs at γ = 1.25, 4, 5, and 10.
 
+<!-- clock-grid:start -->
+### Clock-size phase diagram at 40% training
+
+At seed 0 the diagram has **31/60 priority cells, 44/100 cells across all ten richness levels at p = 53–62, and 192/410 cells across the 41-clock diagram**. The goal is to see when fitting the observed sums also predicts the missing sums. Choose a clock and richness to inspect its learning curve, adjust the time or update cutoff, and compare its first 90% crossing with its actual end. [Results and definitions](results/modulus-comparison/phase-coverage/README.md) · [All 410 settings](results/modulus-comparison/phase-coverage/clock-grid.csv) · [Interactive tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock-range=53-to-62#clock-size-phase-diagram)
+
+![Clock size versus richness colored by best saved held-out accuracy](results/modulus-comparison/phase-coverage/clock-phase.png)
+<!-- clock-grid:end -->
+
 ## Core equations
 
 The short version, as plain text:

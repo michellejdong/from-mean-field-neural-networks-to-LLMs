@@ -1,0 +1,49 @@
+"""Rebuild the clock-size coverage and held-out accuracy figure from clock-grid.csv."""
+import csv
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
+import numpy as np
+
+root = Path(__file__).resolve().parent
+rows = list(csv.DictReader((root / "clock-grid.csv").open()))
+levels = sorted({float(row["gamma"]) for row in rows})
+sizes = sorted({int(row["p"]) for row in rows})
+cmap = LinearSegmentedColormap.from_list("accuracy", ["#f4f2dd", "#9dcac0", "#00695f"])
+cmap.set_bad("#e5e7e9")
+fig, axes = plt.subplots(2, 1, figsize=(11.6, 6.7), gridspec_kw={"height_ratios": [1.45, 1]}, layout="constrained")
+for ax, selected, title in zip(axes, [list(range(53, 63)), sizes], ["Ten neighboring clocks", "All 41 measured clock sizes"]):
+    matrix = np.full((len(levels), len(selected)), np.nan)
+    flags = []
+    for r in rows:
+        p, g = int(r["p"]), float(r["gamma"])
+        if p not in selected or r["status"] == "missing":
+            continue
+        y, x = levels.index(g), selected.index(p)
+        if r["peak_held_accuracy"]:
+            matrix[y, x] = float(r["peak_held_accuracy"])
+        if r["status"] in ("short without crossing", "initialization only"):
+            flags.append((x, y))
+    im = ax.imshow(matrix, cmap=cmap, vmin=0, vmax=1, aspect="auto", interpolation="nearest")
+    for x, y in flags:
+        ax.add_patch(Rectangle((x-.46, y-.45), .92, .9, fill=False, hatch="///", edgecolor="#47535b", lw=.4))
+    ax.set_xticks(range(len(selected)), selected, fontsize=9 if len(selected) == 10 else 7.5)
+    ax.set_yticks(range(len(levels)), [f"{g:g}" for g in levels], fontsize=8)
+    ax.set_ylabel("Richness γ")
+    ax.set_title(title, loc="left", fontweight="bold", fontsize=12)
+    ax.set_xticks(np.arange(len(selected)+1)-.5, minor=True)
+    ax.set_yticks(np.arange(len(levels)+1)-.5, minor=True)
+    ax.grid(which="minor", color="white", lw=.7)
+    ax.tick_params(which="both", length=0)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+axes[-1].set_xlabel("Modulus p   ·   each column is one clock")
+fig.suptitle("Best saved held-out accuracy after an update, through τ = 10,000", fontsize=16, fontweight="bold")
+bar = fig.colorbar(im, ax=axes, shrink=.74, pad=.015, ticks=[0,.25,.5,.75,1])
+bar.ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+fig.text(.012, -.038, "Seed 0, 40% training. Gray = no post-update observation. Hatching = a short window without a 90% crossing or initialization only.", fontsize=9)
+fig.savefig(root / "clock-phase.png", dpi=150, bbox_inches="tight", facecolor="white")
