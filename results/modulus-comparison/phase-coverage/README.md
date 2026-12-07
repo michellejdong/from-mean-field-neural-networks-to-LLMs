@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **31/60 priority cells, 44/100 cells across all ten richness levels at p = 53–62, and 192/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 8 previously empty cells. This release pairs 5 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **43/60 priority cells, 56/100 cells across all ten richness levels at p = 53–62, and 204/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 20 previously empty cells. This release pairs 17 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -10,18 +10,22 @@ Gray marks a cell with no measurement after initialization. A hatched cell ended
 
 | γ | Saved / 10 | Reached 90% | Below through τ = 10,000 | Short, no crossing | Initialization only |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.4 | 1/10 | 0 | 1 | 0 | 0 |
+| 0.4 | 5/10 | 0 | 5 | 0 | 0 |
 | 1.25 | 10/10 | 0 | 10 | 0 | 0 |
-| 2 | 1/10 | 0 | 1 | 0 | 0 |
+| 2 | 5/10 | 0 | 5 | 0 | 0 |
 | 4 | 6/10 | 4 | 2 | 0 | 0 |
 | 5 | 10/10 | 7 | 3 | 0 | 0 |
 | 10 | 10/10 | 9 | 1 | 0 | 0 |
-| 20 | 3/10 | 3 | 0 | 0 | 0 |
+| 20 | 7/10 | 7 | 0 | 0 | 0 |
 | 50 | 1/10 | 1 | 0 | 0 | 0 |
 | 100 | 1/10 | 1 | 0 | 0 | 0 |
 | 1000 | 1/10 | 1 | 0 | 0 | 0 |
 
 For γ = 1.25, clocks 55, 56, 57, and 58 fit every training sum. At τ = 10,000 they solved 33/1,815, 56/1,882, 33/1,949, and 36/2,018 held-out additions, respectively. Modulo 53 at γ = 20 solved all 1,685 held-out sums by its native endpoint τ ≈ 97.28.
+
+![Held-out accuracy through time on clocks 55 through 58, by richness](clock-curves.png)
+
+The left panel magnifies the first 5.5 percentage points. The other two show the full accuracy scale. Each dot marks a run’s native endpoint. The dotted line marks 90% where it falls inside the plotted range.
 
 A crossing means the first saved post-update observation with at least 90% correct on sums excluded from training. A model can cross early and stop well before the common comparison time. A short window without a crossing leaves later behavior open. Training fit and held-out accuracy are measured separately.
 
@@ -38,11 +42,23 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 
 | p | γ | Initial correct | Best after an update | First τ at best | First 90% τ | Final correct | End τ | Accepted updates |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 53 | 0.4 | 29/1685 | 21/1685 | 817.2 | — | 15/1685 | 1e+04 | 25,001 |
+| 53 | 2 | 29/1685 | 58/1685 | 4,106 | — | 57/1685 | 1e+04 | 27,282 |
 | 53 | 20 | 29/1685 | 1685/1685 | 97.13 | 32.42 | 1685/1685 | 97.28 | 4,233 |
+| 54 | 0.4 | 35/1750 | 24/1750 | 1,542 | — | 21/1750 | 1e+04 | 25,001 |
+| 54 | 2 | 35/1750 | 89/1750 | 6,510 | — | 83/1750 | 1e+04 | 27,282 |
+| 55 | 0.4 | 36/1815 | 20/1815 | 2,592 | — | 14/1815 | 1e+04 | 25,001 |
 | 55 | 1.25 | 36/1815 | 33/1815 | 1,100 | — | 33/1815 | 1e+04 | 25,401 |
+| 55 | 2 | 36/1815 | 91/1815 | 4,881 | — | 88/1815 | 1e+04 | 27,235 |
+| 55 | 20 | 36/1815 | 1815/1815 | 48.58 | 20.4 | 1815/1815 | 61.2 | 2,848 |
+| 56 | 0.4 | 32/1882 | 29/1882 | 9,750 | — | 29/1882 | 1e+04 | 25,001 |
 | 56 | 1.25 | 32/1882 | 57/1882 | 5,214 | — | 56/1882 | 1e+04 | 25,401 |
+| 56 | 2 | 32/1882 | 163/1882 | 2,906 | — | 156/1882 | 1e+04 | 27,235 |
+| 56 | 20 | 32/1882 | 1880/1882 | 51.48 | 22.92 | 1880/1882 | 68.78 | 3,151 |
 | 57 | 1.25 | 29/1949 | 37/1949 | 1,165 | — | 33/1949 | 1e+04 | 25,401 |
+| 57 | 20 | 29/1949 | 1948/1949 | 57.8 | 24.28 | 1948/1949 | 72.85 | 3,314 |
 | 58 | 1.25 | 40/2018 | 42/2018 | 1,744 | — | 36/2018 | 1e+04 | 25,401 |
+| 58 | 20 | 40/2018 | 2018/2018 | 36.4 | 20.4 | 2018/2018 | 61.2 | 2,848 |
 | 59 | 0.4 | 36/2089 | 25/2089 | 3,662 | — | 19/2089 | 1e+04 | 25,001 |
 | 59 | 2 | 36/2089 | 240/2089 | 9,198 | — | 233/2089 | 1e+04 | 27,235 |
 | 59 | 20 | 36/2089 | 2089/2089 | 40.85 | 20.4 | 2089/2089 | 61.2 | 2,848 |

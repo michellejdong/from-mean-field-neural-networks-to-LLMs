@@ -47,3 +47,41 @@ bar = fig.colorbar(im, ax=axes, shrink=.74, pad=.015, ticks=[0,.25,.5,.75,1])
 bar.ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
 fig.text(.012, -.038, "Seed 0, 40% training. Gray = no post-update observation. Hatching = a short window without a 90% crossing or initialization only.", fontsize=9)
 fig.savefig(root / "clock-phase.png", dpi=150, bbox_inches="tight", facecolor="white")
+
+# The four middle clocks have identical split fractions within each richness panel.
+# A line stops at the native endpoint, including when the 90% stopping rule fires.
+import json
+from matplotlib.lines import Line2D
+colors = {55:"#7b3896", 56:"#0e7790", 57:"#ab4d1c", 58:"#358246"}
+fig, panels = plt.subplots(1, 3, figsize=(12, 3.9), layout="constrained")
+for ax, gamma, limit in zip(panels, [1.25, 4.0, 20.0], [.055, 1.03, 1.03]):
+    shown = 0
+    for p, color in colors.items():
+        raw = root / "runs" / f"grok_p{p}_f0.4_g{gamma}_wd0.0_N512_s0_long.json"
+        if not raw.exists():
+            continue
+        log = json.loads(raw.read_bytes())["log"]
+        observations = [(t, acc) for t, acc in zip(log["tau"], log["acc_te"]) if 0 < t <= 10000]
+        if observations:
+            times, accuracy = zip(*observations)
+            ax.plot(times, np.array(accuracy)*100, color=color, linewidth=1.7)
+            ax.plot(times[-1], accuracy[-1]*100, "o", color=color, ms=4, clip_on=False)
+            shown += 1
+    ax.set_xscale("symlog", linthresh=1)
+    ax.set_xlim(0, 11000)
+    ax.set_xticks([0, 1, 10, 100, 1000, 10000], ["0", "1", "10", "100", "1k", "10k"])
+    ax.set_ylim(0, limit*100)
+    ax.set_title(f"γ = {gamma:g}  ·  {shown}/4 clocks")
+    ax.grid(axis="y", alpha=.25)
+    ax.spines[["right","top"]].set_visible(False)
+    if limit > .9:
+        ax.axhline(90, color="#61666b", ls=":", lw=1)
+    if not shown:
+        ax.text(.5,.5,"Awaiting verified runs",transform=ax.transAxes,ha="center",color="#646969")
+    ax.set_xlabel("Function time τ")
+panels[0].set_ylabel("Held-out accuracy (%)")
+panels[0].set_yticks([0,1,2,3,4,5])
+fig.suptitle("Learning unseen additions on clocks 55–58", fontsize=15, fontweight="bold")
+handles=[Line2D([],[],color=c,label=f"p = {p}") for p,c in colors.items()]
+fig.legend(handles=handles,loc="outside lower center",ncol=4,frameon=False)
+fig.savefig(root/"clock-curves.png",dpi=150,bbox_inches="tight",facecolor="white")
