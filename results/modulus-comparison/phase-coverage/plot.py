@@ -83,7 +83,7 @@ panels[0].set_ylabel("Held-out accuracy (%)")
 panels[0].set_yticks([0,1,2,3,4,5])
 fig.suptitle("Learning unseen additions on clocks 55–58", fontsize=15, fontweight="bold")
 handles=[Line2D([],[],color=c,label=f"p = {p}") for p,c in colors.items()]
-fig.legend(handles=handles,loc="outside lower center",ncol=4,frameon=False)
+fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,-.13),ncol=4,frameon=False)
 fig.savefig(root/"clock-curves.png",dpi=150,bbox_inches="tight",facecolor="white")
 
 central = [r for r in rows if 53 <= int(r["p"]) <= 62]
@@ -106,6 +106,6 @@ if all(r["status"] != "missing" for r in central):
         ax.set_ylabel(label)
         ax.grid(axis="y", alpha=.25)
         ax.spines[["right","top"]].set_visible(False)
-    fig.suptitle("The same first crossing measured on two clocks", fontsize=16, fontweight="bold")
+    fig.suptitle("Function time and update count at 90% held-out accuracy", fontsize=16, fontweight="bold")
     fig.text(.012, -.05, "Each dot is one modulus from 53 to 62 at seed 0. The bars show medians among crossings. Levels with zero crossings are omitted.", fontsize=9)
     fig.savefig(root/"crossing-budgets.png",dpi=150,bbox_inches="tight",facecolor="white")
