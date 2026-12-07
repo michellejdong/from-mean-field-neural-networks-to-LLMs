@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 302/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 118 previously empty cells. This release pairs 112 freshly trained settings and 8 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4, p = 75 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 304/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 120 previously empty cells. This release pairs 114 freshly trained settings and 8 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4, p = 75 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -144,6 +144,7 @@ None of the 30 settings at γ = 0.4, 1.25, or 2 reached 90% for clocks 53–62. 
 | 72 | 2 | 1,029.1 | 4,413 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=72&clock-gamma=2#modulus-run-panel) |
 | 73 | 1.25 | 5,440 | 14,000 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=73&clock-gamma=1.25#modulus-run-panel) |
 | 73 | 2 | 1,029.1 | 4,413 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=73&clock-gamma=2#modulus-run-panel) |
+| 75 | 1.25 | 3,288.4 | 8,621 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=75&clock-gamma=1.25#modulus-run-panel) |
 | 75 | 2 | 971.25 | 4,228 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=75&clock-gamma=2#modulus-run-panel) |
 
 ### How long after fitting the training sums did the model generalize?
@@ -328,7 +329,7 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 | 71 | 2,016 / 3,025 | 10/10 | 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 72 | 2,074 / 3,110 | 10/10 | 1.25, 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 73 | 2,132 / 3,197 | 10/10 | 1.25, 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
-| 75 | 2,250 / 3,375 | 8/10 | 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
+| 75 | 2,250 / 3,375 | 10/10 | 1.25, 2, 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 83 | 2,756 / 4,133 | 4/10 | 1.25, 4, 5, 10 | 0 |
 | 84 | 2,822 / 4,234 | 4/10 | 1.25, 4, 5, 10 | 0 |
 
