@@ -85,3 +85,27 @@ fig.suptitle("Learning unseen additions on clocks 55–58", fontsize=15, fontwei
 handles=[Line2D([],[],color=c,label=f"p = {p}") for p,c in colors.items()]
 fig.legend(handles=handles,loc="outside lower center",ncol=4,frameon=False)
 fig.savefig(root/"clock-curves.png",dpi=150,bbox_inches="tight",facecolor="white")
+
+central = [r for r in rows if 53 <= int(r["p"]) <= 62]
+if all(r["status"] != "missing" for r in central):
+    shown_levels = [g for g in levels if any(float(r["gamma"]) == g and r["first_held90_tau"] for r in central)]
+    fig, panels = plt.subplots(1, 2, figsize=(10.5, 4.15), layout="constrained")
+    for ax, key, label in zip(panels, ["first_held90_tau", "first_held90_update"],
+                              ["Function time τ at first 90%", "Accepted updates at first 90%"]):
+        ticks = []
+        for i, g in enumerate(shown_levels):
+            hit = [r for r in central if float(r["gamma"]) == g and r["first_held90_tau"]]
+            vals = [float(r[key]) for r in hit]
+            positions = [i + (int(r["p"])-57.5)*.037 for r in hit]
+            ax.scatter(positions, vals, facecolor="#318079", edgecolor="white", s=31, lw=.5, zorder=3)
+            ax.hlines(np.median(vals), i-.25, i+.25, colors="#24282d", lw=2.4, zorder=4)
+            ticks.append(f"{g:g}\n{len(hit)}/10")
+        ax.set_yscale("log")
+        ax.set_xticks(range(len(shown_levels)), ticks, fontsize=8)
+        ax.set_xlabel("Richness γ and clocks reaching 90%")
+        ax.set_ylabel(label)
+        ax.grid(axis="y", alpha=.25)
+        ax.spines[["right","top"]].set_visible(False)
+    fig.suptitle("The same first crossing measured on two clocks", fontsize=16, fontweight="bold")
+    fig.text(.012, -.05, "Each dot is one modulus from 53 to 62 at seed 0. The bars show medians among crossings. Levels with zero crossings are omitted.", fontsize=9)
+    fig.savefig(root/"crossing-budgets.png",dpi=150,bbox_inches="tight",facecolor="white")

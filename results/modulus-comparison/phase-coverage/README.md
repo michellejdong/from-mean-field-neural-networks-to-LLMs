@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 248/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 64 previously empty cells. This release pairs 58 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 254/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 70 previously empty cells. This release pairs 64 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -20,6 +20,12 @@ Gray marks a cell with no measurement after initialization. A hatched cell ended
 | 50 | 10/10 | 10 | 0 | 0 | 0 |
 | 100 | 10/10 | 10 | 0 | 0 | 0 |
 | 1000 | 10/10 | 10 | 0 | 0 | 0 |
+
+At γ = 4, clocks 59–62 reached 90% held-out accuracy. At γ = 5, seven clocks did, including 55, 57, and 58. Nine reached at γ = 10 and all ten reached at γ = 20, 50, 100, and 1,000. No central clock crossed at γ = 0.4, 1.25, or 2.
+
+![First 90% held-out crossings on the function-time and accepted-update scales](crossing-budgets.png)
+
+At γ = 50 the first 90% observation took 508–605 accepted updates, at τ = 4.064–4.840. At γ = 1,000 it took 479–539 accepted updates, at τ = 0.0958–0.1078. Function time is much shorter in the second group, while the update counts overlap. The figure uses only recorded post-update crossings from these ten clocks and this one seed.
 
 For γ = 1.25, clocks 55, 56, 57, and 58 fit every training sum. At τ = 10,000 they solved 33/1,815, 56/1,882, 33/1,949, and 36/2,018 held-out additions, respectively. Modulo 53 at γ = 20 solved all 1,685 held-out sums by its native endpoint τ ≈ 97.28.
 
@@ -137,7 +143,7 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 42 | 706 / 1,058 | 4/10 | — | 0 |
 | 43 | 740 / 1,109 | 4/10 | — | 0 |
 | 47 | 884 / 1,325 | 4/10 | — | 0 |
-| 48 | 922 / 1,382 | 4/10 | — | 0 |
+| 48 | 922 / 1,382 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 53 | 1,124 / 1,685 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 54 | 1,166 / 1,750 | 10/10 | 10, 20, 50, 100, 1000 | 0 |
 | 55 | 1,210 / 1,815 | 10/10 | 5, 10, 20, 50, 100, 1000 | 0 |
