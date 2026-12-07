@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 295/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 111 previously empty cells. This release pairs 105 freshly trained settings and 7 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 296/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 112 previously empty cells. This release pairs 106 freshly trained settings and 7 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -128,9 +128,9 @@ These two richness levels crossed 90% on all ten clocks from 53 to 62. Each row 
 | 71 | First reached 90% at τ = 19.24 after 962 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 71 and 72](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=71&richness-right=72#clock-richness-comparison) |
 | 43 | Peaked at 569/1,109 (51.3%) through τ = 10,000 | First reached 90% at τ = 18.34 after 2,234 updates | [Clocks 43 and 42](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=43&richness-right=42#clock-richness-comparison) |
 | 72 | First reached 90% at τ = 16.18 after 809 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 72 and 71](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=72&richness-right=71#clock-richness-comparison) |
-| 42 | Peaked at 540/1,058 (51.0%) through τ = 10,000 | First reached 90% at τ = 18.34 after 2,234 updates | [Clocks 42 and 43](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43#clock-richness-comparison) |
+| 42 | Peaked at 540/1,058 (51.0%) through τ = 10,000 | First reached 90% at τ = 18.34 after 2,234 updates | [Clocks 42 and 41](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=41#clock-richness-comparison) |
 | 73 | First reached 90% at τ = 18.16 after 908 updates | First reached 90% at τ = 5.128 after 641 updates | [Clocks 73 and 72](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=73&richness-right=72#clock-richness-comparison) |
-| 41 | Peaked at 487/1,009 (48.3%) through τ = 10,000 | Awaiting a matched run | [Clocks 41 and 42](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=41&richness-right=42#clock-richness-comparison) |
+| 41 | Peaked at 487/1,009 (48.3%) through τ = 10,000 | Peaked at 501/1,009 (49.7%) through τ = 10,000 | [Clocks 41 and 42](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=41&richness-right=42#clock-richness-comparison) |
 
 ### Crossings at γ ≤ 2
 
@@ -174,6 +174,42 @@ Each column counts correct predictions on the same ordered held-out pairs for th
 Of these four settings, γ = 1,000 ranked last on both clocks at update 479 and first at update 962. At their own endpoints γ = 50 exceeded γ = 100 on both clocks. These rankings describe the saved trajectories at seed 0.
 
 [Inspect all eight curves through update 479](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=479#clock-richness-comparison) · [Advance to update 962](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=962#clock-richness-comparison) · [Replay these eight runs from their original initializations](replay_update_comparison.py) with `python replay_update_comparison.py --trainer-root /path/to/trainer`.
+
+### How many updates are in each high-richness observation window?
+
+On clock 10 at γ = 1,000, the last observation through τ = 10,000 came after 213,898,640 accepted updates. At that observation the model solved 0/60 held-out sums.
+
+Each point below uses the last saved observation at or before the common deadline. A run can reach the target and stop early. Other runs reach the deadline in many small steps. The vertical axis counts accepted parameter updates. The marker shape records whether the run reached 90% during that window.
+
+![Accepted updates and crossing status for each measured clock at richness 100 and 1,000](clock-high-richness-updates.png)
+
+<details><summary>Held-out counts and accepted updates for every measured clock at these two richness levels</summary>
+
+| Clock | γ = 100 | γ = 1,000 |
+| ---: | --- | --- |
+| 10 | [0/60 correct after 5,959,015 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=10&clock-gamma=100&clock-update=5959015#modulus-run-panel) · below through cutoff | [0/60 correct after 213,898,640 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=10&clock-gamma=1000&clock-update=213898640#modulus-run-panel) · below through cutoff |
+| 41 | Awaiting a matched run | [1,006/1,009 correct after 2,030 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=41&clock-gamma=1000&clock-update=2030#modulus-run-panel) · reached 90% |
+| 42 | [799/1,058 correct after 2,779,060 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=42&clock-gamma=100&clock-update=2779060#modulus-run-panel) · below through cutoff | [1,055/1,058 correct after 2,030 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=42&clock-gamma=1000&clock-update=2030#modulus-run-panel) · reached 90% |
+| 43 | [894/1,109 correct after 2,492,312 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=43&clock-gamma=100&clock-update=2492312#modulus-run-panel) · below through cutoff | [1,109/1,109 correct after 2,129 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=43&clock-gamma=1000&clock-update=2129#modulus-run-panel) · reached 90% |
+| 47 | [1,316/1,325 correct after 5,522 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=47&clock-gamma=100&clock-update=5522#modulus-run-panel) · reached 90% | [1,325/1,325 correct after 2,232 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=47&clock-gamma=1000&clock-update=2232#modulus-run-panel) · reached 90% |
+| 48 | [1,382/1,382 correct after 1,279 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=48&clock-gamma=100&clock-update=1279#modulus-run-panel) · reached 90% | [1,382/1,382 correct after 1,278 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=48&clock-gamma=1000&clock-update=1278#modulus-run-panel) · reached 90% |
+| 53 | [1,685/1,685 correct after 1,279 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=53&clock-gamma=100&clock-update=1279#modulus-run-panel) · reached 90% | [1,685/1,685 correct after 1,618 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=53&clock-gamma=1000&clock-update=1618#modulus-run-panel) · reached 90% |
+| 54 | [1,750/1,750 correct after 2,709 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=54&clock-gamma=100&clock-update=2709#modulus-run-panel) · reached 90% | [1,750/1,750 correct after 1,438 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=54&clock-gamma=1000&clock-update=1438#modulus-run-panel) · reached 90% |
+| 55 | [1,815/1,815 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=55&clock-gamma=100&clock-update=1525#modulus-run-panel) · reached 90% | [1,815/1,815 correct after 1,618 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=55&clock-gamma=1000&clock-update=1618#modulus-run-panel) · reached 90% |
+| 56 | [1,882/1,882 correct after 1,357 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=56&clock-gamma=100&clock-update=1357#modulus-run-panel) · reached 90% | [1,882/1,882 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=56&clock-gamma=1000&clock-update=1525#modulus-run-panel) · reached 90% |
+| 57 | [1,949/1,949 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=57&clock-gamma=100&clock-update=1525#modulus-run-panel) · reached 90% | [1,949/1,949 correct after 1,618 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=57&clock-gamma=1000&clock-update=1618#modulus-run-panel) · reached 90% |
+| 58 | [2,018/2,018 correct after 1,357 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=58&clock-gamma=100&clock-update=1357#modulus-run-panel) · reached 90% | [2,018/2,018 correct after 1,618 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=58&clock-gamma=1000&clock-update=1618#modulus-run-panel) · reached 90% |
+| 59 | [2,089/2,089 correct after 1,438 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=59&clock-gamma=100&clock-update=1438#modulus-run-panel) · reached 90% | [2,089/2,089 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=59&clock-gamma=1000&clock-update=1525#modulus-run-panel) · reached 90% |
+| 60 | [2,160/2,160 correct after 1,438 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=60&clock-gamma=100&clock-update=1438#modulus-run-panel) · reached 90% | [2,160/2,160 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=60&clock-gamma=1000&clock-update=1525#modulus-run-panel) · reached 90% |
+| 61 | [2,233/2,233 correct after 1,438 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=61&clock-gamma=100&clock-update=1438#modulus-run-panel) · reached 90% | [2,233/2,233 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=61&clock-gamma=1000&clock-update=1525#modulus-run-panel) · reached 90% |
+| 62 | [2,306/2,306 correct after 1,438 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=62&clock-gamma=100&clock-update=1438#modulus-run-panel) · reached 90% | [2,306/2,306 correct after 1,618 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=62&clock-gamma=1000&clock-update=1618#modulus-run-panel) · reached 90% |
+| 71 | [3,025/3,025 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=71&clock-gamma=100&clock-update=1525#modulus-run-panel) · reached 90% | [3,025/3,025 correct after 1,924 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=71&clock-gamma=1000&clock-update=1924#modulus-run-panel) · reached 90% |
+| 72 | [3,110/3,110 correct after 1,525 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=72&clock-gamma=100&clock-update=1525#modulus-run-panel) · reached 90% | [3,110/3,110 correct after 1,924 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=72&clock-gamma=1000&clock-update=1924#modulus-run-panel) · reached 90% |
+| 73 | [3,197/3,197 correct after 1,714 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=73&clock-gamma=100&clock-update=1714#modulus-run-panel) · reached 90% | [3,197/3,197 correct after 2,129 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=73&clock-gamma=1000&clock-update=2129#modulus-run-panel) · reached 90% |
+
+Rows with only an initial observation have zero accepted updates. Follow a count to inspect that exact saved checkpoint.
+
+</details>
 
 ### When did each model first reach 90% between saved checkpoints?
 
@@ -245,7 +281,7 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 | 32 | 410 / 614 | 4/10 | — | 0 |
 | 37 | 548 / 821 | 4/10 | — | 0 |
 | 38 | 578 / 866 | 4/10 | — | 0 |
-| 41 | 672 / 1,009 | 8/10 | 1000 | 0 |
+| 41 | 672 / 1,009 | 9/10 | 1000 | 0 |
 | 42 | 706 / 1,058 | 10/10 | 50, 1000 | 0 |
 | 43 | 740 / 1,109 | 10/10 | 50, 1000 | 0 |
 | 47 | 884 / 1,325 | 10/10 | 50, 100, 1000 | 0 |

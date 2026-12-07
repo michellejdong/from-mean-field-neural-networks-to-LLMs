@@ -264,3 +264,59 @@ if resolution.is_file():
     fig.suptitle("First 90% crossings with a score after every update", fontsize=15, fontweight="bold")
     fig.savefig(root / "clock-72-73-resolution.png", dpi=155, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+
+# Read the observation cost even when 90% was never recorded in the saved window.
+budget_rows = [r for r in rows if float(r["gamma"]) in (100, 1000) and r["status"] != "missing"]
+if budget_rows:
+    fig, panels = plt.subplots(2, 1, figsize=(12, 6.2), sharex=True, sharey=True, layout="constrained")
+    marks = {
+        "reached 90%": ("o", "#087563", "Reached 90%"),
+        "below through cutoff": ("s", "#a44e2d", "Below through τ = 10,000"),
+        "short without crossing": ("D", "#705787", "Short window without crossing"),
+        "initialization only": ("x", "#526069", "Initialization only"),
+    }
+    observed = {r["status"] for r in budget_rows}
+    counts = [int(r["last_comparable_update"]) for r in budget_rows]
+    max_count = max(counts)
+    low = min((v for v in counts if v), default=1)
+    low_tick = 10**int(np.floor(np.log10(low)))
+    high_tick = 10**int(np.ceil(np.log10(max(10, max_count))))
+    ticks = [10**k for k in range(int(np.log10(low_tick)), int(np.log10(high_tick)) + 1)]
+    if 0 in counts:
+        ticks = [0] + ticks
+    def update_label(n):
+        if n >= 1_000_000_000:
+            return f"{n / 1_000_000_000:g}B"
+        if n >= 1_000_000:
+            return f"{n / 1_000_000:g}M"
+        if n >= 1_000:
+            return f"{n / 1_000:g}k"
+        return str(n)
+    for ax, g in zip(panels, (100, 1000)):
+        group = [r for r in budget_rows if float(r["gamma"]) == g]
+        for state, (marker, color, label) in marks.items():
+            selected = [r for r in group if r["status"] == state]
+            if selected:
+                ax.scatter([sizes.index(int(r["p"])) for r in selected],
+                           [int(r["last_comparable_update"]) for r in selected],
+                           color=color, marker=marker, s=29, zorder=3, label=label)
+        if 0 in counts:
+            ax.set_yscale("symlog", linthresh=1)
+            ax.set_ylim(-.12, high_tick * 1.35)
+        else:
+            ax.set_yscale("log")
+            ax.set_ylim(low_tick / 1.35, high_tick * 1.35)
+        ax.set_yticks(ticks, [update_label(n) for n in ticks], fontsize=8)
+        ax.set_title(f"γ = {g:,} · {len(group)}/{len(sizes)} clocks measured", loc="left", fontsize=11)
+        ax.grid(axis="y", which="major", alpha=.23)
+        ax.spines[["right","top"]].set_visible(False)
+        ax.set_xlim(-.65,len(sizes)-.35)
+    panels[-1].set_xticks(range(len(sizes)), sizes, fontsize=8)
+    panels[-1].set_xlabel("Clock size p  ·  a blank column has no matched run at this richness")
+    fig.supylabel("Accepted updates at the last observation through τ = 10,000", fontsize=11)
+    fig.suptitle("How much training did each high-richness run record?", fontsize=16, fontweight="bold")
+    keys = [Line2D([], [], ls="", marker=marker, color=color, label=label)
+            for state, (marker, color, label) in marks.items() if state in observed]
+    fig.legend(handles=keys, loc="lower center", bbox_to_anchor=(.5,-.055), ncol=len(keys), frameon=False)
+    fig.savefig(root / "clock-high-richness-updates.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
