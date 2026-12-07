@@ -136,6 +136,31 @@ None of the 30 settings at γ = 0.4, 1.25, or 2 reached 90% for clocks 53–62. 
 | ---: | ---: | ---: | ---: |
 | 71 | 2 | 1,296.6 | 5,269 |
 
+## The same held-out sum on clock 43
+
+We can see where an accuracy difference comes from by comparing the same ordered additions. All these models saw the same 740 training pairs and held out the same 1,109. Each comparison uses the saved final weights. Models that passed the target often stopped earlier, so the rows have different training budgets.
+
+| γ | Correct at endpoint | Native end τ | Accepted updates |
+| ---: | ---: | ---: | ---: |
+| 20 | 565/1,109 | 10,000 | 310,210 |
+| 50 | 1,082/1,109 | 55.03 | 5,903 |
+| 1,000 | 1,109/1,109 | 0.21612 | 2,129 |
+
+| Compared with γ = 20 | Both correct | Only higher γ correct | Only γ = 20 correct | Both incorrect |
+| ---: | ---: | ---: | ---: | ---: |
+| γ = 50 | 564 | 518 | 1 | 26 |
+| γ = 1,000 | 565 | 544 | 0 | 0 |
+
+At γ = 50 the model got 518 pairs right that γ = 20 missed. It also missed one pair that γ = 20 got right. The net difference was 517 additional correct answers. That one reversal was 0 + 40. Its correct residue is 40.
+
+For that pair the models predicted 40, 20, 40, in order of richness γ = 20, 50, 1,000. The slider starts on this example and can show every other held-out pair.
+
+![Correctness on the same held-out pairs and accuracy within each target residue](clock43-examples.png)
+
+Each upper bar partitions the same 1,109 ordered pairs. In the lower panel, each column contains the held-out pairs with one true sum. Its color is the fraction correctly classified within that column.
+
+[Interactive held-out examples](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock43-pair=0-40#clock43-pair-example) · [All predictions](clock43-heldout.csv) · [Counts and checkpoint paths](clock43-summary.json) · [Rebuild from weights](clock43_examples.py). The CSV is sorted by the two operands. Its first column records the zero-based position in the original held-out permutation.
+
 ## Reading across the 41 clocks
 
 | Clock p | Training / held-out pairs | Saved / 10 richness levels | Richness levels reaching 90% | Short or initialization-only without a crossing |
