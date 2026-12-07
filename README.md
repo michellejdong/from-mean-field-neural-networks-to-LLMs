@@ -1,5 +1,7 @@
 # Mean-field theory of grokking and emergent misalignment
 
+[Transformer and Qwen seed checks](reproductions/transformer-qwen-seed-check/README.md) include fresh modulo-23 weight-decay pairs, per-topic capital-city edit measurements, and accuracy checks using the earlier experiments’ saved weights.
+
 Fields final project (one-week speed run, Nov 25 – Dec 1, 2026). A two-layer network in mean-field
 ([μP](docs/DEFINITIONS.md#def-mup)) scaling, trained as a particle system, used to study two "[narrow](docs/DEFINITIONS.md#def-narrow-fine-tuning) vs general" transitions:
 
