@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **51/60 priority cells, 64/100 cells across all ten richness levels at p = 53–62, and 212/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 28 previously empty cells. This release pairs 25 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **59/60 priority cells, 72/100 cells across all ten richness levels at p = 53–62, and 220/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 36 previously empty cells. This release pairs 33 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -10,13 +10,13 @@ Gray marks a cell with no measurement after initialization. A hatched cell ended
 
 | γ | Saved / 10 | Reached 90% | Below through τ = 10,000 | Short, no crossing | Initialization only |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.4 | 7/10 | 0 | 7 | 0 | 0 |
+| 0.4 | 10/10 | 0 | 10 | 0 | 0 |
 | 1.25 | 10/10 | 0 | 10 | 0 | 0 |
-| 2 | 6/10 | 0 | 6 | 0 | 0 |
-| 4 | 9/10 | 4 | 5 | 0 | 0 |
+| 2 | 9/10 | 0 | 9 | 0 | 0 |
+| 4 | 10/10 | 4 | 6 | 0 | 0 |
 | 5 | 10/10 | 7 | 3 | 0 | 0 |
 | 10 | 10/10 | 9 | 1 | 0 | 0 |
-| 20 | 9/10 | 9 | 0 | 0 | 0 |
+| 20 | 10/10 | 10 | 0 | 0 | 0 |
 | 50 | 1/10 | 1 | 0 | 0 | 0 |
 | 100 | 1/10 | 1 | 0 | 0 | 0 |
 | 1000 | 1/10 | 1 | 0 | 0 | 0 |
@@ -35,6 +35,8 @@ A crossing means the first saved post-update observation with at least 90% corre
 2. Train a width-512 model with a square activation, symmetric paired initialization, and zero weight decay. The hidden weights and readout both learn. Richness γ scales their movement. The initial nominal step is min(0.4, 0.4/γ). An unstable attempt can reduce the first accepted step.
 3. Function time τ adds the step sizes of accepted updates. The comparison deadline is τ = 10,000. A run can also stop after three times the first scheduled 90% crossing or at the trainer's numerical stability limit. Raw records retain the actual ending time and number of accepted updates. A periodic save can observe a crossing earlier than the scheduled stopping check.
 4. Replay initialization, the first accepted update when present, and the final checkpoint. Recompute integer counts, held-out and training score losses, and Fourier concentration on the ordered split. The manifest fingerprints the split, full history, and weights.
+
+For a candidate answer c, the model adds the weights for the two operands at each hidden unit, squares the sum, and combines the 512 activations with the readout weights for c. Dividing this score by γN gives the prediction score. The output class is the residue with the largest score.
 
 The paired initialization cancels exactly in real arithmetic. Ties and rounding can yield correct guesses at update zero. The peak and crossing columns use strictly positive function times. Fourier IPR measures concentration of the learned input weights over clock frequencies. A rising IPR alone does not establish that the network solves unseen additions. Conclusions here describe one seed.
 
@@ -64,12 +66,68 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 57 | 20 | 29/1949 | 1948/1949 | 57.8 | 24.28 | 1948/1949 | 72.85 | 3,314 |
 | 58 | 0.4 | 40/2018 | 23/2018 | 3,457 | — | 14/2018 | 1e+04 | 25,001 |
 | 58 | 1.25 | 40/2018 | 42/2018 | 1,744 | — | 36/2018 | 1e+04 | 25,401 |
+| 58 | 2 | 40/2018 | 213/2018 | 5,802 | — | 204/2018 | 1e+04 | 27,282 |
+| 58 | 4 | 40/2018 | 1184/2018 | 1,539 | — | 968/2018 | 1e+04 | 82,286 |
 | 58 | 20 | 40/2018 | 2018/2018 | 36.4 | 20.4 | 2018/2018 | 61.2 | 2,848 |
 | 59 | 0.4 | 36/2089 | 25/2089 | 3,662 | — | 19/2089 | 1e+04 | 25,001 |
 | 59 | 2 | 36/2089 | 240/2089 | 9,198 | — | 233/2089 | 1e+04 | 27,235 |
 | 59 | 20 | 36/2089 | 2089/2089 | 40.85 | 20.4 | 2089/2089 | 61.2 | 2,848 |
+| 60 | 0.4 | 38/2160 | 24/2160 | 2,908 | — | 17/2160 | 1e+04 | 25,001 |
+| 60 | 2 | 38/2160 | 418/2160 | 9,743 | — | 413/2160 | 1e+04 | 27,282 |
 | 60 | 20 | 38/2160 | 2160/2160 | 32.42 | 18.16 | 2160/2160 | 54.5 | 2,580 |
+| 61 | 0.4 | 40/2233 | 21/2233 | 2,058 | — | 19/2233 | 1e+04 | 25,001 |
+| 61 | 2 | 40/2233 | 918/2233 | 9,743 | — | 909/2233 | 1e+04 | 27,235 |
 | 61 | 20 | 40/2233 | 2233/2233 | 34.36 | 17.14 | 2233/2233 | 51.43 | 2,457 |
+| 62 | 0.4 | 39/2306 | 28/2306 | 2,446 | — | 20/2306 | 1e+04 | 25,001 |
+| 62 | 20 | 39/2306 | 2306/2306 | 27.26 | 17.14 | 2306/2306 | 51.43 | 2,457 |
+
+## Reading across the 41 clocks
+
+| Clock p | Training / held-out pairs | Saved / 10 richness levels | Richness levels reaching 90% | Short or initialization-only without a crossing |
+| ---: | ---: | ---: | --- | ---: |
+| 5 | 10 / 15 | 6/10 | — | 1 |
+| 6 | 14 / 22 | 6/10 | — | 0 |
+| 7 | 20 / 29 | 6/10 | — | 0 |
+| 8 | 26 / 38 | 6/10 | — | 0 |
+| 9 | 32 / 49 | 6/10 | — | 0 |
+| 10 | 40 / 60 | 10/10 | — | 0 |
+| 11 | 48 / 73 | 6/10 | — | 0 |
+| 12 | 58 / 86 | 6/10 | — | 0 |
+| 13 | 68 / 101 | 6/10 | — | 0 |
+| 14 | 78 / 118 | 6/10 | — | 0 |
+| 15 | 90 / 135 | 6/10 | — | 0 |
+| 17 | 116 / 173 | 4/10 | — | 0 |
+| 19 | 144 / 217 | 4/10 | — | 0 |
+| 23 | 212 / 317 | 4/10 | — | 0 |
+| 24 | 230 / 346 | 4/10 | — | 0 |
+| 29 | 336 / 505 | 4/10 | — | 0 |
+| 31 | 384 / 577 | 4/10 | — | 0 |
+| 32 | 410 / 614 | 4/10 | — | 0 |
+| 37 | 548 / 821 | 4/10 | — | 0 |
+| 38 | 578 / 866 | 4/10 | — | 0 |
+| 41 | 672 / 1,009 | 4/10 | — | 0 |
+| 42 | 706 / 1,058 | 4/10 | — | 0 |
+| 43 | 740 / 1,109 | 4/10 | — | 0 |
+| 47 | 884 / 1,325 | 4/10 | — | 0 |
+| 48 | 922 / 1,382 | 4/10 | — | 0 |
+| 53 | 1,124 / 1,685 | 7/10 | 20 | 0 |
+| 54 | 1,166 / 1,750 | 10/10 | 10, 20, 50, 100, 1000 | 0 |
+| 55 | 1,210 / 1,815 | 7/10 | 5, 10, 20 | 0 |
+| 56 | 1,254 / 1,882 | 7/10 | 10, 20 | 0 |
+| 57 | 1,300 / 1,949 | 7/10 | 5, 10, 20 | 0 |
+| 58 | 1,346 / 2,018 | 7/10 | 5, 10, 20 | 0 |
+| 59 | 1,392 / 2,089 | 7/10 | 4, 5, 10, 20 | 0 |
+| 60 | 1,440 / 2,160 | 7/10 | 4, 5, 10, 20 | 0 |
+| 61 | 1,488 / 2,233 | 7/10 | 4, 5, 10, 20 | 0 |
+| 62 | 1,538 / 2,306 | 6/10 | 4, 5, 10, 20 | 0 |
+| 71 | 2,016 / 3,025 | 4/10 | 4, 5, 10 | 0 |
+| 72 | 2,074 / 3,110 | 4/10 | 1.25, 4, 5, 10 | 0 |
+| 73 | 2,132 / 3,197 | 3/10 | 4, 5, 10 | 0 |
+| 75 | 2,250 / 3,375 | 3/10 | 4, 5, 10 | 0 |
+| 83 | 2,756 / 4,133 | 4/10 | 1.25, 4, 5, 10 | 0 |
+| 84 | 2,822 / 4,234 | 4/10 | 1.25, 4, 5, 10 | 0 |
+
+Each richness listed above reached the target after an update by the common deadline. Gaps between listed levels can be checked directly in the grid. A change from one clock to the next also changes the number of examples in the training and held-out sets.
 
 ## Data and reproduction
 
