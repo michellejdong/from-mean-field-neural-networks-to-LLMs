@@ -274,6 +274,14 @@ After a disk-full interruption, modulo 10 at γ = 1,000 resumed from the last ma
 
 ![Accepted updates and held-out score loss at a common cutoff across four richness values on modulo 10](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/09859dcf75d58058a2712f4d45844fdf3577c043/results/modulus-comparison/very-high-richness/modulo10-accepted-updates.png)
 
+#### How many accepted updates did clocks 10 and 41 use?
+
+At γ = 1,000 both models used seed 0, width 512, and 40% training. Clock 10 solved 0/60 held-out sums after 213,898,640 accepted updates at τ = 10,000. Clock 41 first reached 90% held-out accuracy after 679 updates at τ = 0.0679. Its three-times-90% stop came after 2,030 updates, with 1,006/1,009 correct. Clock 10 used 40 training sums and clock 41 used 672.
+
+![Recorded update counts on the measured clocks at richness 100 and 1,000](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/8ad63086dcfd4678b34782c6bbbb05195e7b493c/results/modulus-comparison/phase-coverage/clock-high-richness-updates.png)
+
+[Compare clocks 10 and 41 at γ = 1,000](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=10&richness-right=41&richness-gamma=1000#clock-richness-comparison) · [All measured checkpoint budgets at this revision](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/8ad63086dcfd4678b34782c6bbbb05195e7b493c/results/modulus-comparison/phase-coverage/README.md#how-many-updates-are-in-each-high-richness-observation-window)
+
 #### A longer modulo-10 example across three seeds
 
 At γ = 20 and 40% training, we tested whether the seed-0 result carried over to two more seeds and a five-times-longer training window. Each seed assigns 40 ordered pairs to training and 60 to evaluation, and also determines the initial weights. Each eligible continuation starts from its own exact τ = 10,000 weights. One additional correct held-out answer is 1/60, or about 1.67 percentage points. All three models fit all 40 training additions and missed all 60 held-out additions at both τ = 10,000 and τ = 50,000. Within each seed, every held-out prediction was identical at the two endpoints. For seed 0, 8,744 of 15,360 stored weight values changed. Replaying its 600 held-out scores in higher precision gave a largest absolute change of 5.47e-07. [Per-seed report and raw checkpoints](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/09859dcf75d58058a2712f4d45844fdf3577c043/results/modulus-comparison/very-high-richness/longer-seed-examples/REPORT.md) · [Look up an addition for any of the three seeds](https://michellejdong.github.io/grokking-mean-field-tutorial/results/#clock-seed-examples)
