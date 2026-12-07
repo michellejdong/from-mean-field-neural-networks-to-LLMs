@@ -106,6 +106,13 @@ def build():
     fig.savefig(ROOT / "clock43-examples.png", dpi=155, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     summary = dict(p=p, train=train_count, held=len(held), split_sha256=digest, models=models, changes=changes)
+    if 100 in predictions:
+        at50 = predictions[50] == correct
+        at100 = predictions[100] == correct
+        summary["comparison_50_100"] = dict(only50=int((at50 & ~at100).sum()),
+                                            only100=int((~at50 & at100).sum()),
+                                            both=int((at50 & at100).sum()),
+                                            neither=int((~at50 & ~at100).sum()))
     (ROOT / "clock43-summary.json").write_text(json.dumps(summary, indent=2)+"\n")
     return {**summary, "examples": examples.tolist()}
 

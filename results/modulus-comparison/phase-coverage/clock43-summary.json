@@ -21,6 +21,14 @@
       "weights": "results/modulus-comparison/phase-coverage/runs/grok_p43_f0.4_g50.0_wd0.0_N512_s0_long_weights.npz"
     },
     {
+      "gamma": 100,
+      "end": 10000.0,
+      "steps": 2492312,
+      "correct": 894,
+      "path": "results/modulus-comparison/phase-coverage/runs/grok_p43_f0.4_g100.0_wd0.0_N512_s0_long.json",
+      "weights": "results/modulus-comparison/phase-coverage/runs/grok_p43_f0.4_g100.0_wd0.0_N512_s0_long_weights.npz"
+    },
+    {
       "gamma": 1000,
       "end": 0.21612499999999252,
       "steps": 2129,
@@ -40,6 +48,15 @@
       ]
     },
     {
+      "gamma": 100,
+      "counts": [
+        541,
+        353,
+        24,
+        191
+      ]
+    },
+    {
       "gamma": 1000,
       "counts": [
         565,
@@ -48,5 +65,11 @@
         0
       ]
     }
-  ]
+  ],
+  "comparison_50_100": {
+    "only50": 200,
+    "only100": 12,
+    "both": 882,
+    "neither": 15
+  }
 }

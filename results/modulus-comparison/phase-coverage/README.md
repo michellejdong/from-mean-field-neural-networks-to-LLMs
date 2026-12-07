@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 271/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 87 previously empty cells. This release pairs 81 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 272/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 88 previously empty cells. This release pairs 82 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -132,9 +132,9 @@ These two richness levels crossed 90% on all ten clocks from 53 to 62. Each row 
 
 None of the 30 settings at γ = 0.4, 1.25, or 2 reached 90% for clocks 53–62. These other clocks reached the same target at one or more of those levels on their own seed-0 split.
 
-| Clock | γ | First 90% τ | Accepted updates at first 90% |
-| ---: | ---: | ---: | ---: |
-| 71 | 2 | 1,296.6 | 5,269 |
+| Clock | γ | First 90% τ | Accepted updates at first 90% | Saved trajectory |
+| ---: | ---: | ---: | ---: | --- |
+| 71 | 2 | 1,296.6 | 5,269 | [Inspect checkpoints](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=71&clock-gamma=2#modulus-run-panel) |
 
 ## The same held-out sum on clock 43
 
@@ -144,20 +144,24 @@ We can see where an accuracy difference comes from by comparing the same ordered
 | ---: | ---: | ---: | ---: |
 | 20 | 565/1,109 | 10,000 | 310,210 |
 | 50 | 1,082/1,109 | 55.03 | 5,903 |
+| 100 | 894/1,109 | 10,000 | 2,492,312 |
 | 1,000 | 1,109/1,109 | 0.21612 | 2,129 |
 
 | Compared with γ = 20 | Both correct | Only higher γ correct | Only γ = 20 correct | Both incorrect |
 | ---: | ---: | ---: | ---: | ---: |
 | γ = 50 | 564 | 518 | 1 | 26 |
+| γ = 100 | 541 | 353 | 24 | 191 |
 | γ = 1,000 | 565 | 544 | 0 | 0 |
 
 At γ = 50 the model got 518 pairs right that γ = 20 missed. It also missed one pair that γ = 20 got right. The net difference was 517 additional correct answers. That one reversal was 0 + 40. Its correct residue is 40.
 
-For that pair the models predicted 40, 20, 40, in order of richness γ = 20, 50, 1,000. The slider starts on this example and can show every other held-out pair.
+For that pair the models predicted 40, 20, 40, 40, in order of richness γ = 20, 50, 100, 1,000. The slider starts on this example and can show every other held-out pair.
 
 ![Correctness on the same held-out pairs and accuracy within each target residue](clock43-examples.png)
 
 Each upper bar partitions the same 1,109 ordered pairs. In the lower panel, each column contains the held-out pairs with one true sum. Its color is the fraction correctly classified within that column.
+
+At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted updates (τ = 10,000). Comparing its predictions with γ = 50, both models solved 882 pairs. Only γ = 50 solved 200, only γ = 100 solved 12, and both missed 15.
 
 [Interactive held-out examples](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock43-pair=0-40#clock43-pair-example) · [All predictions](clock43-heldout.csv) · [Counts and checkpoint paths](clock43-summary.json) · [Rebuild from weights](clock43_examples.py). The CSV is sorted by the two operands. Its first column records the zero-based position in the original held-out permutation.
 
@@ -187,7 +191,7 @@ Each upper bar partitions the same 1,109 ordered pairs. In the lower panel, each
 | 38 | 578 / 866 | 4/10 | — | 0 |
 | 41 | 672 / 1,009 | 4/10 | — | 0 |
 | 42 | 706 / 1,058 | 4/10 | — | 0 |
-| 43 | 740 / 1,109 | 9/10 | 50, 1000 | 0 |
+| 43 | 740 / 1,109 | 10/10 | 50, 1000 | 0 |
 | 47 | 884 / 1,325 | 10/10 | 50, 100, 1000 | 0 |
 | 48 | 922 / 1,382 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 53 | 1,124 / 1,685 | 10/10 | 20, 50, 100, 1000 | 0 |
