@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 254/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 70 previously empty cells. This release pairs 64 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 259/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 75 previously empty cells. This release pairs 69 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -142,7 +142,7 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 41 | 672 / 1,009 | 4/10 | — | 0 |
 | 42 | 706 / 1,058 | 4/10 | — | 0 |
 | 43 | 740 / 1,109 | 4/10 | — | 0 |
-| 47 | 884 / 1,325 | 4/10 | — | 0 |
+| 47 | 884 / 1,325 | 9/10 | 50, 100, 1000 | 0 |
 | 48 | 922 / 1,382 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 53 | 1,124 / 1,685 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 54 | 1,166 / 1,750 | 10/10 | 10, 20, 50, 100, 1000 | 0 |
