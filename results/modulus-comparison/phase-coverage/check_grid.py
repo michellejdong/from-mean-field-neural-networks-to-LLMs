@@ -21,6 +21,20 @@ def check_run(row):
     settings = (cfg["p"], cfg["gamma"], cfg["seed"], cfg["frac"], cfg["N"], cfg["wd"])
     if settings != (int(row["p"]), float(row["gamma"]), 0, .4, 512, 0):
         raise ValueError(f"Unexpected source settings in {obj}")
+    if not cfg.get("finished"):
+        raise ValueError(f"Published history is still in progress at {obj}")
+    reason = row["native_stop_reason"]
+    saved_reason = cfg.get("stop_reason")
+    if saved_reason and reason != saved_reason:
+        raise ValueError(f"Native stopping reason differs at {obj}")
+    if not saved_reason and reason == "time cutoff":
+        if not math.isclose(log["tau"][-1], cfg["tau_max"], rel_tol=0, abs_tol=1e-7):
+            raise ValueError(f"Archived run ended before its stated time cutoff at {obj}")
+    if not saved_reason and reason in {"three-times-90% stop", "wide-sweep post-crossing stop"}:
+        max_step = cfg["eta_max"] + 1e-8
+        if not any(a >= .9 and -1e-8 <= log["tau"][-1] - 3*t <= max_step
+                   for t, a in zip(log["tau"], log["acc_te"])):
+            raise ValueError(f"No saved crossing supports the archived stopping time at {obj}")
     window = [i for i, t in enumerate(log["tau"]) if 0 < t <= 10000 + 1e-8]
     peak = max(window, key=log["acc_te"].__getitem__, default=None)
     train = next((i for i in window if log["acc_tr"][i] >= .9), None)

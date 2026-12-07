@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 266/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 82 previously empty cells. This release pairs 76 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 270/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 86 previously empty cells. This release pairs 80 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -126,6 +126,7 @@ These two richness levels crossed 90% on all ten clocks from 53 to 62. Each row 
 | 48 | First reached 90% at τ = 97.13 after 4,228 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 48 and 47](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=48&richness-right=47#clock-richness-comparison) |
 | 47 | Peaked at 1,065/1,325 (80.4%) through τ = 10,000 | First reached 90% at τ = 5.432 after 679 updates | [Clocks 47 and 48](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=47&richness-right=48#clock-richness-comparison) |
 | 71 | First reached 90% at τ = 19.24 after 962 updates | First reached 90% at τ = 4.84 after 605 updates | [Clocks 71 and 62](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=71&richness-right=62#clock-richness-comparison) |
+| 43 | Awaiting a matched run | First reached 90% at τ = 18.34 after 2,234 updates | [Clocks 43 and 47](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=43&richness-right=47#clock-richness-comparison) |
 
 ### Crossings at γ ≤ 2
 
@@ -161,7 +162,7 @@ None of the 30 settings at γ = 0.4, 1.25, or 2 reached 90% for clocks 53–62. 
 | 38 | 578 / 866 | 4/10 | — | 0 |
 | 41 | 672 / 1,009 | 4/10 | — | 0 |
 | 42 | 706 / 1,058 | 4/10 | — | 0 |
-| 43 | 740 / 1,109 | 4/10 | — | 0 |
+| 43 | 740 / 1,109 | 8/10 | 50, 1000 | 0 |
 | 47 | 884 / 1,325 | 10/10 | 50, 100, 1000 | 0 |
 | 48 | 922 / 1,382 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 53 | 1,124 / 1,685 | 10/10 | 20, 50, 100, 1000 | 0 |
@@ -185,7 +186,7 @@ Each richness listed above reached the target after an update by the common dead
 
 ## Data and reproduction
 
-- [All 410 settings](clock-grid.csv) lists measured and missing cells, comparable peaks and crossing times, accepted updates, and the native endpoint. Old follow-up curves extending beyond τ = 10,000 are clipped for this comparison only.
+- [All 410 settings](clock-grid.csv) lists measured and missing cells, comparable peaks and crossing times, accepted updates, and the native endpoint. Old follow-up curves extending beyond τ = 10,000 are clipped for this comparison only. A blank native stopping reason means the source supplied no verified label. The recorded final time and the measured crossing status are still available.
 - [Verified pairs](manifest.csv) records per-file SHA-256 hashes and source paths. A blank source revision for a fresh run means the file lives in this results commit. Archived rows pin the exact source revision. [Fresh histories and final weights](runs/)
 - [Recheck the grid](check_grid.py) with `python check_grid.py` in a full research clone containing the referenced study commits. It reconstructs all reported peaks, crossings, cutoffs, and native endpoints.
 - [Rebuild the figures](plot.py) with `python plot.py` in this directory. [Check an individual pair](verify.py) with `python verify.py HISTORY.json WEIGHTS.npz --trainer-root /path/to/trainer`.
