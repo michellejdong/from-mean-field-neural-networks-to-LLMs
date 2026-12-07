@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 73/100 cells across all ten richness levels at p = 53–62, and 221/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 37 previously empty cells. This release pairs 34 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 85/100 cells across all ten richness levels at p = 53–62, and 233/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 49 previously empty cells. This release pairs 43 freshly trained settings and 6 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -17,9 +17,9 @@ Gray marks a cell with no measurement after initialization. A hatched cell ended
 | 5 | 10/10 | 7 | 3 | 0 | 0 |
 | 10 | 10/10 | 9 | 1 | 0 | 0 |
 | 20 | 10/10 | 10 | 0 | 0 | 0 |
-| 50 | 1/10 | 1 | 0 | 0 | 0 |
-| 100 | 1/10 | 1 | 0 | 0 | 0 |
-| 1000 | 1/10 | 1 | 0 | 0 | 0 |
+| 50 | 5/10 | 5 | 0 | 0 | 0 |
+| 100 | 5/10 | 5 | 0 | 0 | 0 |
+| 1000 | 5/10 | 5 | 0 | 0 | 0 |
 
 For γ = 1.25, clocks 55, 56, 57, and 58 fit every training sum. At τ = 10,000 they solved 33/1,815, 56/1,882, 33/1,949, and 36/2,018 held-out additions, respectively. Modulo 53 at γ = 20 solved all 1,685 held-out sums by its native endpoint τ ≈ 97.28.
 
@@ -47,6 +47,9 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 53 | 0.4 | 29/1685 | 21/1685 | 817.2 | — | 15/1685 | 1e+04 | 25,001 |
 | 53 | 2 | 29/1685 | 58/1685 | 4,106 | — | 57/1685 | 1e+04 | 27,282 |
 | 53 | 20 | 29/1685 | 1685/1685 | 97.13 | 32.42 | 1685/1685 | 97.28 | 4,233 |
+| 53 | 50 | 29/1685 | 1685/1685 | 6.856 | 4.568 | 1685/1685 | 13.71 | 1,714 |
+| 53 | 100 | 29/1685 | 1685/1685 | 2.42 | 1.704 | 1685/1685 | 5.116 | 1,279 |
+| 53 | 1000 | 29/1685 | 1685/1685 | 0.1282 | 0.1078 | 1685/1685 | 0.3236 | 1,618 |
 | 54 | 0.4 | 35/1750 | 24/1750 | 1,542 | — | 21/1750 | 1e+04 | 25,001 |
 | 54 | 2 | 35/1750 | 89/1750 | 6,510 | — | 83/1750 | 1e+04 | 27,282 |
 | 55 | 0.4 | 36/1815 | 20/1815 | 2,592 | — | 14/1815 | 1e+04 | 25,001 |
@@ -54,11 +57,17 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 55 | 2 | 36/1815 | 91/1815 | 4,881 | — | 88/1815 | 1e+04 | 27,235 |
 | 55 | 4 | 36/1815 | 615/1815 | 1,539 | — | 540/1815 | 1e+04 | 76,781 |
 | 55 | 20 | 36/1815 | 1815/1815 | 48.58 | 20.4 | 1815/1815 | 61.2 | 2,848 |
+| 55 | 50 | 36/1815 | 1815/1815 | 6.104 | 4.064 | 1815/1815 | 12.2 | 1,525 |
+| 55 | 100 | 36/1815 | 1815/1815 | 2.284 | 2.032 | 1815/1815 | 6.1 | 1,525 |
+| 55 | 1000 | 36/1815 | 1815/1815 | 0.1142 | 0.1078 | 1815/1815 | 0.3236 | 1,618 |
 | 56 | 0.4 | 32/1882 | 29/1882 | 9,750 | — | 29/1882 | 1e+04 | 25,001 |
 | 56 | 1.25 | 32/1882 | 57/1882 | 5,214 | — | 56/1882 | 1e+04 | 25,401 |
 | 56 | 2 | 32/1882 | 163/1882 | 2,906 | — | 156/1882 | 1e+04 | 27,235 |
 | 56 | 4 | 32/1882 | 747/1882 | 1,539 | — | 667/1882 | 1e+04 | 76,781 |
 | 56 | 20 | 32/1882 | 1880/1882 | 51.48 | 22.92 | 1880/1882 | 68.78 | 3,151 |
+| 56 | 50 | 32/1882 | 1882/1882 | 6.472 | 4.312 | 1882/1882 | 12.94 | 1,618 |
+| 56 | 100 | 32/1882 | 1882/1882 | 2.032 | 1.808 | 1882/1882 | 5.428 | 1,357 |
+| 56 | 1000 | 32/1882 | 1882/1882 | 0.1142 | 0.1016 | 1882/1882 | 0.305 | 1,525 |
 | 57 | 0.4 | 29/1949 | 26/1949 | 6,150 | — | 24/1949 | 1e+04 | 25,001 |
 | 57 | 1.25 | 29/1949 | 37/1949 | 1,165 | — | 33/1949 | 1e+04 | 25,401 |
 | 57 | 2 | 29/1949 | 139/1949 | 8,683 | — | 136/1949 | 1e+04 | 27,282 |
@@ -72,6 +81,9 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 59 | 0.4 | 36/2089 | 25/2089 | 3,662 | — | 19/2089 | 1e+04 | 25,001 |
 | 59 | 2 | 36/2089 | 240/2089 | 9,198 | — | 233/2089 | 1e+04 | 27,235 |
 | 59 | 20 | 36/2089 | 2089/2089 | 40.85 | 20.4 | 2089/2089 | 61.2 | 2,848 |
+| 59 | 50 | 36/2089 | 2089/2089 | 6.104 | 4.568 | 2089/2089 | 13.71 | 1,714 |
+| 59 | 100 | 36/2089 | 2089/2089 | 2.284 | 1.916 | 2089/2089 | 5.752 | 1,438 |
+| 59 | 1000 | 36/2089 | 2089/2089 | 0.121 | 0.1016 | 2089/2089 | 0.305 | 1,525 |
 | 60 | 0.4 | 38/2160 | 24/2160 | 2,908 | — | 17/2160 | 1e+04 | 25,001 |
 | 60 | 2 | 38/2160 | 418/2160 | 9,743 | — | 413/2160 | 1e+04 | 27,282 |
 | 60 | 20 | 38/2160 | 2160/2160 | 32.42 | 18.16 | 2160/2160 | 54.5 | 2,580 |
@@ -111,13 +123,13 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 43 | 740 / 1,109 | 4/10 | — | 0 |
 | 47 | 884 / 1,325 | 4/10 | — | 0 |
 | 48 | 922 / 1,382 | 4/10 | — | 0 |
-| 53 | 1,124 / 1,685 | 7/10 | 20 | 0 |
+| 53 | 1,124 / 1,685 | 10/10 | 20, 50, 100, 1000 | 0 |
 | 54 | 1,166 / 1,750 | 10/10 | 10, 20, 50, 100, 1000 | 0 |
-| 55 | 1,210 / 1,815 | 7/10 | 5, 10, 20 | 0 |
-| 56 | 1,254 / 1,882 | 7/10 | 10, 20 | 0 |
+| 55 | 1,210 / 1,815 | 10/10 | 5, 10, 20, 50, 100, 1000 | 0 |
+| 56 | 1,254 / 1,882 | 10/10 | 10, 20, 50, 100, 1000 | 0 |
 | 57 | 1,300 / 1,949 | 7/10 | 5, 10, 20 | 0 |
 | 58 | 1,346 / 2,018 | 7/10 | 5, 10, 20 | 0 |
-| 59 | 1,392 / 2,089 | 7/10 | 4, 5, 10, 20 | 0 |
+| 59 | 1,392 / 2,089 | 10/10 | 4, 5, 10, 20, 50, 100, 1000 | 0 |
 | 60 | 1,440 / 2,160 | 7/10 | 4, 5, 10, 20 | 0 |
 | 61 | 1,488 / 2,233 | 7/10 | 4, 5, 10, 20 | 0 |
 | 62 | 1,538 / 2,306 | 7/10 | 4, 5, 10, 20 | 0 |
@@ -134,5 +146,6 @@ Each richness listed above reached the target after an update by the common dead
 
 - [All 410 settings](clock-grid.csv) lists measured and missing cells, comparable peaks and crossing times, accepted updates, and the native endpoint. Old follow-up curves extending beyond τ = 10,000 are clipped for this comparison only.
 - [Verified pairs](manifest.csv) records per-file SHA-256 hashes and source paths. A blank source revision for a fresh run means the file lives in this results commit. Archived rows pin the exact source revision. [Fresh histories and final weights](runs/)
-- [Rebuild the figure](plot.py) with `python plot.py` in this directory. [Check an individual pair](verify.py) with `python verify.py HISTORY.json WEIGHTS.npz --trainer-root /path/to/trainer`.
+- [Recheck the grid](check_grid.py) with `python check_grid.py` in a full research clone containing the referenced study commits. It reconstructs all reported peaks, crossings, cutoffs, and native endpoints.
+- [Rebuild the figures](plot.py) with `python plot.py` in this directory. [Check an individual pair](verify.py) with `python verify.py HISTORY.json WEIGHTS.npz --trainer-root /path/to/trainer`.
 - [Trainer revision](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/tree/fa72967c8fbbb7a82ee14c274be80b7ffd994e99) and [observation patch](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/c3de24c5a85acba42cf1f5054c47afc25c13a17a/results/high-richness-wide-sweep/rollback-observations.patch). Apply the patch to that checkout. A fresh example uses `python scripts/run_grokking_long.py --p 55 --frac 0.4 --gamma 4 --seed 0 --N 512 --wd 0 --tau_max 10000 --no_stop --stop_factor 3 --save_every_s 120`. The modulo-59 γ = 2 comparison uses the independent [boundary-map reproduction](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/tree/aca46491cc25962343b3705c0733fe212ed9e371/reproductions/pr3), which used the same training arithmetic and stopping rule.
