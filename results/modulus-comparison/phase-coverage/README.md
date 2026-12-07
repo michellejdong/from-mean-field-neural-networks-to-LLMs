@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **43/60 priority cells, 56/100 cells across all ten richness levels at p = 53–62, and 204/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 20 previously empty cells. This release pairs 17 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **51/60 priority cells, 64/100 cells across all ten richness levels at p = 53–62, and 212/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 28 previously empty cells. This release pairs 25 freshly trained settings and 3 archived settings with their saved weights. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -10,13 +10,13 @@ Gray marks a cell with no measurement after initialization. A hatched cell ended
 
 | γ | Saved / 10 | Reached 90% | Below through τ = 10,000 | Short, no crossing | Initialization only |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.4 | 5/10 | 0 | 5 | 0 | 0 |
+| 0.4 | 7/10 | 0 | 7 | 0 | 0 |
 | 1.25 | 10/10 | 0 | 10 | 0 | 0 |
-| 2 | 5/10 | 0 | 5 | 0 | 0 |
-| 4 | 6/10 | 4 | 2 | 0 | 0 |
+| 2 | 6/10 | 0 | 6 | 0 | 0 |
+| 4 | 9/10 | 4 | 5 | 0 | 0 |
 | 5 | 10/10 | 7 | 3 | 0 | 0 |
 | 10 | 10/10 | 9 | 1 | 0 | 0 |
-| 20 | 7/10 | 7 | 0 | 0 | 0 |
+| 20 | 9/10 | 9 | 0 | 0 | 0 |
 | 50 | 1/10 | 1 | 0 | 0 | 0 |
 | 100 | 1/10 | 1 | 0 | 0 | 0 |
 | 1000 | 1/10 | 1 | 0 | 0 | 0 |
@@ -50,18 +50,26 @@ The paired initialization cancels exactly in real arithmetic. Ties and rounding 
 | 55 | 0.4 | 36/1815 | 20/1815 | 2,592 | — | 14/1815 | 1e+04 | 25,001 |
 | 55 | 1.25 | 36/1815 | 33/1815 | 1,100 | — | 33/1815 | 1e+04 | 25,401 |
 | 55 | 2 | 36/1815 | 91/1815 | 4,881 | — | 88/1815 | 1e+04 | 27,235 |
+| 55 | 4 | 36/1815 | 615/1815 | 1,539 | — | 540/1815 | 1e+04 | 76,781 |
 | 55 | 20 | 36/1815 | 1815/1815 | 48.58 | 20.4 | 1815/1815 | 61.2 | 2,848 |
 | 56 | 0.4 | 32/1882 | 29/1882 | 9,750 | — | 29/1882 | 1e+04 | 25,001 |
 | 56 | 1.25 | 32/1882 | 57/1882 | 5,214 | — | 56/1882 | 1e+04 | 25,401 |
 | 56 | 2 | 32/1882 | 163/1882 | 2,906 | — | 156/1882 | 1e+04 | 27,235 |
+| 56 | 4 | 32/1882 | 747/1882 | 1,539 | — | 667/1882 | 1e+04 | 76,781 |
 | 56 | 20 | 32/1882 | 1880/1882 | 51.48 | 22.92 | 1880/1882 | 68.78 | 3,151 |
+| 57 | 0.4 | 29/1949 | 26/1949 | 6,150 | — | 24/1949 | 1e+04 | 25,001 |
 | 57 | 1.25 | 29/1949 | 37/1949 | 1,165 | — | 33/1949 | 1e+04 | 25,401 |
+| 57 | 2 | 29/1949 | 139/1949 | 8,683 | — | 136/1949 | 1e+04 | 27,282 |
+| 57 | 4 | 29/1949 | 819/1949 | 1,539 | — | 662/1949 | 1e+04 | 78,909 |
 | 57 | 20 | 29/1949 | 1948/1949 | 57.8 | 24.28 | 1948/1949 | 72.85 | 3,314 |
+| 58 | 0.4 | 40/2018 | 23/2018 | 3,457 | — | 14/2018 | 1e+04 | 25,001 |
 | 58 | 1.25 | 40/2018 | 42/2018 | 1,744 | — | 36/2018 | 1e+04 | 25,401 |
 | 58 | 20 | 40/2018 | 2018/2018 | 36.4 | 20.4 | 2018/2018 | 61.2 | 2,848 |
 | 59 | 0.4 | 36/2089 | 25/2089 | 3,662 | — | 19/2089 | 1e+04 | 25,001 |
 | 59 | 2 | 36/2089 | 240/2089 | 9,198 | — | 233/2089 | 1e+04 | 27,235 |
 | 59 | 20 | 36/2089 | 2089/2089 | 40.85 | 20.4 | 2089/2089 | 61.2 | 2,848 |
+| 60 | 20 | 38/2160 | 2160/2160 | 32.42 | 18.16 | 2160/2160 | 54.5 | 2,580 |
+| 61 | 20 | 40/2233 | 2233/2233 | 34.36 | 17.14 | 2233/2233 | 51.43 | 2,457 |
 
 ## Data and reproduction
 
