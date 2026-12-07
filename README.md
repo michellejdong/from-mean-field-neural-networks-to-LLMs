@@ -228,6 +228,20 @@ At 80% and 90% training, all six archived two-map references at $\gamma=0.75,2,5
 
 ![Training and held-out loss for two, three, and four learned maps over the longer shared window](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/figures/loss.png)
 
+#### Three and four maps at high richness
+
+Does fitting every training sum imply the network learned the clock rule? Six runs share seed 0, modulo 59, and the same 3,133 training and 348 held-out ordered pairs. Three learned maps use two 224-unit hidden layers, and four maps use three 172-unit hidden layers. Each model fit all 3,133 training sums within 16,000 attempted updates.
+
+| Richness γ | Held-out correct, three maps | Held-out correct, four maps |
+| --- | --- | --- |
+| 100 | 348/348 | 2/348 |
+| 1,000 | 348/348 | 347/348 |
+| 10,000 | 348/348 | 348/348 |
+
+![Held-out accuracy and score loss across the six fixed-split runs](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/7fa021647785630689be347b4bd40c716c931ede/results/depth-pilot/high-richness-90-percent/held-out-trajectories.png)
+
+The horizontal axis counts the gradient updates retained after stability checks. Function time τ sums their step sizes. At γ = 10,000, the four-map network solved every held-out sum by τ ≈ 0.0003894. The three-map model’s last saved observation by that cutoff was step 605, with 2/348 correct. At 10,000 accepted updates, both scored 348/348. The [tutorial’s shared-cutoff slider](https://michellejdong.github.io/grokking-mean-field-tutorial/results/#high-richness-depth) shows both readings. The [threshold figure](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7fa021647785630689be347b4bd40c716c931ede/results/depth-pilot/high-richness-90-percent/milestone-times.png), [exact cutoffs](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7fa021647785630689be347b4bd40c716c931ede/results/depth-pilot/high-richness-90-percent/matched-windows.csv), and [full replay](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7fa021647785630689be347b4bd40c716c931ede/results/depth-pilot/high-richness-90-percent/replay-checks.csv) give the times and verification for this seed.
+
 ### Disposition-world leakage
 
 The toy task gives each domain a separate skill term and all domains a shared disposition direction. Fine-tuning flips the disposition labels on domain 1. At domain distance $r=6$, measured leakage was 0.60 at $\gamma=0.01$, matching the frozen-kernel prediction to the table's precision. At $\gamma=3$, the measured value was 0.05 and the prediction was 0.13. The report gives the seed variation, restore conditions, and width checks. [Part A results](docs/results_A.md)
@@ -270,6 +284,7 @@ The four additional modulo-23 attention runs use 256 heads and the same 70% trai
 | Two, three, and four learned maps at 40–70% training | [Matched-depth report](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/fd42bdc0b3ecc9438ccd597ee72ba7cae78bd73c/results/depth-pilot/matched-depth/REPORT.md) |
 | Depth at 80% and 90% training | [Report and reversed-pair check](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/REPORT.md) |
 | Longer depth comparison at 90% and $\gamma=5$ | [Report and continuation checks](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/manifest.csv) |
+| Three and four maps at 90% training and γ = 100, 1,000, 10,000 | [Six-run report and figures](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7fa021647785630689be347b4bd40c716c931ede/results/depth-pilot/high-richness-90-percent/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7fa021647785630689be347b4bd40c716c931ede/results/depth-pilot/high-richness-90-percent/manifest.csv) · [Review](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/29) |
 | Fine-tuning spillover at wider topic separations | [Complete two-layer and attention sweeps with per-topic results](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/37d79001de9aec8844b3edf15e6d3f438eba1ea0/results/spillover-distance-extension/REPORT.md) · [Review](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/pull/22) |
 | Additional attention-head generalization runs | [Report and curves](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/b0a1f96f5e195297bf30fd747eac771055952a91/results/tf_B/richness-followups/REPORT.md) · [Manifest](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/b0a1f96f5e195297bf30fd747eac771055952a91/results/tf_B/richness-followups/manifest.csv) |
 
