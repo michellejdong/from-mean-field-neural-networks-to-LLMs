@@ -37,6 +37,14 @@ The matched-depth extension adds four learned maps with three 172-unit square hi
 
 The [80% and 90% training comparison](results/depth-pilot/high-fraction/REPORT.md) adds twelve three- and four-map runs at γ = 0.75, 2, and 5. It includes matched training and held-out accuracy and loss, post-fit milestones, and the reversed-pair diagnostic.
 
+### Can deeper networks learn the rule at high richness?
+
+Six runs compare three and four learned weight maps at 90% training on the same modulo-59 split and seed. We vary richness γ across 100, 1,000, and 10,000 and ask when fitting the 3,133 training sums also gives correct answers on 348 unseen sums. All six fit every training sum. Three maps finished at 348/348 in every setting. Four maps finished at 2/348, 347/348, and 348/348, respectively.
+
+![Held-out accuracy and loss for three and four maps at three richness values](results/depth-pilot/high-richness-90-percent/held-out-trajectories.png)
+
+**How to read the comparison.** Accepted updates count gradient steps kept after stability checks. Function time τ adds their step sizes. Every run used 16,000 attempts, including rejected work. At γ = 10,000 the four-map network solved all 348 held-out sums within a function-time window in which the three-map network had solved 2. At 10,000 accepted updates, both solved all 348. The [study report](results/depth-pilot/high-richness-90-percent/REPORT.md) gives the setup, both budget comparisons, threshold plot, and reproduction commands. The [run manifest](results/depth-pilot/high-richness-90-percent/manifest.csv) and [replay table](results/depth-pilot/high-richness-90-percent/replay-checks.csv) link the summary to the six histories.
+
 ## Core equations
 
 The short version, as plain text:
