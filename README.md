@@ -246,6 +246,14 @@ At γ = 2, clocks 58, 71, and 72 first reached 90% training accuracy at τ = 2.6
 
 On clock 72 the model solved all 2,074 training sums at update 452, then 1,591 at update 479, and all 2,074 again at update 508. [Inspect the middle checkpoint](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=72&clock-gamma=2&clock-update=479#modulus-run-panel) · [Compare clocks 58 and 72](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=58&richness-right=72&richness-gamma=2#clock-richness-comparison) · [Reproduce the first 508 updates](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/e016fcc09bdea1b86b38bdb6ce6ebe5f15463527/results/modulus-comparison/phase-coverage/replay_clock72.py)
 
+##### How the accuracy ranking changes between two saved updates
+
+At γ = 1,000, clock 42 went from 86/1,058 correct held-out sums at update 479 to 1,054/1,058 at update 962. Clock 43 went from 64/1,109 to 1,103/1,109 over those same updates. These are the same held-out pairs within each clock. Of the four richness settings, γ = 1,000 ranked last on both clocks at update 479 and first at update 962.
+
+![Accuracy on the two clocks at the same accepted updates](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/f6ab659438be320eb7307057fc5ae2cdbd5c1a18/results/modulus-comparison/phase-coverage/clock-42-43-update-counts.png)
+
+[Start at update 479](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=479#clock-richness-comparison) · [Move to update 962](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=962#clock-richness-comparison) · [Replay the eight models](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f6ab659438be320eb7307057fc5ae2cdbd5c1a18/results/modulus-comparison/phase-coverage/replay_update_comparison.py)
+
 #### Two composite clocks at very high richness
 
 All eight runs finished. Both clocks used a 40% training split, width 512, and seed 0. On modulo 10, γ = 20, 50, 100, and 1,000 each fit all 40 training pairs and missed all 60 held-out pairs at τ = 10,000. Reaching that cutoff took 470,705 accepted updates at γ = 20 and 213,898,640 at γ = 1,000, a factor of 454.4. The corresponding held-out score losses were 0.7545 and 0.9720. [Update counts and score losses](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/09859dcf75d58058a2712f4d45844fdf3577c043/results/modulus-comparison/very-high-richness/manifest.csv)
