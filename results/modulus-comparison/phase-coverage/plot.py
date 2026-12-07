@@ -325,3 +325,51 @@ if budget_rows:
 if (root / "clock75-matched-updates.csv").is_file():
     from replay_clock75 import plot_clock75
     plot_clock75(root / "runs", root)
+
+if (root / "clock38-update-attempts.csv").is_file():
+    from replay_clock38 import plot_attempts
+    plot_attempts(root / "clock38-update-attempts.csv")
+
+
+def plot_clock_outcomes(complete_rows, destination):
+    """Count each clock once at each richness, retaining short observation windows."""
+    from collections import Counter
+
+    clocks = sorted({int(row['p']) for row in complete_rows})
+    richness = sorted({float(row['gamma']) for row in complete_rows})
+    keys = {(int(row['p']), float(row['gamma']), int(row['seed'])) for row in complete_rows}
+    assert len(keys) == len(complete_rows) and keys == {(p, g, 0) for g in richness for p in clocks}
+    counts = Counter((float(row['gamma']), row['status']) for row in complete_rows)
+    categories = [
+        ('reached 90%', 'Reached 90%', '#176b6c', 'white'),
+        ('below through cutoff', 'Below through τ = 10,000', '#dfbd8f', '#302419'),
+        ('short without crossing', 'Short window, no crossing', '#b6a5c9', '#302739'),
+        ('initialization only', 'Initialization only', '#e2e5e7', '#253139'),
+    ]
+    fig, ax = plt.subplots(figsize=(9.4, 5.7), layout='constrained')
+    baseline = np.zeros(len(richness), dtype=int)
+    y = np.arange(len(richness))
+    for state, label, color, ink in categories:
+        values = np.array([counts[g, state] for g in richness])
+        ax.barh(y, values, left=baseline, label=label, color=color, edgecolor='white', linewidth=.8)
+        for level, (left, width) in enumerate(zip(baseline, values)):
+            if width:
+                ax.text(left+width/2, level, str(width), ha='center', va='center', fontsize=9, color=ink)
+        baseline += values
+    assert np.all(baseline == len(clocks))
+    interval = 5 if len(clocks) <= 25 else 10
+    ticks = [tick for tick in range(0, len(clocks), interval) if len(clocks) - tick >= 3] + [len(clocks)]
+    ax.set(yticks=y, yticklabels=[f'{g:,g}' for g in richness], ylabel='Richness γ',
+           xlim=(0, len(clocks)), xticks=ticks, xlabel=f'Clock sizes out of {len(clocks)}')
+    ax.invert_yaxis()
+    ax.spines[['top', 'right', 'left']].set_visible(False)
+    ax.tick_params(axis='y', length=0)
+    ax.legend(loc='upper center', bbox_to_anchor=(.5, -.12), ncol=2, frameon=False)
+    fig.suptitle('How many clocks reached 90% on unseen sums?', fontsize=15, fontweight='bold')
+    ax.set_title('Seed 0, 40% training. Each clock counts once per row through τ = 10,000.', loc='left', fontsize=10)
+    fig.savefig(destination, dpi=150, bbox_inches='tight', facecolor='white')
+    plt.close(fig)
+
+
+if len(rows) == 410 and all(row['status'] != 'missing' for row in rows):
+    plot_clock_outcomes(rows, root / 'clock-outcomes-by-richness.png')

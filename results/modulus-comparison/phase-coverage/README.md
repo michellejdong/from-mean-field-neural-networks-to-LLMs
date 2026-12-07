@@ -1,6 +1,6 @@
 # Which clocks generalize at 40% training?
 
-The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 309/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 125 previously empty cells. This release pairs 119 freshly trained settings and 8 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4, p = 75 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
+The diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 310/410 cells across the 41-clock diagram** at seed 0. We added or reconciled 126 previously empty cells. This release pairs 120 freshly trained settings and 8 archived settings with their saved weights. The earlier diagram already displayed p = 73 at γ = 4, p = 75 at γ = 4. Rechecking those files contributes to the archive count and preserves the original number of measured cells for those settings. Each setting is one choice of clock size and richness on one fixed split.
 
 ![Seed-zero grid of maximum observed held-out accuracy at each clock size and richness](clock-phase.png)
 
@@ -192,7 +192,7 @@ Each point below uses the last saved observation at or before the common deadlin
 | Clock | γ = 100 | γ = 1,000 |
 | ---: | --- | --- |
 | 10 | [0/60 correct after 5,959,015 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=10&clock-gamma=100&clock-update=5959015#modulus-run-panel) · below through cutoff | [0/60 correct after 213,898,640 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=10&clock-gamma=1000&clock-update=213898640#modulus-run-panel) · below through cutoff |
-| 38 | Awaiting a matched run | [861/866 correct after 2,232 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=38&clock-gamma=1000&clock-update=2232#modulus-run-panel) · reached 90% |
+| 38 | [600/866 correct after 2,429,801 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=38&clock-gamma=100&clock-update=2429801#modulus-run-panel) · below through cutoff | [861/866 correct after 2,232 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=38&clock-gamma=1000&clock-update=2232#modulus-run-panel) · reached 90% |
 | 41 | [791/1,009 correct after 2,096,179 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=41&clock-gamma=100&clock-update=2096179#modulus-run-panel) · below through cutoff | [1,006/1,009 correct after 2,030 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=41&clock-gamma=1000&clock-update=2030#modulus-run-panel) · reached 90% |
 | 42 | [799/1,058 correct after 2,779,060 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=42&clock-gamma=100&clock-update=2779060#modulus-run-panel) · below through cutoff | [1,055/1,058 correct after 2,030 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=42&clock-gamma=1000&clock-update=2030#modulus-run-panel) · reached 90% |
 | 43 | [894/1,109 correct after 2,492,312 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=43&clock-gamma=100&clock-update=2492312#modulus-run-panel) · below through cutoff | [1,109/1,109 correct after 2,129 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?modulus-run=43&clock-gamma=1000&clock-update=2129#modulus-run-panel) · reached 90% |
@@ -216,6 +216,22 @@ Each point below uses the last saved observation at or before the common deadlin
 Rows with only an initial observation have zero accepted updates. Follow a count to inspect that exact saved checkpoint.
 
 </details>
+
+#### Where did the discarded updates go on clock 38?
+
+On clock 38 at γ = 1,000 the trainer made 2,546 update calls. It restored the starting weights after the first 85 calls, tried a smaller step for another 229 calls, and restored them again. The final trajectory retained 2,232 updates and solved 861/866 held-out sums.
+
+| Training stage | Calls in this stage | Total calls | Retained updates after the stage | Held-out correct |
+| --- | ---: | ---: | ---: | ---: |
+| First restoration | 85 | 85 | 0 | 20/866 |
+| Second restoration | 229 | 314 | 0 | 20/866 |
+| Terminal save | 2,232 | 2,546 | 2,232 | 861/866 |
+
+At each restoration the model again had its initial weights. Its score in those rows is the accuracy immediately after the restoration. The update label in the learning curve counts the steps that survived. I replayed the original trainer, counted every call to its update function, and compared the restored and final weights byte for byte.
+
+![Two returns to the starting weights and the subsequent 2,232 retained updates](clock38-update-attempts.png)
+
+[Step through all three stages](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock38-stage=1#clock38-update-attempts) · [Exact call counts](clock38-update-attempts.csv) · [Replay the case](replay_clock38.py).
 
 ### When did each model first reach 90% between saved checkpoints?
 
@@ -329,7 +345,7 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 | 31 | 384 / 577 | 4/10 | — | 0 |
 | 32 | 410 / 614 | 4/10 | — | 0 |
 | 37 | 548 / 821 | 4/10 | — | 0 |
-| 38 | 578 / 866 | 9/10 | 1000 | 0 |
+| 38 | 578 / 866 | 10/10 | 1000 | 0 |
 | 41 | 672 / 1,009 | 10/10 | 1000 | 0 |
 | 42 | 706 / 1,058 | 10/10 | 50, 1000 | 0 |
 | 43 | 740 / 1,109 | 10/10 | 50, 1000 | 0 |
@@ -355,6 +371,8 @@ At γ = 100, the final model solved 894/1,109 pairs after 2,492,312 accepted upd
 Each richness listed above reached the target after an update by the common deadline. Gaps between listed levels can be checked directly in the grid. A change from one clock to the next also changes the number of examples in the training and held-out sets.
 
 ## Data and reproduction
+
+I trained the fresh clock-size models on arm64 macOS with Python 3.12.7, NumPy 1.26.4, SciPy 1.13.1, and OpenBLAS 0.3.21 using its armv8 kernel and one BLAS thread. To match the thread settings, set `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, and `VECLIB_MAXIMUM_THREADS=1` before starting Python. The periodic save uses wall time, so its intermediate observations can land on different updates when a replay runs at a different speed. The manifest identifies the original source for each reused run.
 
 - [All 410 settings](clock-grid.csv) lists measured and missing cells, comparable peaks and crossing times, accepted updates, and the native endpoint. Old follow-up curves extending beyond τ = 10,000 are clipped for this comparison only. A blank native stopping reason means the source supplied no verified label. The recorded final time and the measured crossing status are still available.
 - [Verified pairs](manifest.csv) records per-file SHA-256 hashes and source paths. A blank source revision for a fresh run means the file lives in this results commit. Archived rows pin the exact source revision. [Fresh histories and final weights](runs/)
