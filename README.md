@@ -254,6 +254,14 @@ At γ = 1,000, clock 42 went from 86/1,058 correct held-out sums at update 479 t
 
 [Start at update 479](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=479#clock-richness-comparison) · [Move to update 962](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=962#clock-richness-comparison) · [Replay the eight models](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f6ab659438be320eb7307057fc5ae2cdbd5c1a18/results/modulus-comparison/phase-coverage/replay_update_comparison.py)
 
+##### How precisely can a saved checkpoint date a crossing?
+
+At γ = 2, clocks 72 and 73 first recorded 90% held-out accuracy at the same saved update, 4,413. I replayed the two original models and measured all 8,828 states, including both initializations. Clock 72 first crossed at update 4,376, with 2,801 of 3,110 held-out sums correct. Clock 73 first crossed at update 4,409, with 2,879 of 3,197 correct. Both models fell below 90% on the next update.
+
+![First held-out crossings at the resolution of a single accepted update](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/c735ecd66089abdf1b159c5557c1fa3262a5770b/results/modulus-comparison/phase-coverage/clock-72-73-resolution.png)
+
+[Step through clock 72’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4376#clock-crossing-resolution) · [Step through clock 73’s crossing](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4409#clock-crossing-resolution) · [Every reading](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/c735ecd66089abdf1b159c5557c1fa3262a5770b/results/modulus-comparison/phase-coverage/clock-72-73-updates.csv) · [Reproduction](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/c735ecd66089abdf1b159c5557c1fa3262a5770b/results/modulus-comparison/phase-coverage/replay_crossing_resolution.py)
+
 #### Two composite clocks at very high richness
 
 All eight runs finished. Both clocks used a 40% training split, width 512, and seed 0. On modulo 10, γ = 20, 50, 100, and 1,000 each fit all 40 training pairs and missed all 60 held-out pairs at τ = 10,000. Reaching that cutoff took 470,705 accepted updates at γ = 20 and 213,898,640 at γ = 1,000, a factor of 454.4. The corresponding held-out score losses were 0.7545 and 0.9720. [Update counts and score losses](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/09859dcf75d58058a2712f4d45844fdf3577c043/results/modulus-comparison/very-high-richness/manifest.csv)
