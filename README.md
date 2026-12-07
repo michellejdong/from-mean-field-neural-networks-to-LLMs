@@ -209,6 +209,25 @@ Does a run that learns the training sums also generalize around the same richnes
 
 At γ = 1.25, clocks 55–58 fit every training sum and finished with fewer than 3% of their held-out sums correct. At γ = 20, modulo 53 solved all 1,685 held-out additions by its native endpoint near τ = 97.28. The first column of accuracy in the full run table reports the paired initialization. The table’s peak and first crossing use post-update observations by default. Move the observation-time or accepted-update slider to compare the same budget across clocks. [Interactive diagram](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock-range=53-to-62#clock-size-phase-diagram) · [Pinned 60-cell comparison and definitions](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/177f5e260fb8af7db62faa67ed745f37fd06c865/results/modulus-comparison/phase-coverage/README.md) · [Latest coverage across all 41 clocks](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/results/clock-size-phase-coverage/results/modulus-comparison/phase-coverage/clock-grid.csv)
 
+##### Four more richness levels on the same ten clocks
+
+The four additional settings bring the neighboring-clock comparison to 100 measured cells. At γ = 10, modulo 53 was the only one of these ten clocks to stay below 90% held-out accuracy through τ = 10,000. Every clock crossed at γ = 50, 100, and 1,000.
+
+| Richness γ | Clocks reaching 90% | Moduli reaching 90% | Best held-out accuracy across clocks |
+| ---: | ---: | --- | ---: |
+| 10 | 9/10 | 54, 55, 56, 57, 58, 59, 60, 61, 62 | 83.9%–100.0% |
+| 50 | 10/10 | 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 | 100.0%–100.0% |
+| 100 | 10/10 | 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 | 100.0%–100.0% |
+| 1000 | 10/10 | 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 | 100.0%–100.0% |
+
+![Function time and accepted updates at the first observed 90% crossing on clocks 53–62](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/5b4bdffdfaa57143b28f704cd2e378e6373a3b73/results/modulus-comparison/phase-coverage/crossing-budgets.png)
+
+The same milestone can look different on the function-time and update-count scales. At γ = 50, the ten clocks took 508–605 accepted updates to reach 90%, at function times from 4.064 to 4.840. At γ = 1,000, the ten clocks took 479–539 updates, at function times from 0.0958 to 0.1078. Each dot is one clock on its seed-0 split. A median uses only runs with a recorded crossing.
+
+At γ = 20, modulo 47 peaked at 1,065 of 1,325 held-out sums (80.4%) in 466,161 updates through τ = 10,000. Modulo 48 first reached 90% at update 4,228 (τ = 97.125). At γ = 50 both clocks crossed, at updates 679 and 605, respectively. This comparison uses one split per clock.
+
+To inspect that pair, start with clocks 47 and 48. The two menus cover all 41 clock sizes. Select richness levels, then move the cutoff to see which crossings survive at a shared budget. The downloadable figure distinguishes a missing run, an initialization-only record, a short window, and a run that stayed below the target through the deadline. [Two-clock comparison](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=47&richness-right=48#clock-richness-comparison) · [Wider clock figure](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/5b4bdffdfaa57143b28f704cd2e378e6373a3b73/results/modulus-comparison/phase-coverage/clock-crossings.png) · [Pinned study, data, and definitions](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/5b4bdffdfaa57143b28f704cd2e378e6373a3b73/results/modulus-comparison/phase-coverage/README.md)
+
 #### Two composite clocks at very high richness
 
 All eight runs finished. Both clocks used a 40% training split, width 512, and seed 0. On modulo 10, γ = 20, 50, 100, and 1,000 each fit all 40 training pairs and missed all 60 held-out pairs at τ = 10,000. Reaching that cutoff took 470,705 accepted updates at γ = 20 and 213,898,640 at γ = 1,000, a factor of 454.4. The corresponding held-out score losses were 0.7545 and 0.9720. [Update counts and score losses](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/09859dcf75d58058a2712f4d45844fdf3577c043/results/modulus-comparison/very-high-richness/manifest.csv)
