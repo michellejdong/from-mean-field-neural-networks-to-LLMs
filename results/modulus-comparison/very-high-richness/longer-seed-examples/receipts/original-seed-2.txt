@@ -1,0 +1,67 @@
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:60: RuntimeWarning: overflow encountered in matmul
+  gA = S.T @ R
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:61: RuntimeWarning: overflow encountered in multiply
+  G = (R @ m.A.T) * (2.0 * H)
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:66: RuntimeWarning: overflow encountered in square
+  return 0.5 * float(np.sum((F - D.Ytr) ** 2)) / P
+  blow-up: restored tau=0, eta -> 0.010
+[g=20.0 f=0.4] tau=0.84 step=84 eta=0.010 tr=1.000 te=0.0 ipr=0.200 (0s)
+[g=20.0 f=0.4] tau=9.08 step=908 eta=0.010 tr=1.000 te=0.0 ipr=0.200 (0s)
+[g=20.0 f=0.4] tau=91.6 step=6787 eta=0.020 tr=1.000 te=0.0 ipr=0.201 (1s)
+  blow-up: restored tau=115, eta -> 0.012
+  blow-up: restored tau=140, eta -> 0.008
+  blow-up: restored tau=273, eta -> 0.009
+  blow-up: restored tau=454, eta -> 0.009
+  blow-up: restored tau=550, eta -> 0.007
+  blow-up: restored tau=686, eta -> 0.007
+  blow-up: restored tau=839, eta -> 0.008
+[g=20.0 f=0.4] tau=917 step=81776 eta=0.011 tr=1.000 te=0.0 ipr=0.201 (8s)
+  blow-up: restored tau=1e+03, eta -> 0.010
+  blow-up: restored tau=1.24e+03, eta -> 0.010
+  blow-up: restored tau=1.31e+03, eta -> 0.010
+  blow-up: restored tau=1.51e+03, eta -> 0.010
+  blow-up: restored tau=1.67e+03, eta -> 0.012
+  blow-up: restored tau=1.78e+03, eta -> 0.009
+  blow-up: restored tau=1.8e+03, eta -> 0.005
+  blow-up: restored tau=1.98e+03, eta -> 0.009
+  blow-up: restored tau=2.05e+03, eta -> 0.009
+  blow-up: restored tau=2.31e+03, eta -> 0.010
+  blow-up: restored tau=2.52e+03, eta -> 0.010
+  blow-up: restored tau=2.66e+03, eta -> 0.008
+  blow-up: restored tau=2.79e+03, eta -> 0.012
+  blow-up: restored tau=2.87e+03, eta -> 0.009
+  blow-up: restored tau=3.09e+03, eta -> 0.014
+  blow-up: restored tau=3.25e+03, eta -> 0.014
+  blow-up: restored tau=3.51e+03, eta -> 0.017
+  blow-up: restored tau=3.66e+03, eta -> 0.013
+  blow-up: restored tau=3.8e+03, eta -> 0.013
+  blow-up: restored tau=3.99e+03, eta -> 0.013
+  blow-up: restored tau=4.04e+03, eta -> 0.008
+  blow-up: restored tau=4.39e+03, eta -> 0.012
+  blow-up: restored tau=4.61e+03, eta -> 0.015
+  blow-up: restored tau=4.76e+03, eta -> 0.015
+  blow-up: restored tau=5.03e+03, eta -> 0.014
+  blow-up: restored tau=5.22e+03, eta -> 0.014
+  blow-up: restored tau=5.38e+03, eta -> 0.011
+  blow-up: restored tau=5.66e+03, eta -> 0.013
+  blow-up: restored tau=5.9e+03, eta -> 0.013
+  blow-up: restored tau=6.26e+03, eta -> 0.016
+  blow-up: restored tau=6.42e+03, eta -> 0.012
+  blow-up: restored tau=6.66e+03, eta -> 0.015
+  blow-up: restored tau=6.91e+03, eta -> 0.015
+  blow-up: restored tau=7.26e+03, eta -> 0.014
+  blow-up: restored tau=7.42e+03, eta -> 0.014
+  blow-up: restored tau=7.51e+03, eta -> 0.009
+  blow-up: restored tau=7.87e+03, eta -> 0.013
+  blow-up: restored tau=8.08e+03, eta -> 0.013
+  blow-up: restored tau=8.28e+03, eta -> 0.013
+  blow-up: restored tau=8.7e+03, eta -> 0.016
+  blow-up: restored tau=8.98e+03, eta -> 0.015
+  blow-up: restored tau=9.1e+03, eta -> 0.015
+[g=20.0 f=0.4] tau=9.17e+03 step=594307 eta=0.023 tr=1.000 te=0.0 ipr=0.201 (54s)
+  blow-up: restored tau=9.26e+03, eta -> 0.015
+  blow-up: restored tau=9.41e+03, eta -> 0.014
+  blow-up: restored tau=9.6e+03, eta -> 0.014
+  blow-up: restored tau=9.83e+03, eta -> 0.017
+done ../clock20-seed-study/jobs/seed-2/original/runs/grok_p10_f0.4_g20.0_wd0.0_N512_s2_long.json: tau=1e+04 te=0.0 (58s)
+grok_p10_f0.4_g20.0_wd0.0_N512_s2_long ended with exit 0
