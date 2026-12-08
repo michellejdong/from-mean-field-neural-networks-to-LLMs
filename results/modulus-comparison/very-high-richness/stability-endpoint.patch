@@ -1,0 +1,32 @@
+diff --git a/scripts/run_grokking_long.py b/scripts/run_grokking_long.py
+index d91b081..fa8ad80 100644
+--- a/scripts/run_grokking_long.py
++++ b/scripts/run_grokking_long.py
+@@ -152,10 +152,12 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+     os.makedirs(outdir, exist_ok=True)
+     fn = os.path.join(outdir, f"grok_p{p}_f{frac}_g{gamma}_wd{wd}_N{N}_s{seed}_long.json")
+
+-    def save(final=False):
++    def save(final=False, stability_endpoint=None):
+         """Write log + weights; called every `save_every_s` seconds so a stopped run can be resumed."""
+         cfg = dict(p=p, frac=frac, gamma=gamma, seed=seed, N=N, wd=wd, eta=log["eta"][0],
+                    eta_last=eta, eta_max=eta_max, tau_max=tau_max, resumed_from=resume, finished=final)
++        if stability_endpoint is not None:
++            cfg.update(eta_last=log["eta"][-1], stop_reason="stability limit", stability_endpoint=stability_endpoint)
+         record_json = json.dumps(dict(config=cfg, log=log, runtime_s=time.time() - t0), allow_nan=False)
+         weights = os.path.splitext(fn)[0] + "_weights.npz"
+         with open(weights + ".tmp", "wb") as stream:
+@@ -209,7 +211,12 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+                     del log[k][n_log_at_ck:]
+                 eta *= 0.5
+                 if tau + eta == tau or eta < 1e-14:
+-                    raise FloatingPointError("no stable step size found")
++                    # Preserve the restored checkpoint at the original stopping condition.
++                    record(s)
++                    fn = save(final=True, stability_endpoint=dict(tau=tau, step=s, failed_next_eta=eta))
++                    if not quiet:
++                        print(f"stability limit at tau={tau:.12g}, step={s}, saved {fn}", flush=True)
++                    return fn
+                 if not quiet:
+                     print(f"  blow-up: restored tau={tau:.3g}, eta -> {eta:.3f}", flush=True)
+                 continue
