@@ -43,3 +43,5 @@ Each new JSON under `runs/` contains `config` and a `log` object with paired arr
 The verifier checked the saved settings, initial step, finite values, ordered checkpoints, exact train and held-out counts, and coverage through τ = 10,000 for every run below the target. It reconstructed both partitions and the paired initialization, verified the first observations at step 0 and after one Euler update, and recomputed endpoint accuracies, losses, and Fourier IPR from the saved weights. The split digests use ordered, little-endian, unsigned 32-bit indices `a × p + b`. For each modulus, the two seed-0 rows share both split digests and the initial IPR.
 
 The [γ = 5 and 10 clock study](high-richness-coverage/REPORT.md) compares the recorded clock sizes and the new moduli 55–58 at the same planned cutoff.
+
+The [very-high-richness comparison](very-high-richness/REPORT.md) adds γ = 20, 50, 100, and 1,000 at modulo 10 and modulo 54.
