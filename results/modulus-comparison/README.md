@@ -2,6 +2,14 @@
 
 This is a matched comparison of the two-layer square-activation model across clock sizes. The primary sweep uses every integer from 5 through 15 and the larger primes 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, and 59. Each modulus has one seed-0 run at each richness, γ = 1.25 and 4.0. At γ = 4.0, moduli 5, 12, 23, and 59 also have runs at seeds 1 and 2. That gives 44 primary settings and eight additional seed checks. [Run report and charts](REPORT.md) · [Editable run table](RUNS.md) · [Full-precision manifest and checksums](manifest.csv)
 
+The [adjacent-pair extension](adjacent-pairs/REPORT.md) compares 23/24, 31/32, 37/38, and 41/42 using the same protocol.
+
+The [larger-neighbor extension](larger-neighbors/REPORT.md) compares 59/60, 61/62, 71/72, and 83/84 with recorded cutoff coverage and matched loss measurements.
+
+The [47/48 and 53/54 extension](midrange-neighbors/REPORT.md) adds γ = 5 and 10 alongside the earlier richness values.
+
+The [clock follow-up](clock-followups/REPORT.md) extends 71/72 to τ = 20,000 and compares the odd prime 73 with the odd composite 75.
+
 ## Protocol
 
 Each input is an ordered pair `(a, b)` with `0 ≤ a, b < p`, represented by two one-hot blocks. The label is `(a + b) mod p`. All runs use width 512, square activation, zero weight decay, and target training fraction α = 0.40. The trainer permutes all p² pairs with the requested seed and uses the first `round(0.40 × p²)` for training. The remaining pairs are held out. The same seed gives both richnesses the same ordered split and paired initialization at each p. Changing seed changes the split and initialization together. [Dataset code](../../mfsafety/tasks.py) · [Long-run trainer](../../scripts/run_grokking_long.py)
@@ -33,3 +41,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREAD
 Each new JSON under `runs/` contains `config` and a `log` object with paired arrays including `step`, `tau`, `acc_tr`, `acc_te`, and `ipr`. Its companion `_weights.npz` contains the final weights and an exact embedded copy of the JSON. The two reused histories and weights stay in `results/B_map/`. The manifest gives repository-relative paths, each file's SHA-256, and the reuse commit where applicable. Blank milestones indicate no recorded crossing.
 
 The verifier checked the saved settings, initial step, finite values, ordered checkpoints, exact train and held-out counts, and coverage through τ = 10,000 for every run below the target. It reconstructed both partitions and the paired initialization, verified the first observations at step 0 and after one Euler update, and recomputed endpoint accuracies, losses, and Fourier IPR from the saved weights. The split digests use ordered, little-endian, unsigned 32-bit indices `a × p + b`. For each modulus, the two seed-0 rows share both split digests and the initial IPR.
+
+The [γ = 5 and 10 clock study](high-richness-coverage/REPORT.md) compares the recorded clock sizes and the new moduli 55–58 at the same planned cutoff.
+
+The [very-high-richness comparison](very-high-richness/REPORT.md) adds γ = 20, 50, 100, and 1,000 at modulo 10 and modulo 54.
