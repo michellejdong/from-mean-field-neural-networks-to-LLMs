@@ -1,0 +1,7 @@
+seed,stage,offset_0,offset_1,offset_2,offset_3,offset_4,offset_5,offset_6,offset_7,offset_8,offset_9
+0,original,0,7,10,5,7,5,10,5,7,4
+0,long,0,7,10,5,7,5,10,5,7,4
+1,original,0,7,9,7,6,7,4,6,8,6
+1,long,0,7,9,7,6,7,4,6,8,6
+2,original,0,7,7,7,6,4,8,8,7,6
+2,long,0,7,7,7,6,4,8,8,7,6

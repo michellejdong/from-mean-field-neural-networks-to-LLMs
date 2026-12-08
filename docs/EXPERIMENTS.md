@@ -4,6 +4,8 @@ Exported from the project's living doc ("Tutorial & Q&A" tab), sections 3c–5, 
 
 ## Reading the archived runs
 
+The [supplemental boundary grid](../results/boundary-followups/REPORT.md) describes the five additional seed-0 runs, preserved phase histories, and the Long view alias.
+
 The raw files retain the measurements from the original experiments. In the original Part A trainer, the reported leakage uses the last logged fine-tuning step. For 422 of the 436 runs in the top-level spillover experiment directories, that observation precedes the configured endpoint. The neuron archives contain weights after one additional update beyond the configured step count. For the 416 runs with neuron archives, the largest absolute difference between a logged domain-score change and the change summed over neurons is 0.00166 or less.
 
 In these files, `ft.cap_err` is MSE against the aligned target, which includes both capability and disposition. The capability comparison in `results/capability_check.json` uses the residual after fitting the disposition coefficient. The original transformer fields `cap_pre` and `cap_post` likewise contain aligned-target MSE. New runs identify the projected metric in their config, log the exact endpoint, and use the finite-step frozen-kernel prediction. The archived baselines used continuous-time kernel flow. Both baselines omit weight decay, including for comparisons against networks trained with decay.
@@ -62,8 +64,8 @@ delays the 90% point ~90×; γ = 0.5 shows no grokking by τ = 10⁵.
   boundary). So it is a reliable *lead* signal. But it also rises in 12 runs that do not grok within their
   budget (all at α ≤ 0.5 or γ ≤ 0.75): on its own it gives [false alarms](DEFINITIONS.md#def-false-alarm) near the boundary.
 
-**Boundary map (`docs/results_map.md`, `figures/B_map.png`).** 128 of 140 grid cells were run, with α = 0.3–0.95, γ = 0.1–5, and a classification budget of τ = 10⁴. The twelve unmeasured cells combine α < 0.5 with γ < 0.5. Some map entries reuse longer trajectories.
-The boundary γ_min(α) falls steeply with data: > 5 at α ≤ 0.35, (3, 5] at 0.4, (1.5, 2] at 0.45, (1, 1.5] at 0.5,
+**Boundary map.** The current sweep spans 182 cells at 14 training fractions and 13 richness values, with a classification budget of τ = 10⁴. The original 128 records and the 12 completion runs cover the original 10 richness values. The extension adds γ = 0.40, 1.25, and 4.0 at every training fraction. Some map entries reuse longer trajectories. [Current boundary table](results_map.md) · [Completion runs](../results/B_map/completion/) · [Extension manifest](../results/B_map/richness-extension/)
+In the original grid, the boundary γ_min(α) fell steeply with data: > 5 at α ≤ 0.35, (3, 5] at 0.4, (1.5, 2] at 0.45, (1, 1.5] at 0.5,
 (0.5, 0.75] at 0.55, (0.3, 0.5] at 0.6, (0.2, 0.3] at 0.65, (0.1, 0.2] for α = 0.7–0.95.
 
 **α = 1 control (`results/B_alpha1`).** With every pair in training there is nothing to generalize to, yet Fourier

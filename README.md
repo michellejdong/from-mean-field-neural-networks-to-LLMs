@@ -178,6 +178,22 @@ The clock comparisons fix seed, width, and target training fraction within each 
 
 The plot uses the first post-update 90% held-out checkpoint inside each matched pair window. An open marker with an upward tick shows an unobserved crossing through that pair's actual shared boundary. [Underlying pair results](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/1301ec48b19aad6bba27c5d5f6d64d727137e52a/results/modulus-comparison/midrange-neighbors/pair-comparison.csv) · [Underlying larger-clock results](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/957dff6569f699798b37e1d394b8eb9621d44e88/results/modulus-comparison/larger-neighbors/pair-comparison.csv)
 
+#### Original matched modulus sweep
+
+The two-layer square-activation modular-addition model was tested at every modulus from 5 through 15 and at the remaining primes through 59. The matched sweep uses width 512, target training fraction α = 0.40, zero weight decay, seed 0, and the same τ = 10,000 deadline at γ = 1.25 and 4.0. The two richnesses share a split and initialization at each modulus. At γ = 4.0, moduli 5, 12, 23, and 59 also have seed-1 and seed-2 checks.
+
+All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 primary settings crossed 90% held-out accuracy. At γ = 4.0, p = 59 was the only primary setting to cross. Its three seeds reached 90% training accuracy by τ = 2.7 and first crossed 90% held out between τ ≈ 1,371 and 1,727. None of the sampled composite settings reached 90% held out. These results describe the tested split and training conditions.
+
+[Protocol and archive](results/modulus-comparison/) · [Report and figures](results/modulus-comparison/REPORT.md) · [Editable run table](results/modulus-comparison/RUNS.md) · [Manifest and SHA-256 checksums](results/modulus-comparison/manifest.csv)
+
+<!-- clock-grid:start -->
+#### Clock-size phase diagram at 40% training
+
+At seed 0 the diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 316/410 cells across the 41-clock diagram**. The goal is to see when fitting the observed sums also predicts the missing sums. Choose a clock and richness to inspect its learning curve, adjust the time or update cutoff, and compare its first 90% crossing with its actual end. [Results and definitions](results/modulus-comparison/phase-coverage/README.md) · [All 410 settings](results/modulus-comparison/phase-coverage/clock-grid.csv) · [Interactive tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock-range=53-to-62#clock-size-phase-diagram)
+
+![Clock size versus richness colored by best saved held-out accuracy](results/modulus-comparison/phase-coverage/clock-phase.png)
+<!-- clock-grid:end -->
+
 #### Longer and same-parity clock examples
 
 At $\gamma=1.25$ the longer modulo-71 and modulo-72 runs ended at 95.07% and 100% held out at $\tau=20{,}000$. Modulo 71 first crossed 90% at $\tau\approx 13{,}104.40$. [Follow-up report and replay checks](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/f4e21423e8a34a568fe1ba271cfdcabc44c2cb46/results/modulus-comparison/clock-followups/REPORT.md)
@@ -604,6 +620,8 @@ python scripts/plot_long.py
 | `results/long/` | Part B runs out to τ = 10⁵ (and 10⁶ when resumed) |
 | `results/A_sweep/`, `A_restore/`, `A_width/`, `A_entangled_big/` | Part A runs (3 seeds), restore conditions, [width](docs/DEFINITIONS.md#def-width) check, [entangled](docs/DEFINITIONS.md#def-entangled-domains) variant |
 | `results/B_phase/`, `B_boundary/`, `B_map/`, `B_alpha1/` | Part B phase diagram, boundary runs, the (α, γ) map, the α = 1 control |
+| [`results/B_map/completion/`](results/B_map/completion/) | Twelve additional runs that complete the wide (α, γ) map |
+| [`results/B_map/richness-extension/`](results/B_map/richness-extension/) | Manifest and provenance for 42 runs at γ = 0.40, 1.25, and 4.0, stored in `results/B_map/` |
 | `figures/` | PNG figures |
 | `report/index.html` | Interactive report (self-contained; open in a browser) |
 | `site/index.html` | Project website: directory + report + all docs (open in a browser; figures in `site/figures/`) |
