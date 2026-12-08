@@ -154,7 +154,10 @@ def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir, widt
     outdir.mkdir(parents=True, exist_ok=True)
     depth = len(model.parameter_names)
     widths = "x".join(map(str, model.widths))
-    path = outdir / f"depth{depth}_p{p}_f{frac}_g{gamma}_N{widths}_s{seed}.json"
+    path = outdir / (
+        f"depth{depth}_p{p}_f{frac}_g{gamma}_N{widths}_s{seed}"
+        f"_tau{float(tau_max)!r}_updates{max_updates}.json"
+    )
     fields = LOG_FIELDS if width3 is None else (*LOG_FIELDS,"z3_rms")
     log = {field: [] for field in fields}
     start = time.monotonic()
@@ -268,7 +271,10 @@ def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir, widt
                 reason = "time limit"
     except KeyboardInterrupt:
         restore()
-        reason = "interrupted"
+        record(measure())
+        save("interrupted", False)
+        print(f"Interrupted after {accepted} accepted updates. Saved {path}", flush=True)
+        raise
 
     record(measure())
     save(reason, True)
@@ -289,7 +295,10 @@ def main():
     parser.add_argument("--max-updates", type=int, default=16000)
     parser.add_argument("--outdir", default="results/depth-pilot/runs")
     args = parser.parse_args()
-    run(**vars(args))
+    try:
+        run(**vars(args))
+    except KeyboardInterrupt:
+        raise SystemExit(130) from None
 
 
 if __name__ == "__main__":

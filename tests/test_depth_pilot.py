@@ -3,13 +3,14 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from depth_pilot_metrics import saved_milestones
-from run_depth_pilot import FourLayerSquare, ThreeLayerSquare, run
+from run_depth_pilot import FourLayerSquare, ThreeLayerSquare, main, run
 from run_grokking_long import OneHotData
 from mfsafety.model import MeanFieldMLP
 from mfsafety.tasks import modular_addition
@@ -115,6 +116,52 @@ class DepthPilotTests(unittest.TestCase):
                         self.assertEqual(weights["W"].shape, (8, 10))
                         self.assertEqual(weights["U"].shape, (8, 8))
                         self.assertEqual(weights["A"].shape, (8, 5))
+
+
+    def test_different_budgets_preserve_both_checkpoint_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            arguments = dict(p=5, frac=.6, gamma=2., seed=0, width1=4,
+                             width2=4, outdir=directory)
+            first = run(**arguments, tau_max=.01, max_updates=5)
+            history = first.read_bytes()
+            first_weights = first.with_name(first.stem + "_weights.npz")
+            weights = first_weights.read_bytes()
+            longer = run(**arguments, tau_max=.02, max_updates=5)
+            more_updates = run(**arguments, tau_max=.01, max_updates=6)
+            self.assertEqual(len({first, longer, more_updates}), 3)
+            self.assertEqual(first.read_bytes(), history)
+            self.assertEqual(first_weights.read_bytes(), weights)
+
+    def test_interrupted_cli_writes_incomplete_checkpoint_and_exits_130(self):
+        for model, optional_arguments in ((ThreeLayerSquare, []),
+                                          (FourLayerSquare, ["--width3", "4"])):
+            with self.subTest(model=model.__name__), tempfile.TemporaryDirectory() as directory:
+                arguments = ["run_depth_pilot.py", "--p", "5", "--frac", ".6", "--gamma", "2",
+                             "--width1", "4", "--width2", "4", "--tau-max", ".1",
+                             "--max-updates", "5", "--outdir", directory, *optional_arguments]
+                original_step = model.step
+                probes = 0
+
+                def interrupt_after_scale_probe(network, data, step_size):
+                    nonlocal probes
+                    probes += 1
+                    if probes == 2:
+                        raise KeyboardInterrupt
+                    return original_step(network, data, step_size)
+
+                with patch.object(model, "step", interrupt_after_scale_probe), patch.object(sys, "argv", arguments):
+                    with self.assertRaises(SystemExit) as interrupted:
+                        main()
+                self.assertEqual(interrupted.exception.code, 130)
+                history, = Path(directory).glob("*.json")
+                raw = history.read_text()
+                record = json.loads(raw)
+                self.assertEqual(record["stop_reason"], "interrupted")
+                self.assertFalse(record["config"]["finished"])
+                self.assertEqual(record["log"]["step"], [0])
+                weights = history.with_name(history.stem + "_weights.npz")
+                with np.load(weights, allow_pickle=False) as checkpoint:
+                    self.assertEqual(checkpoint["record"].item(), raw)
 
 
 if __name__ == "__main__":
