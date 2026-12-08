@@ -1,0 +1,150 @@
+{
+  "settings": {
+    "p": 10,
+    "frac": 0.4,
+    "gamma": 20.0,
+    "N": 512,
+    "wd": 0.0,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "original_tau": 10000,
+    "extended_tau": 50000
+  },
+  "scanned": [
+    {
+      "ref": "refs/heads/docs/expanded-research-readme",
+      "revision": "f939c394bc3b348c85e91a75985c34b26ffd6420"
+    },
+    {
+      "ref": "refs/heads/fix/repository-audit",
+      "revision": "db8fe6bb3333f8db5e71c195a20a1985481bd06b"
+    },
+    {
+      "ref": "refs/heads/integrate/archive-2-progress",
+      "revision": "0cc819f05bdeb616b51f77aada3c6d7f8eaa836d"
+    },
+    {
+      "ref": "refs/heads/main",
+      "revision": "fe7cfbc24e55fc400ad7830f59818186ec922333"
+    },
+    {
+      "ref": "refs/heads/michellejdong-patch-1",
+      "revision": "1b235894b6fa87d9713a2fba49f813a717f97d82"
+    },
+    {
+      "ref": "refs/heads/michellejdong-patch-2",
+      "revision": "c90ebf01b994f8213c99f553f6e8ae19b5a1feb4"
+    },
+    {
+      "ref": "refs/heads/results/adjacent-modulus-comparison",
+      "revision": "287082a08c9b07008be4c1c571c54f60bbffcd80"
+    },
+    {
+      "ref": "refs/heads/results/attention-richness-followups",
+      "revision": "af829b557f47437bed542555f632d4c8af2453af"
+    },
+    {
+      "ref": "refs/heads/results/boundary-grid-followups",
+      "revision": "c00196b0bbdbcdb745c99c9baa7b59d908a82b00"
+    },
+    {
+      "ref": "refs/heads/results/clock-followups",
+      "revision": "f4e21423e8a34a568fe1ba271cfdcabc44c2cb46"
+    },
+    {
+      "ref": "refs/heads/results/four-layer-grokking-pilot",
+      "revision": "fd42bdc0b3ecc9438ccd597ee72ba7cae78bd73c"
+    },
+    {
+      "ref": "refs/heads/results/full-rerun-pr3",
+      "revision": "aca46491cc25962343b3705c0733fe212ed9e371"
+    },
+    {
+      "ref": "refs/heads/results/high-fraction-depth-pilot",
+      "revision": "7096353ecac28be324379be1924399a5b96156b9"
+    },
+    {
+      "ref": "refs/heads/results/high-richness-clock-coverage",
+      "revision": "cae2e18509824fff3e6490274c4da0ee129a379b"
+    },
+    {
+      "ref": "refs/heads/results/high-richness-wide-sweep",
+      "revision": "aa132b25005e92f734dbec7d0fe9cf6c30eeb9f3"
+    },
+    {
+      "ref": "refs/heads/results/larger-neighbor-modulus-comparison",
+      "revision": "957dff6569f699798b37e1d394b8eb9621d44e88"
+    },
+    {
+      "ref": "refs/heads/results/long-90-percent-depth-replay",
+      "revision": "a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94"
+    },
+    {
+      "ref": "refs/heads/results/midrange-neighbor-modulus-comparison",
+      "revision": "1301ec48b19aad6bba27c5d5f6d64d727137e52a"
+    },
+    {
+      "ref": "refs/heads/results/mod59-extreme-richness",
+      "revision": "a8ef3b90caec3e0aec585a9f82c2cde97b51cb18"
+    },
+    {
+      "ref": "refs/heads/results/modulus-comparison",
+      "revision": "db8c38f86829c894b9c786d86cdbf989d0f609d9"
+    },
+    {
+      "ref": "refs/heads/results/paired-attention-seeds",
+      "revision": "4ef38c213b2555b1ea3fe61d1cf65d019e088ca7"
+    },
+    {
+      "ref": "refs/heads/results/rerun-49-transformers",
+      "revision": "566b8536e2b33d6f9a442af0b6ab2e42ce0b47ba"
+    },
+    {
+      "ref": "refs/heads/results/sandybridge-attention-seeds",
+      "revision": "a6b57bc79d6042d34c6fb07b9c305ce1e8526b4a"
+    },
+    {
+      "ref": "refs/heads/results/small-clock-richness-extension",
+      "revision": "eb7ed83de71d42187d094a3c27c5e81faa52f305"
+    },
+    {
+      "ref": "refs/heads/results/spillover-distance-extension",
+      "revision": "37d79001de9aec8844b3edf15e6d3f438eba1ea0"
+    },
+    {
+      "ref": "refs/heads/results/three-layer-grokking-pilot",
+      "revision": "532451ac7caf5b808deb648eba4f5e534453cff5"
+    },
+    {
+      "ref": "refs/heads/results/very-high-richness-clock-stress",
+      "revision": "9881007fc6d5a0cac29bce0d3022648dcab2a4dd"
+    },
+    {
+      "ref": "refs/heads/results/wide-sweep-gray-cells",
+      "revision": "19f6d5f6de10cb17bab97968f107362b10d71ca4"
+    },
+    {
+      "ref": "refs/heads/results/wide-sweep-richness-extension",
+      "revision": "fa72967c8fbbb7a82ee14c274be80b7ffd994e99"
+    }
+  ],
+  "histories": [
+    {
+      "blob": "556fbd66fda755aad74d49108b68d728fb3ccc4d",
+      "seed": 0,
+      "cap": 10000.0,
+      "finished": true,
+      "tau": 10000.0,
+      "steps": 470705,
+      "locations": [
+        {
+          "head": "9881007fc6d5a0cac29bce0d3022648dcab2a4dd",
+          "path": "results/modulus-comparison/very-high-richness/runs/grok_p10_f0.4_g20.0_wd0.0_N512_s0_long.json"
+        }
+      ]
+    }
+  ]
+}
