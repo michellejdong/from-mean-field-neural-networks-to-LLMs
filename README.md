@@ -27,6 +27,8 @@ All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 pr
 
 [Protocol and archive](results/modulus-comparison/) · [Report and figures](results/modulus-comparison/REPORT.md) · [Editable run table](results/modulus-comparison/RUNS.md) · [Manifest and SHA-256 checksums](results/modulus-comparison/manifest.csv)
 
+The small-clock extension adds γ = 0.4, 2, and 5 for every integer modulus from 5 through 15. Across the five richnesses, only two of 55 settings crossed 25% held-out accuracy after an update, both at p = 5. All three initialization-only crossings are reported separately. The extension tabulates saved observations at τ = 100, 1,000, and 10,000. [Small-clock protocol and results](results/small-clock-extension/) · [Threshold table](results/small-clock-extension/thresholds.csv)
+
 ## Three-layer pilot
 
 Modulo 59, target α = 0.40, seed 0, and zero weight decay were held fixed to compare the two-layer square-activation model with three learned maps and two square hidden layers. The parameter-count-nearby pilot uses 224 units in each hidden layer at γ = 1.25, 4.0, and 5.0, with the same bridge normalization across richnesses. The archived two-layer runs crossed 90% held out at τ ≈ 1,371 at γ = 4.0 and τ ≈ 978 at γ = 5.0. The three primary pilot runs had no 90% held-out crossing in the same window. All three primary pilots logged 100% train accuracy in that window. The primary shared window ends at τ ≈ 1,424.
