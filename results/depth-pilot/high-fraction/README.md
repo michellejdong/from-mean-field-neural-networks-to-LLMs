@@ -2,6 +2,8 @@
 
 This modulo-59 extension compares two, three, and four learned maps with α = 0.80 and 0.90 at γ = 0.75, 2, and 5. The twelve three- and four-map histories are new, and the six two-map seed-0 histories come from the existing wide sweep. [Report and accuracy and loss curves](REPORT.md) · [Run manifest and SHA-256](manifest.csv) · [Shared-window comparison](comparison.csv) · [Shared and full post-fit measurements](post-fit.csv) · [Reversed-pair diagnostic](reversed-pairs.csv)
 
+The [longer 90%-training comparison](../long-90-percent/) extends the γ = 5 runs and records the original and longer observation windows.
+
 ## Model and matching
 
 | Learned maps | Dimensions | Parameters |
