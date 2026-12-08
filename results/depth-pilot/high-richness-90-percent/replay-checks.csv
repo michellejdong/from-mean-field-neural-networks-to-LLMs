@@ -1,0 +1,7 @@
+depth,gamma,matched_history_rows,accuracy_loss_ipr_step_tau_exact,final_weight_arrays_exact
+3,100,143,True,True
+4,100,140,True,True
+3,1000,139,True,True
+4,1000,133,True,True
+3,10000,112,True,True
+4,10000,124,True,True
