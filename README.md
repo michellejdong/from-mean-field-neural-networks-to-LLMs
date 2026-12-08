@@ -186,6 +186,8 @@ All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 pr
 
 [Protocol and archive](results/modulus-comparison/) · [Report and figures](results/modulus-comparison/REPORT.md) · [Editable run table](results/modulus-comparison/RUNS.md) · [Manifest and SHA-256 checksums](results/modulus-comparison/manifest.csv)
 
+The small-clock extension adds γ = 0.4, 2, and 5 for every integer modulus from 5 through 15. Across the five richnesses, only two of 55 settings crossed 25% held-out accuracy after an update, both at p = 5. All three initialization-only crossings are reported separately. The extension tabulates saved observations at τ = 100, 1,000, and 10,000. [Small-clock protocol and results](results/small-clock-extension/) · [Threshold table](results/small-clock-extension/thresholds.csv)
+
 <!-- clock-grid:start -->
 #### Clock-size phase diagram at 40% training
 
@@ -356,6 +358,16 @@ For (0 + 1) mod 10, the correct answer is 1. The seed-0 model predicted 2 at bot
 ![Counts of correct answers and each clock-error offset at the saved endpoints](https://raw.githubusercontent.com/michellejdong/from-mean-field-neural-networks-to-LLMs/09859dcf75d58058a2712f4d45844fdf3577c043/results/modulus-comparison/very-high-richness/longer-seed-examples/error-offsets.png)
 
 ### Comparing learned-map depths
+
+#### Three-layer and matched-depth pilots
+
+Modulo 59, target α = 0.40, seed 0, and zero weight decay were held fixed to compare the two-layer square-activation model with three learned maps and two square hidden layers. The parameter-count-nearby pilot uses 224 units in each hidden layer at γ = 1.25, 4.0, and 5.0, with the same bridge normalization across richnesses. The archived two-layer runs crossed 90% held out at τ ≈ 1,371 at γ = 4.0 and τ ≈ 978 at γ = 5.0. The three primary pilot runs had no 90% held-out crossing in the same window. All three primary pilots logged 100% train accuracy in that window. The primary shared window ends at τ ≈ 1,424.
+
+[Model and protocol](results/depth-pilot/README.md) · [Results and curves](results/depth-pilot/REPORT.md) · [Manifest and SHA-256 checksums](results/depth-pilot/manifest.csv)
+
+The matched-depth extension adds four learned maps with three 172-unit square hidden layers (89,612 parameters). It compares all three depths at α = 0.40 across γ = 1.25, 4.0, and 5.0, and at α = 0.50, 0.60, and 0.70 at γ = 5.0. The new three- and four-layer fraction runs had no 90% held-out crossing in their matched windows. [Matched-depth protocol and report](results/depth-pilot/matched-depth/) · [Exact manifest](results/depth-pilot/matched-depth/manifest.csv)
+
+#### Higher training fractions
 
 At 80% and 90% training, all six archived two-map references at $\gamma=0.75,2,5$ reached 90% held-out accuracy, and each ended at 100%. The twelve three- and four-map runs reached 99% training accuracy inside the corresponding shared windows. Their highest held-out accuracy strictly after fitting across their full saved windows was 2.59%. The longer 90%-training comparison at $\gamma=5$ used a shared cutoff of $\tau=10{,}000$. The last observed held-out accuracies were 100.00%, 0.29%, and 0.86% for two, three, and four maps. The two-map run reached 90% held out at $\tau\approx 38.32$. [High-fraction comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/7096353ecac28be324379be1924399a5b96156b9/results/depth-pilot/high-fraction/REPORT.md) · [Longer depth comparison](https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/a2532cd7f7d9da481ca5f8ed869f9f41c1c06d94/results/depth-pilot/long-90-percent/REPORT.md)
 

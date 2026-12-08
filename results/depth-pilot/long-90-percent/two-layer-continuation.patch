@@ -1,0 +1,90 @@
+diff --git a/scripts/run_grokking_long.py b/scripts/run_grokking_long.py
+index 9349375..157ec4a 100644
+--- a/scripts/run_grokking_long.py
++++ b/scripts/run_grokking_long.py
+@@ -77,5 +77,7 @@ def kernel_on(m, D, idx):
+ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0.4,
+         per_decade=40, check_every=2000, resume=None, outdir="results/long", quiet=False,
+-        stop_when_saturated=True, save_every_s=300, stop_factor=None):
++        stop_when_saturated=True, save_every_s=300, stop_factor=None, continue_precheck=False):
++    if continue_precheck and not resume:
++        raise ValueError("Precheck continuation requires a saved history and weights")
+     if resume:
+         old = json.load(open(resume)); c = old["config"]
+@@ -92,4 +94,7 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+     eta = 0.4 / gamma if gamma > 1 else 0.4
+     eta = min(eta, eta_max)
++    nominal_eta = eta
++    if continue_precheck:
++        initial_weights = (m.W.copy(), m.A.copy())
+     step0, tau = 0, 0.0
+     if resume:
+@@ -108,4 +113,22 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+
+     kprev = {"K": None, "tau": 0.0}
++    if continue_precheck:
++        if (not c.get("finished") or c.get("resumed_from") or not 0 < step0 < check_every
++                or any(value != nominal_eta for value in log["eta"]) or eta != nominal_eta
++                or c["eta_max"] != eta_max):
++            raise ValueError("Checkpoint must come from a fresh run before its first adaptive check")
++        # Before the first check the loop has constant eta and cannot make a periodic save.
++        # Reproduce the entire saved clock to verify the guard and logging phase.
++        replay_tau, next_log = 0.0, 0.0
++        expected_steps, expected_times = [], []
++        for accepted in range(step0):
++            if replay_tau >= next_log:
++                expected_steps.append(accepted)
++                expected_times.append(replay_tau)
++                next_log = max(next_log * ratio, replay_tau * ratio, replay_tau + 1e-12)
++            replay_tau += nominal_eta
++        if log["step"] != expected_steps + [step0] or log["tau"] != expected_times + [replay_tau]:
++            raise ValueError("Saved log does not reproduce the precheck clock from initialization")
++        kprev = {"K": kernel_on(m, D, kidx), "tau": tau}
+
+     def record(s):
+@@ -134,4 +157,7 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+         cfg = dict(p=p, frac=frac, gamma=gamma, seed=seed, N=N, wd=wd, eta=log["eta"][0],
+                    eta_last=eta, eta_max=eta_max, tau_max=tau_max, resumed_from=resume, finished=final)
++        if continue_precheck:
++            cfg.update(resumed_from=os.path.basename(resume), continuation_before_first_check=True,
++                       continued_at_step=step0, continued_at_tau=old["log"]["tau"][-1], first_check_step=check_every)
+         tmp = fn + ".tmp"
+         json.dump(dict(config=cfg, log=log, runtime_s=time.time() - t0), open(tmp, "w"))
+@@ -142,4 +168,10 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+     t0 = time.time(); s = step0; last_save = t0
+     ck = (m.W.copy(), m.A.copy(), tau, s); ck_loss = np.inf; n_log_at_ck = len(log["step"])
++    check_origin = step0
++    if continue_precheck:
++        ck = (*initial_weights, 0.0, 0)
++        n_log_at_ck = 0
++        check_origin = 0
++        print(f"Verified original precheck clock at τ={tau:.12g}, step={step0}, η={eta}; first check at {check_every}", flush=True)
+     sat_ref = None
+     t90 = next((t for t, a in zip(log["tau"], log["acc_te"]) if a is not None and a >= 0.9), None)
+@@ -165,5 +197,5 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+         L = step(m, D, eta, wd)
+         s += 1; tau += eta
+-        if (s - step0) % check_every == 0:
++        if (s - check_origin) % check_every == 0:
+             if not np.isfinite(L) or L > 2.0 * ck_loss:
+                 m.W, m.A, tau, s = ck[0].copy(), ck[1].copy(), ck[2], ck[3]
+@@ -177,4 +209,6 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+                 eta = min(eta * 1.25, eta_max)
+             ck = (m.W.copy(), m.A.copy(), tau, s); ck_loss = L; n_log_at_ck = len(log["step"])
++            if continue_precheck and s == check_every:
++                print(f"Accepted original first check at step={s}, τ={tau:.12g}, η={eta}", flush=True)
+             if time.time() - last_save > save_every_s:
+                 record(s); save(); last_save = time.time()
+@@ -196,4 +230,6 @@ if __name__ == "__main__":
+     ap.add_argument("--wd", type=float, default=0.0)
+     ap.add_argument("--resume", default=None)
++    ap.add_argument("--continue-precheck", action="store_true",
++                    help="restore the original guard phase for a saved run before its first check")
+     ap.add_argument("--no_stop", action="store_true", help="keep going after test accuracy saturates")
+     ap.add_argument("--outdir", default="results/long")
+@@ -202,3 +238,4 @@ if __name__ == "__main__":
+     a = ap.parse_args()
+     run(a.p, a.frac, a.gamma, a.tau_max, a.seed, a.N, a.wd, resume=a.resume, outdir=a.outdir,
+-        stop_when_saturated=not a.no_stop, save_every_s=a.save_every_s, stop_factor=a.stop_factor)
++        stop_when_saturated=not a.no_stop, save_every_s=a.save_every_s, stop_factor=a.stop_factor,
++        continue_precheck=a.continue_precheck)

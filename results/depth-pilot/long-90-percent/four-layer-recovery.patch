@@ -1,0 +1,80 @@
+diff --git a/scripts/run_depth_pilot.py b/scripts/run_depth_pilot.py
+index d5e67c9..84b0092 100644
+--- a/scripts/run_depth_pilot.py
++++ b/scripts/run_depth_pilot.py
+@@ -4,4 +4,5 @@ from __future__ import annotations
+
+ import argparse
++from hashlib import sha256
+ import json
+ from pathlib import Path
+@@ -139,5 +140,5 @@ def write_pair(history, model, record):
+
+
+-def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir, width3=None):
++def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir, width3=None, resume_checkpoint=None):
+     if not 0 < frac < 1 or not np.isfinite(tau_max) or tau_max <= 0 or max_updates < 1:
+         raise ValueError("Require a held-out split and positive time and update budgets")
+@@ -163,4 +164,45 @@ def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir, widt
+     tau, next_log = 0.0, 0.0
+     checkpoint_loss = scale["initial_train_loss"]
++    elapsed_before_resume = 0.0
++    recovery = None
++
++    if resume_checkpoint is not None:
++        bundle = Path(resume_checkpoint)
++        with np.load(bundle, allow_pickle=False) as weights:
++            raw = weights["record"].item()
++            saved_record = json.loads(raw)
++            saved_parameters = tuple(weights[name] for name in model.parameter_names)
++        config, saved_log = saved_record["config"], saved_record["log"]
++        expected = dict(p=p, frac=frac, gamma=gamma, seed=seed, width1=width1, width2=width2,
++                        wd=0.0, tau_max=tau_max, max_updates=max_updates, check_every=CHECK_EVERY,
++                        per_decade=PER_DECADE, finished=False)
++        if any(config.get(k) != value for k, value in expected.items()) or config.get("width3") != width3:
++            raise ValueError("Resume checkpoint has a different training configuration")
++        if (saved_record["stop_reason"] != "running" or saved_record["initial_scale"] != scale
++                or set(saved_log) != set(fields)):
++            raise ValueError("Resume checkpoint must be an intact periodic save from the same initialization")
++        for actual, original in zip(saved_parameters, model.parameters(), strict=True):
++            if actual.shape != original.shape or actual.dtype != original.dtype or not np.isfinite(actual).all():
++                raise ValueError("Resume checkpoint contains invalid weights")
++        log = {key: list(saved_log[key]) for key in fields}
++        tau, accepted = log["tau"][-1], log["step"][-1]
++        if not 0 < tau < tau_max or accepted < 1 or accepted % CHECK_EVERY:
++            raise ValueError("Resume checkpoint must be saved at an accepted periodic guard check")
++        attempted, rollbacks = saved_record["attempted_updates"], saved_record["rollbacks"]
++        eta, checkpoint_loss = config["eta_last"], log["loss_tr"][-1]
++        if not accepted <= attempted < max_updates or not 0 < eta <= ETA_MAX or eta != log["eta"][-1]:
++            raise ValueError("Resume checkpoint has inconsistent optimizer counters or step size")
++        # A periodic save records the checked state before the next loop iteration.
++        # Reconstruct the schedule up to, and excluding, that final saved observation.
++        for t in log["tau"][:-1]:
++            if t >= next_log:
++                next_log = max(next_log * logged_every, t * logged_every, t + 1e-12)
++        model.restore_parameters(saved_parameters)
++        elapsed_before_resume = saved_record["runtime_s"]
++        recovery = dict(history_sha256=sha256(raw.encode()).hexdigest(),
++                        checkpoint_sha256=sha256(bundle.read_bytes()).hexdigest(),
++                        tau=tau, accepted_updates=accepted, attempted_updates=attempted,
++                        eta=eta, guard_loss=checkpoint_loss, next_log_tau=next_log)
++        print(f"Resuming verified guard state at τ={tau:.12g}, step={accepted}, attempts={attempted}, η={eta:.12g}", flush=True)
+
+     def measure():
+@@ -202,7 +244,9 @@ def run(p, frac, gamma, seed, width1, width2, tau_max, max_updates, outdir, widt
+         if width3 is not None:
+             config.update(width3=width3, bridge_scale_2=model.bridge_scales[1])
++        if recovery is not None:
++            config["recovery"] = recovery
+         write_pair(path, model, {
+             "config": config, "log": log, "initial_scale": scale, "attempted_updates": attempted,
+-            "rollbacks": rollbacks, "stop_reason": reason, "runtime_s": time.monotonic() - start,
++            "rollbacks": rollbacks, "stop_reason": reason, "runtime_s": elapsed_before_resume + time.monotonic() - start,
+         })
+
+@@ -289,4 +333,5 @@ def main():
+     parser.add_argument("--max-updates", type=int, default=16000)
+     parser.add_argument("--outdir", default="results/depth-pilot/runs")
++    parser.add_argument("--resume-checkpoint", help="restore an intact NPZ saved at a periodic adaptive check")
+     args = parser.parse_args()
+     run(**vars(args))
