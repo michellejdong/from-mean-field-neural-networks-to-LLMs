@@ -27,6 +27,8 @@ All 52 settings ended at 100% training accuracy. At γ = 1.25, none of the 22 pr
 
 [Protocol and archive](results/modulus-comparison/) · [Report and figures](results/modulus-comparison/REPORT.md) · [Editable run table](results/modulus-comparison/RUNS.md) · [Manifest and SHA-256 checksums](results/modulus-comparison/manifest.csv)
 
+The small-clock extension adds γ = 0.4, 2, and 5 for every integer modulus from 5 through 15. Across the five richnesses, only two of 55 settings crossed 25% held-out accuracy after an update, both at p = 5. All three initialization-only crossings are reported separately. The extension tabulates saved observations at τ = 100, 1,000, and 10,000. [Small-clock protocol and results](results/small-clock-extension/) · [Threshold table](results/small-clock-extension/thresholds.csv)
+
 The [adjacent-modulus comparison](results/modulus-comparison/adjacent-pairs/REPORT.md) adds 24, 32, 38, and 42 at both richnesses and compares them with the archived 23, 31, 37, and 41 across the common τ = 10,000 window.
 
 The [larger-neighbor comparison](results/modulus-comparison/larger-neighbors/REPORT.md) covers 59/60, 61/62, 71/72, and 83/84 at γ = 1.25 and 4. It reports the actual observed horizons and the matched accuracy, score loss, and Fourier IPR.
@@ -57,6 +59,26 @@ At update 12,000 on clock 75, both models solved all 2,250 training sums. On the
 
 On clock 38 at γ = 1,000 the trainer made 2,546 update calls. It restored the starting weights after the first 85 calls, tried a smaller step for another 229 calls, and restored them again. The final trajectory retained 2,232 updates and solved 861/866 held-out sums. [See the two restorations](results/modulus-comparison/phase-coverage/clock38-update-attempts.png) · [Replay and exact counts](results/modulus-comparison/phase-coverage/README.md#where-did-the-discarded-updates-go-on-clock-38)
 <!-- clock-grid:end -->
+
+## Three-layer pilot
+
+Modulo 59, target α = 0.40, seed 0, and zero weight decay were held fixed to compare the two-layer square-activation model with three learned maps and two square hidden layers. The parameter-count-nearby pilot uses 224 units in each hidden layer at γ = 1.25, 4.0, and 5.0, with the same bridge normalization across richnesses. The archived two-layer runs crossed 90% held out at τ ≈ 1,371 at γ = 4.0 and τ ≈ 978 at γ = 5.0. The three primary pilot runs had no 90% held-out crossing in the same window. All three primary pilots logged 100% train accuracy in that window. The primary shared window ends at τ ≈ 1,424.
+
+[Model and protocol](results/depth-pilot/README.md) · [Results and curves](results/depth-pilot/REPORT.md) · [Manifest and SHA-256 checksums](results/depth-pilot/manifest.csv)
+
+The matched-depth extension adds four learned maps with three 172-unit square hidden layers (89,612 parameters). It compares all three depths at α = 0.40 across γ = 1.25, 4.0, and 5.0, and at α = 0.50, 0.60, and 0.70 at γ = 5.0. The new three- and four-layer fraction runs had no 90% held-out crossing in their matched windows. [Matched-depth protocol and report](results/depth-pilot/matched-depth/) · [Exact manifest](results/depth-pilot/matched-depth/manifest.csv)
+
+The [80% and 90% training comparison](results/depth-pilot/high-fraction/REPORT.md) adds twelve three- and four-map runs at γ = 0.75, 2, and 5. It includes matched training and held-out accuracy and loss, post-fit milestones, and the reversed-pair diagnostic.
+
+The [longer depth comparison](results/depth-pilot/long-90-percent/REPORT.md) extends all three depths at 90% training and γ = 5 with a shared τ target of 10,000.
+
+### Can deeper networks learn the rule at high richness?
+
+Six runs compare three and four learned weight maps at 90% training on the same modulo-59 split and seed. We vary richness γ across 100, 1,000, and 10,000 and ask when fitting the 3,133 training sums also gives correct answers on 348 unseen sums. All six fit every training sum. Three maps finished at 348/348 in every setting. Four maps finished at 2/348, 347/348, and 348/348, respectively.
+
+![Held-out accuracy and loss for three and four maps at three richness values](results/depth-pilot/high-richness-90-percent/held-out-trajectories.png)
+
+**How to read the comparison.** Accepted updates count gradient steps kept after stability checks. Function time τ adds their step sizes. Every run used 16,000 attempts, including rejected work. At γ = 10,000 the four-map network solved all 348 held-out sums within a function-time window in which the three-map network had solved 2. At 10,000 accepted updates, both solved all 348. The [study report](results/depth-pilot/high-richness-90-percent/REPORT.md) gives the setup, both budget comparisons, threshold plot, and reproduction commands. The [run manifest](results/depth-pilot/high-richness-90-percent/manifest.csv) and [replay table](results/depth-pilot/high-richness-90-percent/replay-checks.csv) link the summary to the six histories.
 
 ## Core equations
 
