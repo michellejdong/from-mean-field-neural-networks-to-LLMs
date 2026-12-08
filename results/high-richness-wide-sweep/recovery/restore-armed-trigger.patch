@@ -1,0 +1,10 @@
+--- a/scripts/run_grokking_long.py
++++ b/scripts/run_grokking_long.py
+@@ -181,4 +181,7 @@
+     sat_ref = None
+     t90 = next((t for t, a in zip(log["tau"], log["acc_te"]) if a is not None and a >= 0.9), None)
++    if resume and c.get("stop_90_tau") is not None:
++        # Retain the trigger already armed before the interrupted save cycle.
++        t90 = c["stop_90_tau"]
+     def checkpoint():
+         return (m.W.copy(), m.A.copy(), tau, s, len(log["step"]), kprev.copy(), t90, sat_ref, next_log)

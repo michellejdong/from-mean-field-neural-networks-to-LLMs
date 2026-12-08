@@ -1,0 +1,51 @@
+  blow-up: restored tau=8.56e+03, eta -> 0.004
+  blow-up: restored tau=8.6e+03, eta -> 0.004
+  blow-up: restored tau=8.65e+03, eta -> 0.003
+  blow-up: restored tau=8.7e+03, eta -> 0.003
+  blow-up: restored tau=8.75e+03, eta -> 0.003
+  blow-up: restored tau=8.79e+03, eta -> 0.004
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:57: RuntimeWarning: overflow encountered in multiply
+  S = H * H
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:58: RuntimeWarning: overflow encountered in matmul
+  F = S @ m.A / (m.gamma * m.N)
+  blow-up: restored tau=8.84e+03, eta -> 0.004
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:60: RuntimeWarning: overflow encountered in matmul
+  gA = S.T @ R
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:61: RuntimeWarning: overflow encountered in multiply
+  G = (R @ m.A.T) * (2.0 * H)
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:66: RuntimeWarning: overflow encountered in square
+  return 0.5 * float(np.sum((F - D.Ytr) ** 2)) / P
+/opt/anaconda3/lib/python3.12/site-packages/numpy/core/fromnumeric.py:88: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+  blow-up: restored tau=8.87e+03, eta -> 0.004
+  blow-up: restored tau=8.9e+03, eta -> 0.004
+  blow-up: restored tau=8.94e+03, eta -> 0.004
+  blow-up: restored tau=8.96e+03, eta -> 0.004
+  blow-up: restored tau=9.02e+03, eta -> 0.003
+  blow-up: restored tau=9.09e+03, eta -> 0.003
+  blow-up: restored tau=9.11e+03, eta -> 0.003
+  blow-up: restored tau=9.15e+03, eta -> 0.003
+  blow-up: restored tau=9.21e+03, eta -> 0.004
+  blow-up: restored tau=9.25e+03, eta -> 0.004
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/wide-richness-trainer/scripts/run_grokking_long.py:61: RuntimeWarning: overflow encountered in matmul
+  G = (R @ m.A.T) * (2.0 * H)
+  blow-up: restored tau=9.29e+03, eta -> 0.004
+  blow-up: restored tau=9.33e+03, eta -> 0.004
+  blow-up: restored tau=9.38e+03, eta -> 0.004
+  blow-up: restored tau=9.41e+03, eta -> 0.003
+  blow-up: restored tau=9.46e+03, eta -> 0.003
+  blow-up: restored tau=9.49e+03, eta -> 0.003
+  blow-up: restored tau=9.52e+03, eta -> 0.003
+  blow-up: restored tau=9.57e+03, eta -> 0.004
+  blow-up: restored tau=9.6e+03, eta -> 0.004
+  blow-up: restored tau=9.64e+03, eta -> 0.004
+  blow-up: restored tau=9.67e+03, eta -> 0.004
+  blow-up: restored tau=9.72e+03, eta -> 0.004
+  blow-up: restored tau=9.76e+03, eta -> 0.004
+  blow-up: restored tau=9.8e+03, eta -> 0.003
+  blow-up: restored tau=9.83e+03, eta -> 0.003
+  blow-up: restored tau=9.88e+03, eta -> 0.003
+  blow-up: restored tau=9.94e+03, eta -> 0.004
+  blow-up: restored tau=9.97e+03, eta -> 0.004
+done ../storage-recovery/continued-after-pause/wide-g100-original/runs/grok_p59_f0.3_g100.0_wd0.0_N512_s0_long.json: tau=1e+04 te=0.66516208453016 (1467s)
+grok_p59_f0.3_g100.0_wd0.0_N512_s0_long ended with exit 0

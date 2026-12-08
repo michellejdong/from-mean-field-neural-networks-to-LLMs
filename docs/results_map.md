@@ -37,3 +37,9 @@ There is no test set, so [grokking](DEFINITIONS.md#def-grokking) is undefined; t
 Random weights give [IPR](DEFINITIONS.md#def-fourier-ipr) ≈ 0.03, a pure cosine 0.5.
 
 ![α = 1 control](../figures/B_alpha1.png)
+
+## Higher richness across all training fractions
+
+The [higher-richness archive](../results/high-richness-wide-sweep/REPORT.md) adds γ = 10, 20, 50, 100, and 1,000 with explicit saved coverage for every cell.
+
+The [extreme-richness comparison at 50% training](../results/mod59-extreme-richness/REPORT.md) reports accuracy, accepted update counts, actual step sizes, and rollbacks.
