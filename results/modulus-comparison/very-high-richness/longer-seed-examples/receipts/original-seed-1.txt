@@ -1,0 +1,59 @@
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:66: RuntimeWarning: overflow encountered in square
+  return 0.5 * float(np.sum((F - D.Ytr) ** 2)) / P
+/opt/anaconda3/lib/python3.12/site-packages/numpy/core/fromnumeric.py:88: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+  blow-up: restored tau=0, eta -> 0.010
+[g=20.0 f=0.4] tau=0.84 step=84 eta=0.010 tr=1.000 te=0.0 ipr=0.195 (0s)
+[g=20.0 f=0.4] tau=9.08 step=908 eta=0.010 tr=1.000 te=0.0 ipr=0.195 (0s)
+[g=20.0 f=0.4] tau=91.6 step=6787 eta=0.020 tr=1.000 te=0.0 ipr=0.197 (1s)
+  blow-up: restored tau=115, eta -> 0.012
+  blow-up: restored tau=394, eta -> 0.019
+  blow-up: restored tau=573, eta -> 0.018
+[g=20.0 f=0.4] tau=918 step=43888 eta=0.036 tr=1.000 te=0.0 ipr=0.204 (4s)
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:57: RuntimeWarning: overflow encountered in multiply
+  S = H * H
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:58: RuntimeWarning: overflow encountered in matmul
+  F = S @ m.A / (m.gamma * m.N)
+  blow-up: restored tau=922, eta -> 0.022
+  blow-up: restored tau=1.27e+03, eta -> 0.017
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:60: RuntimeWarning: overflow encountered in matmul
+  gA = S.T @ R
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:61: RuntimeWarning: overflow encountered in multiply
+  G = (R @ m.A.T) * (2.0 * H)
+  blow-up: restored tau=1.72e+03, eta -> 0.021
+  blow-up: restored tau=1.97e+03, eta -> 0.017
+  blow-up: restored tau=2.09e+03, eta -> 0.016
+  blow-up: restored tau=2.37e+03, eta -> 0.016
+  blow-up: restored tau=2.83e+03, eta -> 0.019
+  blow-up: restored tau=3.1e+03, eta -> 0.019
+  blow-up: restored tau=3.39e+03, eta -> 0.018
+  blow-up: restored tau=3.51e+03, eta -> 0.014
+  blow-up: restored tau=4.01e+03, eta -> 0.018
+  blow-up: restored tau=4.18e+03, eta -> 0.017
+  blow-up: restored tau=4.47e+03, eta -> 0.021
+  blow-up: restored tau=4.71e+03, eta -> 0.020
+  blow-up: restored tau=4.96e+03, eta -> 0.016
+  blow-up: restored tau=5.27e+03, eta -> 0.016
+  blow-up: restored tau=5.58e+03, eta -> 0.015
+  blow-up: restored tau=5.98e+03, eta -> 0.019
+  blow-up: restored tau=6.22e+03, eta -> 0.018
+  blow-up: restored tau=6.5e+03, eta -> 0.018
+  blow-up: restored tau=6.69e+03, eta -> 0.017
+  blow-up: restored tau=6.79e+03, eta -> 0.011
+  blow-up: restored tau=7.04e+03, eta -> 0.016
+  blow-up: restored tau=7.25e+03, eta -> 0.016
+  blow-up: restored tau=7.56e+03, eta -> 0.020
+  blow-up: restored tau=7.69e+03, eta -> 0.015
+  blow-up: restored tau=8.13e+03, eta -> 0.019
+  blow-up: restored tau=8.56e+03, eta -> 0.018
+  blow-up: restored tau=8.77e+03, eta -> 0.018
+[g=20.0 f=0.4] tau=9.18e+03 step=409155 eta=0.035 tr=1.000 te=0.0 ipr=0.204 (37s)
+  blow-up: restored tau=9.14e+03, eta -> 0.017
+[g=20.0 f=0.4] tau=9.18e+03 step=410310 eta=0.017 tr=1.000 te=0.0 ipr=0.204 (38s)
+  blow-up: restored tau=9.38e+03, eta -> 0.017
+  blow-up: restored tau=9.55e+03, eta -> 0.017
+/private/var/folders/6n/wwblcvsx7vxcbjyzg95pdcww0000gn/T/gray-grokking-reliable/clock-stability-trainer-pinned/scripts/run_grokking_long.py:61: RuntimeWarning: overflow encountered in matmul
+  G = (R @ m.A.T) * (2.0 * H)
+  blow-up: restored tau=9.89e+03, eta -> 0.020
+done ../clock20-seed-study/jobs/seed-1/original/runs/grok_p10_f0.4_g20.0_wd0.0_N512_s1_long.json: tau=1e+04 te=0.0 (41s)
+grok_p10_f0.4_g20.0_wd0.0_N512_s1_long ended with exit 0

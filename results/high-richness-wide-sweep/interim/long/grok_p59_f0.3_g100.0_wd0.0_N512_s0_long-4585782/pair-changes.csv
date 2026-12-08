@@ -1,0 +1,2 @@
+release_status,train_fraction,gamma,held_out_pairs,original_tau,longer_tau,longer_stop,original_correct,longer_correct,correct_at_both,gained,lost,wrong_at_both,changed_between_wrong_labels,original_weights,longer_weights
+interim,0.3,100.0,2437,10000.0,20061.14024881045,running checkpoint,1621,1621,1621,0,0,816,0,results/high-richness-wide-sweep/runs/grok_p59_f0.3_g100.0_wd0.0_N512_s0_long_weights.npz,results/high-richness-wide-sweep/interim/long/grok_p59_f0.3_g100.0_wd0.0_N512_s0_long-4585782/grok_p59_f0.3_g100.0_wd0.0_N512_s0_long_weights.npz

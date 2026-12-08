@@ -112,6 +112,9 @@ def md_to_html(pid, src):
             return f'href="#{frag}" class="term" data-def="{frag}"'
         if norm.startswith("reproductions/"):
             return f'href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/blob/main/{html.escape(norm)}"'
+        if norm.startswith("results/B_map/"):
+            kind = "tree" if p.endswith("/") else "blob"
+            return f'href="https://github.com/michellejdong/from-mean-field-neural-networks-to-LLMs/{kind}/main/{html.escape(norm)}"'
         if norm in FILE2PAGE:
             page = FILE2PAGE[norm]
             return f'href="#{slugify_for(page)(frag, "-") if frag else page}"'

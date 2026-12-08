@@ -1,0 +1,90 @@
+diff --git a/scripts/run_grokking_long.py b/scripts/run_grokking_long.py
+index d91b081..a64f2d0 100644
+--- a/scripts/run_grokking_long.py
++++ b/scripts/run_grokking_long.py
+@@ -79,6 +79,7 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+         stop_when_saturated=True, save_every_s=300, stop_factor=None):
+     if check_every < 1 or per_decade < 1 or eta_max <= 0 or tau_max < 0:
+         raise ValueError("invalid logging interval, step size, or time budget")
++    rollback_events = []
+     if resume:
+         resume = os.fspath(resume)
+         with np.load(os.path.splitext(resume)[0] + "_weights.npz", allow_pickle=False) as saved:
+@@ -91,6 +92,7 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+             W, A = saved["W"], saved["A"]
+             fixed_step = int(saved["step"]) if "step" in saved else None
+         c = old["config"]
++        rollback_events = list(old.get("rollback_events", []))
+         p, frac, gamma, seed, N, wd = c["p"], c["frac"], c["gamma"], c["seed"], c["N"], c.get("wd", 0.0)
+         hist = old["log"]
+         log = {k: list(hist.get(k, [])) for k in LOG_KEYS}
+@@ -152,11 +154,15 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+     os.makedirs(outdir, exist_ok=True)
+     fn = os.path.join(outdir, f"grok_p{p}_f{frac}_g{gamma}_wd{wd}_N{N}_s{seed}_long.json")
+
+-    def save(final=False):
++    def save(final=False, stability_endpoint=None, stop_reason=None):
+         """Write log + weights; called every `save_every_s` seconds so a stopped run can be resumed."""
+         cfg = dict(p=p, frac=frac, gamma=gamma, seed=seed, N=N, wd=wd, eta=log["eta"][0],
+                    eta_last=eta, eta_max=eta_max, tau_max=tau_max, resumed_from=resume, finished=final)
+-        record_json = json.dumps(dict(config=cfg, log=log, runtime_s=time.time() - t0), allow_nan=False)
++        cfg.update(stop_90_tau=t90, stop_reason=stop_reason)
++        if stability_endpoint is not None:
++            cfg.update(eta_last=log["eta"][-1], stop_reason="stability limit", stability_endpoint=stability_endpoint)
++        record_json = json.dumps(dict(config=cfg, log=log, rollback_events=rollback_events,
++                                      runtime_s=time.time() - t0), allow_nan=False)
+         weights = os.path.splitext(fn)[0] + "_weights.npz"
+         with open(weights + ".tmp", "wb") as stream:
+             np.savez_compressed(stream, W=m.W, A=m.A, record=record_json)
+@@ -178,8 +184,10 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+         return (m.W.copy(), m.A.copy(), tau, s, len(log["step"]), kprev.copy(), t90, sat_ref, next_log)
+
+     ck = checkpoint()
++    stop_reason = "time cutoff"
+     while tau < tau_max:
+         if stop_factor and t90 is not None and tau >= stop_factor * t90:
++            stop_reason = "three-times-90% stop"
+             break
+         if tau >= next_log:
+             record(s); next_log = max(next_log * ratio, tau * ratio, tau + 1e-12)
+@@ -195,6 +203,7 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+                     sat_ref = (tau, log["ipr"][-1])
+                 elif tau >= 10 * sat_ref[0]:
+                     if abs(log["ipr"][-1] - sat_ref[1]) < 0.01 * sat_ref[1]:
++                        stop_reason = "saturation and stable IPR"
+                         break
+                     sat_ref = (tau, log["ipr"][-1])
+         dt = min(eta, tau_max - tau)
+@@ -202,14 +211,22 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+         s += 1; tau += dt
+         if (s - step0) % check_every == 0 or tau >= tau_max or not np.isfinite(L):
+             if not np.isfinite(L) or not np.isfinite(m.A).all() or not np.isfinite(m.W).all() or L > 2.0 * ck_loss:
++                attempted_s, attempted_tau = s, tau
+                 m.W, m.A, tau, s = ck[0].copy(), ck[1].copy(), ck[2], ck[3]
+                 n_log_at_ck, previous, t90, sat_ref, next_log = ck[4:]
+                 kprev = previous.copy()
+                 for k in LOG_KEYS:
+                     del log[k][n_log_at_ck:]
+                 eta *= 0.5
++                rollback_events.append(dict(attempted_step=attempted_s, attempted_tau=attempted_tau,
++                                            attempted_dt=dt, restored_step=s, restored_tau=tau, next_eta=eta))
+                 if tau + eta == tau or eta < 1e-14:
+-                    raise FloatingPointError("no stable step size found")
++                    # Preserve the restored checkpoint at the original stopping condition.
++                    record(s)
++                    fn = save(final=True, stability_endpoint=dict(tau=tau, step=s, failed_next_eta=eta))
++                    if not quiet:
++                        print(f"stability limit at tau={tau:.12g}, step={s}, saved {fn}", flush=True)
++                    return fn
+                 if not quiet:
+                     print(f"  blow-up: restored tau={tau:.3g}, eta -> {eta:.3f}", flush=True)
+                 continue
+@@ -220,7 +237,7 @@ def run(p=59, frac=0.5, gamma=1.0, tau_max=1e5, seed=0, N=512, wd=0.0, eta_max=0
+                 record(s); save(); last_save = time.time()
+             ck = checkpoint()
+     record(s)
+-    fn = save(final=True)
++    fn = save(final=True, stop_reason=stop_reason)
+     if not quiet:
+         print(f"done {fn}: tau={tau:.3g} te={log['acc_te'][-1]} ({time.time() - t0:.0f}s)", flush=True)
+     return fn
