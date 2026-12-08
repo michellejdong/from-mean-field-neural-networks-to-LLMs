@@ -31,6 +31,33 @@ The [adjacent-modulus comparison](results/modulus-comparison/adjacent-pairs/REPO
 
 The [larger-neighbor comparison](results/modulus-comparison/larger-neighbors/REPORT.md) covers 59/60, 61/62, 71/72, and 83/84 at γ = 1.25 and 4. It reports the actual observed horizons and the matched accuracy, score loss, and Fourier IPR.
 
+The [47/48 and 53/54 study](results/modulus-comparison/midrange-neighbors/REPORT.md) compares the two pairs at γ = 1.25, 4, 5, and 10.
+
+<!-- clock-grid:start -->
+### Clock-size phase diagram at 40% training
+
+At seed 0 the diagram has **60/60 priority cells, 100/100 cells across all ten richness levels at p = 53–62, and 316/410 cells across the 41-clock diagram**. The goal is to see when fitting the observed sums also predicts the missing sums. Choose a clock and richness to inspect its learning curve, adjust the time or update cutoff, and compare its first 90% crossing with its actual end. [Results and definitions](results/modulus-comparison/phase-coverage/README.md) · [All 410 settings](results/modulus-comparison/phase-coverage/clock-grid.csv) · [Interactive tutorial](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock-range=53-to-62#clock-size-phase-diagram)
+
+![Clock size versus richness colored by best saved held-out accuracy](results/modulus-comparison/phase-coverage/clock-phase.png)
+Walk through all 1,109 held-out additions on clock 43. The γ = 50 model gained 518 correct answers over γ = 20 and missed one pair the lower-richness model solved. [Worked example and figure](results/modulus-comparison/phase-coverage/README.md#the-same-held-out-sum-on-clock-43) · [Try 0 + 40](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?clock43-pair=0-40#clock43-pair-example)
+
+At γ = 2, clock 58 peaked at 213 of 2,018 held-out sums through τ = 10,000. Clocks 71 and 72 first reached 90% on held-out sums after 5,269 and 4,413 accepted updates. Both eventually solved every held-out sum. [Training and held-out curves](results/modulus-comparison/phase-coverage/README.md#how-long-after-fitting-the-training-sums-did-the-model-generalize) · [Compare clocks 58 and 72](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=58&richness-right=72&richness-gamma=2#clock-richness-comparison)
+
+At γ = 1,000, clock 42 went from 86/1,058 correct held-out sums at update 479 to 1,054/1,058 at update 962. Clock 43 went from 64/1,109 to 1,103/1,109 over those same updates. [Compare ranks at 479 updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=479#clock-richness-comparison) · [Advance to 962](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?richness-left=42&richness-right=43&richness-gamma=20,50,100,1000&richness-updates=962#clock-richness-comparison)
+
+![Held-out accuracy by accepted update on clocks 42 and 43](results/modulus-comparison/phase-coverage/clock-42-43-update-counts.png)
+
+The original clock-72 and clock-73 runs at γ = 2 both first recorded 90% held-out accuracy at update 4,413. Scoring every update from initialization puts the first crossing at 4,376 on clock 72 and 4,409 on clock 73. [See the two crossing updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?crossing-update=4376#clock-crossing-resolution) · [Every update from initialization](results/modulus-comparison/phase-coverage/clock-72-73-updates.csv)
+
+On clock 10 at γ = 1,000, the last observation through τ = 10,000 came after 213,898,640 accepted updates. At that observation the model solved 0/60 held-out sums. [Compare update budgets at γ = 100 and 1,000](results/modulus-comparison/phase-coverage/README.md#how-many-updates-are-in-each-high-richness-observation-window) · [Figure for all 41 clocks](results/modulus-comparison/phase-coverage/clock-high-richness-updates.png)
+
+At γ = 50, clock 41 predicted 3 for 0 + 3 and 27 for 3 + 0. Both additions were held out, and both have target 3. It got exactly one direction right on 138 of 293 distinct operand pairs with both orders held out. [Try both operand orders](https://michellejdong.github.io/grokking-mean-field-tutorial/results/?reverse-clock=41&reverse-pair=0-3#clock-reversed-additions) · [Three-clock figure](results/modulus-comparison/phase-coverage/clock-reversed-additions.png)
+
+At update 12,000 on clock 75, both models solved all 2,250 training sums. On the same 3,375 held-out sums, γ = 0.4 solved 56 and γ = 1.25 solved 3,358. [Compare the exact updates](https://michellejdong.github.io/grokking-mean-field-tutorial/results/#clock75-matched-updates) · [Two training curves](results/modulus-comparison/phase-coverage/clock75-matched-updates.png)
+
+On clock 38 at γ = 1,000 the trainer made 2,546 update calls. It restored the starting weights after the first 85 calls, tried a smaller step for another 229 calls, and restored them again. The final trajectory retained 2,232 updates and solved 861/866 held-out sums. [See the two restorations](results/modulus-comparison/phase-coverage/clock38-update-attempts.png) · [Replay and exact counts](results/modulus-comparison/phase-coverage/README.md#where-did-the-discarded-updates-go-on-clock-38)
+<!-- clock-grid:end -->
+
 ## Core equations
 
 The short version, as plain text:

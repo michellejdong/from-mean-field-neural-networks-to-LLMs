@@ -1,0 +1,94 @@
+{
+  "gamma": 50,
+  "seed": 0,
+  "models": [
+    {
+      "p": 41,
+      "train": 672,
+      "held": 1009,
+      "groups": {
+        "training": [
+          194,
+          399
+        ],
+        "held out": [
+          296,
+          586
+        ],
+        "same pair": [
+          9,
+          24
+        ]
+      },
+      "unordered": [
+        76,
+        138,
+        79
+      ],
+      "tau": 10000.0,
+      "updates": 886743,
+      "weights": "results/modulus-comparison/phase-coverage/runs/grok_p41_f0.4_g50.0_wd0.0_N512_s0_long_weights.npz",
+      "weights_sha256": "06a45d68bd258bb8a57343fa6d36bab25498c0d7d93c517902d025bdec8d4eb2",
+      "split_sha256": "004b55c05e588ce96eef1936b3dbedc2400f71464a0b3c3e500e90ee1be0f856"
+    },
+    {
+      "p": 42,
+      "train": 706,
+      "held": 1058,
+      "groups": {
+        "training": [
+          405,
+          414
+        ],
+        "held out": [
+          587,
+          612
+        ],
+        "same pair": [
+          30,
+          32
+        ]
+      },
+      "unordered": [
+        0,
+        25,
+        281
+      ],
+      "tau": 55.02999999999704,
+      "updates": 5903,
+      "weights": "results/modulus-comparison/phase-coverage/runs/grok_p42_f0.4_g50.0_wd0.0_N512_s0_long_weights.npz",
+      "weights_sha256": "fc06649557c7ec09b07d958354f634fbba0e844ea9c4e3d58954965607932ab3",
+      "split_sha256": "03a7b2dc23d2c742bcbab56b1192de9bcefa01d19c8d58510a8c4d665650d7b2"
+    },
+    {
+      "p": 43,
+      "train": 740,
+      "held": 1109,
+      "groups": {
+        "training": [
+          429,
+          436
+        ],
+        "held out": [
+          627,
+          646
+        ],
+        "same pair": [
+          26,
+          27
+        ]
+      },
+      "unordered": [
+        0,
+        19,
+        304
+      ],
+      "tau": 55.02999999999704,
+      "updates": 5903,
+      "weights": "results/modulus-comparison/phase-coverage/runs/grok_p43_f0.4_g50.0_wd0.0_N512_s0_long_weights.npz",
+      "weights_sha256": "93f948e9bfaf0d9288a6b505b634579ea74ae4f6d37a837a16dd3d65e0d05ab4",
+      "split_sha256": "95e3eeef4459503d0ecb7c7924494060987cb883dc6c5de3e50c913d87f6f761"
+    }
+  ],
+  "csv_sha256": "f8f2a80e9a6a2c7ab2f57b151fcd77aa6a499564cf4d8959a1b42e1d4e4629d6"
+}
