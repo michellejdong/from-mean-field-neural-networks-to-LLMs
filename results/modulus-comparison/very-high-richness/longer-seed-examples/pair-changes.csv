@@ -1,0 +1,4 @@
+seed,held_out_pairs,original_correct,longer_correct,gained,lost,changed_wrong,original_tau,longer_tau,stored_parameters,changed_parameters,held_scores,changed_held_scores_fsum,max_abs_held_score_change_fsum,original_winners_matching_fsum,longer_winners_matching_fsum
+0,60,0,0,0,0,0,10000.0,50000.0,15360,8744,600,600,5.467651589818878e-07,60,60
+1,60,0,0,0,0,0,10000.0,50000.0,15360,8792,600,600,3.4775591373215065e-07,60,60
+2,60,0,0,0,0,0,10000.0,50000.0,15360,5614,600,600,4.1240635556549776e-07,60,60
